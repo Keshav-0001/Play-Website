@@ -1,0 +1,153 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SITE_CONFIG, absoluteUrl } from '../../config/site';
+import { BLOG_POSTS, type BlogPost } from '../../data/blogPosts';
+
+export function getStaticPaths() {
+	return BLOG_POSTS.map((post) => ({
+		params: { slug: post.slug },
+		props: { post }
+	}));
+}
+
+interface Props {
+	post: BlogPost;
+}
+
+const { post } = Astro.props;
+const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
+
+const articleSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'BlogPosting',
+	headline: post.title,
+	description: post.excerpt,
+	articleSection: post.topic,
+	url: absoluteUrl(`/blog/${post.slug}`),
+	publisher: {
+		'@type': 'Organization',
+		name: SITE_CONFIG.name,
+		url: SITE_CONFIG.url
+	}
+};
+---
+
+<Layout
+	title={`${post.title} — ${SITE_CONFIG.name} Blog`}
+	description={post.excerpt}
+	canonicalPath={`/blog/${post.slug}`}
+	ogType="article"
+	schema={articleSchema}
+>
+	<article class="max-w-4xl mx-auto px-4 py-10 sm:py-14 w-full">
+		<!-- Top Back / Breadcrumb Bar -->
+		<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+			<a
+				href="/blog"
+				class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.05] hover:bg-indigo-500/15 border border-white/[0.1] text-xs font-bold text-indigo-300 transition-all"
+			>
+				<span>←</span>
+				<span>Back to All Blog Articles</span>
+			</a>
+			<div class="flex items-center gap-2 text-xs text-neutral-400">
+				<span>{post.date}</span>
+				<span>•</span>
+				<span class="text-cyan-300 font-semibold">{post.readTime}</span>
+			</div>
+		</div>
+
+		<!-- Full Article Card -->
+		<div class="glass-panel rounded-3xl p-6 sm:p-10 space-y-6">
+			<div>
+				<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-400/30 text-xs font-bold text-pink-300 mb-4">
+					<span>{post.emoji}</span>
+					<span>{post.topic}</span>
+				</div>
+
+				<h1 class="text-2xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif] leading-tight">
+					{post.title}
+				</h1>
+
+				<p class="mt-3 text-sm sm:text-base text-neutral-300 leading-relaxed font-medium">
+					{post.excerpt}
+				</p>
+			</div>
+
+			<div class="border-t border-white/[0.08] pt-6 space-y-7">
+				{post.sections.map((sec) => (
+					<section class="space-y-3">
+						<h2 class="text-lg sm:text-xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">
+							{sec.heading}
+						</h2>
+						<div class="space-y-3 text-sm sm:text-[15px] text-neutral-300 leading-relaxed">
+							{sec.paragraphs.map((p) => (
+								<p>{p}</p>
+							))}
+						</div>
+					</section>
+				))}
+			</div>
+
+			<!-- Key Takeaways -->
+			<div class="rounded-2xl bg-[#0c0f1a]/90 border border-indigo-400/25 p-5 sm:p-6">
+				<h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-300 mb-3">
+					Key Lessons &amp; Takeaways
+				</h2>
+				<ul class="space-y-2 text-xs sm:text-sm text-neutral-200">
+					{post.takeaways.map((tip) => (
+						<li class="flex items-start gap-2.5">
+							<span class="text-emerald-400 font-extrabold mt-0.5">✓</span>
+							<span>{tip}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+
+			<!-- Article CTA -->
+			<div class="pt-4 border-t border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+				<div>
+					<div class="text-sm font-extrabold text-white font-['Space_Grotesk',sans-serif]">
+						Want to meet new people and practice live?
+					</div>
+					<p class="text-xs text-neutral-400 mt-0.5">
+						Start a free anonymous chat or play split-screen games on {SITE_CONFIG.name}.
+					</p>
+				</div>
+				<a
+					href="/"
+					class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/25 shrink-0 transition-all"
+				>
+					Start Chatting Free →
+				</a>
+			</div>
+		</div>
+
+		<!-- More Articles -->
+		<div class="mt-10">
+			<h2 class="text-base sm:text-lg font-extrabold text-white font-['Space_Grotesk',sans-serif] mb-4">
+				More Lessons &amp; Psychology Articles
+			</h2>
+			<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+				{relatedPosts.map((rel) => (
+					<a
+						href={`/blog/${rel.slug}`}
+						class="glass-card rounded-2xl p-4 flex flex-col justify-between group transition-all"
+					>
+						<div>
+							<div class="inline-flex items-center gap-1 text-[11px] font-bold text-pink-300 mb-2">
+								<span>{rel.emoji}</span>
+								<span>{rel.topic}</span>
+							</div>
+							<h3 class="text-xs sm:text-sm font-bold text-white group-hover:text-indigo-300 transition-colors leading-snug">
+								{rel.title}
+							</h3>
+						</div>
+						<div class="mt-3 text-[11px] font-semibold text-indigo-300">
+							Read Article →
+						</div>
+					</a>
+				))}
+			</div>
+		</div>
+	</article>
+</Layout>

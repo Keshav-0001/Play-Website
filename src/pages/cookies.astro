@@ -1,0 +1,49 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+	title={`Cookie & Local Storage Policy — ${SITE_CONFIG.name}`}
+	description={`Understand how ${SITE_CONFIG.name} uses browser localStorage and essential storage for your nickname preferences, Vibe Pass, and site settings.`}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="mb-10">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-xs font-semibold text-indigo-300 mb-3">
+				Browser Storage &amp; Transparency
+			</div>
+			<h1 class="text-3xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">Cookie &amp; Local Storage Policy</h1>
+			<p class="text-xs text-neutral-400 mt-2">Last updated: {SITE_CONFIG.legalUpdatedLabel}</p>
+		</div>
+
+		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">1. Essential Browser Storage (<code class="text-cyan-300">localStorage</code>)</h2>
+				<p class="text-neutral-400">
+					Because {SITE_CONFIG.name} requires no user registration, your selected session preferences—such as your chosen nickname, age bracket, country selection, saved Vibe Pass token, and audio notification preferences—are stored locally in your own browser via <code class="text-cyan-300">localStorage</code> so you do not have to re-enter them on reload.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">2. Third-Party Cookies &amp; Analytics</h2>
+				<p class="text-neutral-400">
+					{SITE_CONFIG.name} does not use browser storage to archive your chat messages. If third-party analytics or advertising partners (such as Google AdSense) are enabled on the public site in the future, those services may place cookies in accordance with their respective privacy policies and applicable consent rules.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">3. How to Manage or Clear Stored Data</h2>
+				<p class="text-neutral-400">
+					You remain in complete control of your browser storage. You can clear cookies and site data anytime through your browser privacy settings, or use incognito/private browsing mode to automatically wipe local preferences when you close the window.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">4. Contact Us</h2>
+				<p class="text-neutral-400">
+					For more details on how privacy works across {SITE_CONFIG.name}, read our <a href="/privacy" class="text-cyan-300 hover:underline">Privacy Policy</a> or reach out at <a href={`mailto:${SITE_CONFIG.safetyEmail}`} class="text-cyan-300 hover:underline">{SITE_CONFIG.safetyEmail}</a>.
+				</p>
+			</section>
+		</div>
+	</div>
+</Layout>

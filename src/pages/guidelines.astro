@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+	title={`Community Guidelines & Moderation Policy — ${SITE_CONFIG.name}`}
+	description="Read ChatNPlay community rules, 18+ age requirement, automated profanity and contact-spam blocking, and respectful chat expectations."
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="text-center mb-10">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-semibold text-emerald-300 mb-3">
+				Community Standards
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">Community Guidelines</h1>
+			<p class="text-sm text-neutral-400 mt-2 max-w-xl mx-auto">
+				Simple rules that keep {SITE_CONFIG.name} welcoming, scam-free, and genuinely fun for everyone.
+			</p>
+		</div>
+
+		<div class="space-y-5 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+			<section>
+				<h2 class="text-base font-bold text-white mb-1.5">1. Adults Only (18+)</h2>
+				<p class="text-neutral-400">
+					Every participant must be at least 18 years old. Any profile, message, or activity involving minors is strictly prohibited and blocked immediately.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-1.5">2. Respectful Conversation — Zero Harassment or Abuse</h2>
+				<p class="text-neutral-400">
+					Abusive slurs, hate speech, threats, blackmail, and non-consensual sexual harassment are not tolerated. Our automated moderation system screens messages in real time and rejects abusive wording automatically.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-1.5">3. No Phone Numbers, Off-Platform Funneling, or Spam</h2>
+				<p class="text-neutral-400">
+					To protect users from phishing, catfishing, and off-platform scams, sharing phone numbers (including disguised digit sequences) and soliciting social handles in violation of safety heuristics is automatically blocked.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-1.5">4. Keep Topic Lounges &amp; Games Fun</h2>
+				<p class="text-neutral-400">
+					Stay on topic in Public Lounges, play fairly in Draw &amp; Guess, Flip the Card, Tic-Tac-Toe, and RPS, and never flood chats with automated scripts or repetitive spam.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-1.5">5. Use Your Safety Controls Anytime</h2>
+				<p class="text-neutral-400">
+					Use <strong>Next</strong>, <strong>Block</strong>, or <strong>Report</strong> whenever a conversation feels uncomfortable. For full technical safeguards, see our <a href="/safety" class="text-cyan-300 hover:underline">Safety Code</a> or <a href="/contact" class="text-cyan-300 hover:underline">Contact Support</a>.
+				</p>
+			</section>
+		</div>
+	</div>
+</Layout>

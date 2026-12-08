@@ -1,11 +1,823 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const homeFaqs = [
+	{
+		q: 'What is ChatNPlay and how does it work?',
+		a: 'ChatNPlay is a free, camera-free anonymous chat platform where you can talk to strangers online through instant 1-on-1 matching, direct messages, Topic Lounges, voice notes, audio calls, and live split-screen games—without creating an account.'
+	},
+	{
+		q: 'Do I need to sign up, register, or share my email or phone number?',
+		a: 'No sign-up or login is required. You simply choose a nickname (or roll a random one), pick your age (18+), country, and gender on the home page, and click Start Chatting to enter right away.'
+	},
+	{
+		q: 'Is ChatNPlay 100% free, or are there hidden charges?',
+		a: 'ChatNPlay is 100% free. Random matching, direct messaging, Topic Lounges, voice notes, unlocked WebRTC voice calls, and all five built-in games cost nothing—there are no subscriptions, coin packs, or paywalls.'
+	},
+	{
+		q: 'How can I play games and chat at the same time?',
+		a: 'Once matched with a partner, tap the Games button next to the message bar, choose any of the 5 games (Draw & Guess, Flip the Card, Vibe Sync, Tic-Tac-Toe, or Stone Paper Scissors), and accept the invite. The room opens a 70/30 Split Studio so the game board and live chat sit side-by-side.'
+	},
+	{
+		q: 'Which games are available on ChatNPlay?',
+		a: 'You can play Draw & Guess (3, 5, or 10 rounds on a shared canvas), Flip the Card (4×4 memory match in 3 or 5 rounds), Vibe Sync (blind-reveal prompts across 5 categories), Tic-Tac-Toe (3×3 quick match), and Stone Paper Scissors (Best of 3 showdown), plus 1-click Icebreakers.'
+	},
+	{
+		q: 'Are my messages, voice notes, or chat histories saved on servers?',
+		a: 'No chat logs are stored. Messages and voice notes are delivered ephemerally through active server memory and cleared when a chat session ends. Only your chosen preferences and optional Vibe Pass token stay locally in your browser.'
+	},
+	{
+		q: 'Can I make voice calls, and when do they unlock?',
+		a: 'Yes. ChatNPlay supports private audio-only WebRTC voice calls with zero webcam or video exposure. In direct chats, the Call button unlocks once your partner replies to your intro message, and the call only connects if they accept.'
+	},
+	{
+		q: 'Why is there a 2-message intro limit when messaging someone new?',
+		a: 'In direct chats, you can send up to 2 opening messages before your partner replies. Once they respond, unlimited messaging and voice calling unlock automatically. This keeps cold-spam and message flooding out.'
+	},
+	{
+		q: 'What happens if someone uses abusive words or sends spam?',
+		a: 'Automated moderation screens messages in flight and blocks profanity, social media handle spam, and disguised phone numbers before delivery. You can also tap Block to stop contact immediately or Report to disconnect—3 or more reports automatically mute an offender.'
+	},
+	{
+		q: 'Can I chat and make friends online without sharing Instagram or WhatsApp?',
+		a: 'Yes! If both you and your partner tap Save Vibe during a conversation, a mutual Vibe Bond is created using an anonymous Vibe Pass token stored in your browser so you can spot each other online again without sharing personal socials.'
+	},
+	{
+		q: 'What makes ChatNPlay different from big chat platforms that require login?',
+		a: 'Large social apps force email or phone verification, build tracking profiles, and push paid boosts. ChatNPlay gives you instant anonymous access in seconds, never asks for personal identifiers, keeps cameras off, and includes built-in multiplayer games for free.'
+	},
+	{
+		q: 'Can I use ChatNPlay on my phone without downloading an app?',
+		a: 'Yes. ChatNPlay runs directly inside any modern mobile or desktop web browser, with a clean mobile layout and no app installation required.'
+	}
+];
+
+const homeFaqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	mainEntity: homeFaqs.map((item) => ({
+		'@type': 'Question',
+		name: item.q,
+		acceptedAnswer: {
+			'@type': 'Answer',
+			text: item.a
+		}
+	}))
+};
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+	title={SITE_CONFIG.defaultTitle}
+	description={SITE_CONFIG.defaultDescription}
+	keywords={SITE_CONFIG.defaultKeywords}
+	schema={homeFaqSchema}
+>
+	
+	<!-- Hero Section: Split 2-Column Desktop Layout -->
+	<section class="relative overflow-hidden py-6 sm:py-10 lg:py-14 px-3.5 sm:px-6 lg:px-8">
+		<div class="max-w-7xl mx-auto relative z-10">
+			
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-center">
+				
+				<!-- LEFT COLUMN: Chat Onboarding Form Box -->
+				<div class="lg:col-span-5 order-2 lg:order-1 flex flex-col items-center lg:items-start max-w-md mx-auto lg:max-w-none lg:mx-0 w-full">
+					<!-- THE ONBOARDING CARD -->
+					<div class="w-full max-w-md mx-auto lg:mx-0 relative group">
+						<!-- Subtle Ambient Glow behind Card -->
+						<div class="absolute -inset-1.5 bg-gradient-to-r from-indigo-500/20 via-pink-500/20 to-cyan-500/20 rounded-[32px] blur-xl opacity-70 group-hover:opacity-100 transition-opacity"></div>
+
+						<div class="relative glass-panel rounded-3xl p-4 xs:p-5 sm:p-6 shadow-2xl border border-white/[0.12] text-left">
+							
+							<!-- Header with Dynamic Avatar Preview -->
+							<div class="flex items-center justify-between pb-4 border-b border-white/[0.08] mb-4">
+								<div class="flex items-center gap-3">
+									<!-- Dynamic Live Avatar -->
+									<div id="liveAvatar" class="relative w-11 h-11 rounded-full flex items-center justify-center transition-all duration-300 bg-gradient-to-tr from-cyan-600 via-sky-500 to-blue-500 text-white shadow-lg shadow-cyan-500/25 border border-sky-400/40">
+										<svg class="w-6 h-6 text-white drop-shadow-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+											<circle cx="8" cy="10" r="1.3" fill="currentColor" stroke="none" />
+											<circle cx="16" cy="10" r="1.3" fill="currentColor" stroke="none" />
+											<path d="M7.5 14.5c1.5 2.2 7.5 2.2 9 0" />
+										</svg>
+										<span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#12141c]">
+											<span class="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-60"></span>
+										</span>
+									</div>
+									
+									<div>
+										<div class="text-[10px] font-bold uppercase tracking-wider text-indigo-400 font-['Space_Grotesk',sans-serif]">
+											Your Profile
+										</div>
+										<div class="flex items-center gap-1.5">
+											<span id="displayNick" class="text-sm font-bold text-white leading-tight font-['Space_Grotesk',sans-serif]">
+												Stranger
+											</span>
+											<img id="displayFlag" src="/flags/in.png" class="w-4.5 h-3 rounded-[2px] object-cover shadow-xs border border-white/20 inline-block align-middle" alt="Country Flag" />
+										</div>
+									</div>
+								</div>
+
+								<div class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-[10px] font-bold text-emerald-400 flex items-center gap-1.5">
+									<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+									<span>Ready</span>
+								</div>
+							</div>
+
+							<form id="onboardingForm" class="space-y-4">
+								
+								<!-- Nickname with 🎲 Random Button -->
+								<div>
+									<div class="flex items-center justify-between mb-1.5">
+										<label class="text-xs font-bold text-neutral-300">Nickname</label>
+										<button
+											type="button"
+											id="randomNickBtn"
+											class="text-[11px] font-semibold text-indigo-400 hover:text-indigo-300 transition-colors flex items-center gap-1"
+										>
+											<span>🎲</span> Random
+										</button>
+									</div>
+									<input
+										type="text"
+										id="nickInput"
+										maxlength="16"
+										placeholder="e.g. Alex"
+										class="w-full bg-[#11131c]/90 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/50 transition-all font-medium"
+									/>
+								</div>
+
+								<!-- Age & Country Selection Grid -->
+								<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+									<div>
+										<label class="block text-xs font-bold text-neutral-300 mb-1.5">Age (18+)</label>
+										<select
+											id="ageInput"
+											class="w-full bg-[#11131c]/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition-all font-medium cursor-pointer"
+										>
+											{Array.from({ length: 43 }, (_, i) => i + 18).map((ageNum) => (
+												<option value={ageNum.toString()} selected={ageNum === 22}>
+													{ageNum}
+												</option>
+											))}
+											<option value="60+">60+</option>
+										</select>
+									</div>
+
+									<div>
+										<label class="block text-xs font-bold text-neutral-300 mb-1.5">Country</label>
+										<div class="relative">
+											<div class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
+												<img id="selectedCountryFlagImg" src="/flags/in.png" class="w-4.5 h-3 rounded-[2px] object-cover shadow-xs border border-white/20" alt="Country Flag" />
+											</div>
+											<select
+												id="countryInput"
+												class="w-full bg-[#11131c]/90 border border-white/10 rounded-xl pl-10 pr-3 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition-all font-medium cursor-pointer"
+											>
+												<option value="IN" data-code="in" data-flag="🇮🇳" data-name="India" selected>India</option>
+												<option value="US" data-code="us" data-flag="🇺🇸" data-name="United States">United States</option>
+												<option value="GB" data-code="gb" data-flag="🇬🇧" data-name="United Kingdom">United Kingdom</option>
+												<option value="CA" data-code="ca" data-flag="🇨🇦" data-name="Canada">Canada</option>
+												<option value="AU" data-code="au" data-flag="🇦🇺" data-name="Australia">Australia</option>
+												<option value="DE" data-code="de" data-flag="🇩🇪" data-name="Germany">Germany</option>
+												<option value="FR" data-code="fr" data-flag="🇫🇷" data-name="France">France</option>
+												<option value="JP" data-code="jp" data-flag="🇯🇵" data-name="Japan">Japan</option>
+												<option value="BR" data-code="br" data-flag="🇧🇷" data-name="Brazil">Brazil</option>
+												<option value="AE" data-code="ae" data-flag="🇦🇪" data-name="United Arab Emirates">UAE</option>
+												<option value="SG" data-code="sg" data-flag="🇸🇬" data-name="Singapore">Singapore</option>
+												<option value="ID" data-code="id" data-flag="🇮🇩" data-name="Indonesia">Indonesia</option>
+												<option value="PH" data-code="ph" data-flag="🇵🇭" data-name="Philippines">Philippines</option>
+												<option value="RU" data-code="ru" data-flag="🇷🇺" data-name="Russia">Russia</option>
+												<option value="ES" data-code="es" data-flag="🇪🇸" data-name="Spain">Spain</option>
+												<option value="IT" data-code="it" data-flag="🇮🇹" data-name="Italy">Italy</option>
+												<option value="KR" data-code="kr" data-flag="🇰🇷" data-name="South Korea">South Korea</option>
+												<option value="NL" data-code="nl" data-flag="🇳🇱" data-name="Netherlands">Netherlands</option>
+												<option value="MX" data-code="mx" data-flag="🇲🇽" data-name="Mexico">Mexico</option>
+												<option value="ZA" data-code="za" data-flag="🇿🇦" data-name="South Africa">South Africa</option>
+												<option value="NZ" data-code="nz" data-flag="🇳🇿" data-name="New Zealand">New Zealand</option>
+												<option value="GLOBAL" data-code="global" data-flag="🌍" data-name="Worldwide">Worldwide</option>
+											</select>
+										</div>
+									</div>
+								</div>
+
+								<!-- Gender Selector with Real-time Avatar Style Switcher -->
+								<div>
+									<label class="block text-xs font-bold text-neutral-300 mb-1.5">Gender</label>
+									<div class="grid grid-cols-2 gap-3">
+										<label class="gender-btn relative flex items-center justify-center p-2.5 rounded-xl border border-cyan-500/80 bg-cyan-500/15 cursor-pointer transition-all shadow-sm">
+											<input type="radio" name="genderRadio" value="male" class="sr-only" checked />
+											<span class="text-xs sm:text-sm font-bold text-white flex items-center gap-2">
+												<span>👨</span> Male
+											</span>
+										</label>
+										<label class="gender-btn relative flex items-center justify-center p-2.5 rounded-xl border border-neutral-800 bg-[#11131c]/90 cursor-pointer hover:border-pink-500/50 transition-all">
+											<input type="radio" name="genderRadio" value="female" class="sr-only" />
+											<span class="text-xs sm:text-sm font-bold text-neutral-400 flex items-center gap-2">
+												<span>👩</span> Female
+											</span>
+										</label>
+									</div>
+								</div>
+
+								<!-- Launch Button -->
+								<button
+									type="submit"
+									class="w-full mt-3 py-3.5 px-5 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 text-white font-bold text-sm sm:text-base shadow-xl shadow-indigo-600/30 active:scale-[0.98] transition-all flex items-center justify-center gap-2 tracking-wide"
+								>
+									<span>Start Chatting</span>
+									<span class="text-base">💬</span>
+								</button>
+
+								<div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 pt-1 text-[11px] text-neutral-500 text-center">
+									<span>🔒 Ephemeral memory</span>
+									<span>•</span>
+									<span>Strictly 18+</span>
+									<span>•</span>
+									<a href="/safety" class="text-indigo-400 hover:underline">Safety Guidelines</a>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+
+				<!-- RIGHT COLUMN: Main Headline + Short & Crisp Your Room, Your Game Highlights -->
+				<div class="lg:col-span-7 order-1 lg:order-2 flex flex-col justify-center items-center text-center lg:items-start lg:text-left space-y-4 w-full max-w-2xl mx-auto lg:max-w-none">
+
+					<!-- Pill Badges -->
+					<div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+						<div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.09] text-[11px] sm:text-xs font-semibold text-neutral-300 shadow-sm backdrop-blur-md w-fit">
+							<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+							<span class="tracking-wide">Anonymous Online Chat • Free &amp; Safe</span>
+						</div>
+						<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-[11px] sm:text-xs font-semibold text-indigo-300">
+							<span>⚡</span>
+							<span id="heroOrbitCount">5 Topic Lounges Open</span>
+						</div>
+					</div>
+
+					<!-- Main Headline -->
+					<h1 class="text-2xl xs:text-3xl sm:text-4xl lg:text-[42px] xl:text-5xl font-extrabold tracking-tight text-white leading-tight font-['Space_Grotesk',sans-serif]">
+						Talk to Strangers. 100% Free.
+						<span class="block mt-2 text-lg xs:text-xl sm:text-2xl lg:text-[26px] xl:text-[30px] font-extrabold leading-snug bg-gradient-to-r from-indigo-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">
+							No Signup, No Data Stored, Be Anonymous.
+						</span>
+					</h1>
+
+					<!-- Subheadline -->
+					<p class="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-xl">
+						Send direct messages and voice notes in a clean, private environment — no camera needed.
+					</p>
+
+					<!-- Short & Crisp "Your Room. Your Game." Strip -->
+					<div class="w-full glass-panel rounded-2xl p-4 sm:p-5 text-left space-y-3">
+						<div class="flex flex-wrap items-center justify-between gap-2">
+							<h2 class="text-sm sm:text-base font-extrabold text-white font-['Space_Grotesk',sans-serif]">
+								Your Room. Your Game. <span class="text-pink-400">Your Rules.</span>
+							</h2>
+							<a href="/blog" class="text-[11px] font-bold text-indigo-300 hover:underline">
+								Read Guides →
+							</a>
+						</div>
+						<p class="text-xs text-neutral-300 leading-relaxed">
+							Match 1-on-1 or join Topic Lounges in 10 seconds—and play 5 live split-screen games right inside your chat.
+						</p>
+						<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-semibold">
+							<div class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] text-neutral-200 flex items-center gap-1.5">
+								<span>🎮</span><span>5 Live Games</span>
+							</div>
+							<div class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] text-neutral-200 flex items-center gap-1.5">
+								<span>🎧</span><span>Audio &amp; Voice</span>
+							</div>
+							<div class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] text-neutral-200 flex items-center gap-1.5">
+								<span>🔒</span><span>Zero Logs</span>
+							</div>
+							<div class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] text-neutral-200 flex items-center gap-1.5">
+								<span>🛡️</span><span>18+ Moderated</span>
+							</div>
+						</div>
+					</div>
+
+				</div>
+
+			</div>
+
+			<!-- Yellow-Highlighted 18+ Disclaimer Banner -->
+			<div class="mt-6 rounded-2xl bg-yellow-400/20 border border-yellow-400/60 px-4 py-3 sm:px-5 sm:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm shadow-sm">
+				<div class="flex items-start sm:items-center gap-2.5 text-yellow-200 font-semibold leading-snug">
+					<span class="px-2 py-0.5 rounded-md bg-yellow-400 text-slate-950 font-black text-[11px] shrink-0">18+ ONLY</span>
+					<span>
+						<strong>Disclaimer:</strong> This website is strictly for adults aged 18 and above. Minors are strictly prohibited from accessing or using ChatNPlay.
+					</span>
+				</div>
+				<a href="/disclaimer" class="text-xs font-extrabold text-yellow-300 hover:underline shrink-0 self-end sm:self-center">
+					Full Disclaimer →
+				</a>
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Feature Highlights -->
+	<section class="py-14 border-t border-white/[0.06] bg-[#050609] px-4 relative">
+		<div class="max-w-5xl mx-auto">
+			<div class="text-center mb-10">
+				<h2 class="text-xl sm:text-3xl font-bold text-white tracking-tight font-['Space_Grotesk',sans-serif]">
+					Talk to Strangers Online - Free Random Chat
+				</h2>
+				<p class="text-xs sm:text-sm text-neutral-400 mt-2 max-w-xl mx-auto">
+					Enjoy random chat online with zero video pressure or spam bots—just instant chat, clean text, voice notes, and fun games.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+				
+				<!-- Card 1: Privacy First -->
+				<div class="glass-card p-5 rounded-3xl relative overflow-hidden group">
+					<div class="w-10 h-10 rounded-2xl bg-pink-500/10 border border-pink-500/30 text-pink-400 flex items-center justify-center font-bold text-lg mb-3">
+						🫧
+					</div>
+					<h3 class="font-bold text-white text-sm">Privacy First</h3>
+					<p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+						No camera required. Your face and real identity stay completely private while you chat.
+					</p>
+				</div>
+
+				<!-- Card 2: Voice Notes & Crisp Audio -->
+				<div class="glass-card p-5 rounded-3xl relative overflow-hidden group">
+					<div class="w-10 h-10 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center font-bold text-lg mb-3">
+						🎧
+					</div>
+					<h3 class="font-bold text-white text-sm">Voice Notes & Calls</h3>
+					<p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+						Send quick voice messages with waveform previews, or start private audio calls anytime.
+					</p>
+				</div>
+
+				<!-- Card 3: Conversation Starters -->
+				<div class="glass-card p-5 rounded-3xl relative overflow-hidden group">
+					<div class="w-10 h-10 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center font-bold text-lg mb-3">
+						🎲
+					</div>
+					<h3 class="font-bold text-white text-sm">Conversation Starters</h3>
+					<p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+						Not sure what to say? Use 1-click icebreaker questions and topics to start talking easily.
+					</p>
+				</div>
+
+				<!-- Card 4: Safe & Moderated -->
+				<div class="glass-card p-5 rounded-3xl relative overflow-hidden group">
+					<div class="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center font-bold text-lg mb-3">
+						🛡️
+					</div>
+					<h3 class="font-bold text-white text-sm">Safe & Protected</h3>
+					<p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">
+						Automated safety filters actively block spam links, inappropriate content, and bots.
+					</p>
+				</div>
+
+			</div>
+
+			<!-- Comparison Box: Old Chat Sites vs ChatNPlay -->
+			<div class="mt-10 glass-panel rounded-3xl p-6 sm:p-7 border border-white/[0.08] max-w-3xl mx-auto">
+				<h4 class="text-xs font-bold text-white uppercase tracking-wider text-center mb-5">
+					Why Choose ChatNPlay
+				</h4>
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+					<div class="p-4 rounded-2xl bg-red-950/20 border border-red-500/20 space-y-2">
+						<div class="font-bold text-red-300 flex items-center gap-1.5">
+							<span>❌</span> Traditional Chat Sites
+						</div>
+						<ul class="space-y-1.5 text-neutral-400">
+							<li>• Invasive webcam requests & non-consensual video</li>
+							<li>• Spam bots and fake accounts</li>
+							<li>• Unwanted screenshots and recording risks</li>
+							<li>• Cluttered, confusing interfaces</li>
+						</ul>
+					</div>
+
+					<div class="p-4 rounded-2xl bg-emerald-950/20 border border-emerald-500/20 space-y-2">
+						<div class="font-bold text-emerald-300 flex items-center gap-1.5">
+							<span>✅</span> ChatNPlay
+						</div>
+						<ul class="space-y-1.5 text-neutral-300 font-medium">
+							<li>• No cameras • Voice notes & clean text messaging</li>
+							<li>• Fast, real-time 1-on-1 connections</li>
+							<li>• Zero chat logs saved on servers</li>
+							<li>• Free, safe, and moderated 24/7</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<!-- Detailed Platform Guide, Game Instructions, Comparison & Home FAQs -->
+			<div class="mt-10 space-y-8 max-w-4xl mx-auto">
+
+				<!-- 1. What is ChatNPlay? -->
+				<article class="glass-card rounded-3xl p-6 sm:p-8">
+					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-[11px] font-bold uppercase tracking-wider text-indigo-300 mb-3">
+						Platform Overview
+					</div>
+					<h3 class="text-lg sm:text-2xl font-extrabold text-white font-['Space_Grotesk',sans-serif] mb-3">
+						1. What is ChatNPlay?
+					</h3>
+					<div class="space-y-3.5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+						<p>
+							ChatNPlay (<strong class="text-white">chatnplay.chat</strong>) is a free, browser-based anonymous chat and live mini-game platform built for people who want genuine conversations without accounts, webcams, or permanent data trails. Whether you are looking for a quick <strong class="text-neutral-100">free chat with strangers</strong> late at night, spontaneous <strong class="text-neutral-100">random chat online</strong> during a break, or a relaxed space to <strong class="text-neutral-100">chat and make friends</strong> across borders, ChatNPlay pairs real-time messaging with interactive play so conversations never stall at an awkward "hey."
+						</p>
+						<p>
+							Unlike traditional video-roulette sites that pressure users to turn on cameras or expose themselves to unwanted broadcasts, ChatNPlay is strictly <strong class="text-neutral-100">camera-free by design</strong>. You communicate through clean text messages, expressive waveform voice notes, and consent-based live audio calls. On top of 1-on-1 random matching and direct chats, you can jump into open <strong class="text-neutral-100">Topic Lounges</strong> organized around shared moods and interests, roll one-click icebreaker questions, and send emoji reactions in real time.
+						</p>
+						<p>
+							Privacy sits at the core of how ChatNPlay operates. Conversations travel through active server memory strictly for live delivery—once a chat ends or both users disconnect, messages vanish and are never saved into a permanent chat log database. At the same time, automated anti-spam moderation actively filters profanity, off-platform social handle spam, and disguised phone numbers before delivery, giving adults (18+) a calm, respectful environment to <strong class="text-neutral-100">talk to strangers online</strong>.
+						</p>
+					</div>
+				</article>
+
+				<!-- 2. How Easy Is It to Start Chatting? -->
+				<article class="glass-card rounded-3xl p-6 sm:p-8">
+					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-3">
+						Zero-Friction Onboarding
+					</div>
+					<h3 class="text-lg sm:text-2xl font-extrabold text-white font-['Space_Grotesk',sans-serif] mb-3">
+						2. How Easy Is It to Start Chatting?
+					</h3>
+					<div class="space-y-3.5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+						<p>
+							Starting an <strong class="text-neutral-100">instant chat</strong> on ChatNPlay takes roughly ten seconds from the moment you land on the homepage. There are no registration forms, no email confirmation links, no phone OTP codes, and no passwords to remember or reset. Everything you need is right inside the onboarding card at the top of the page.
+						</p>
+						<p>
+							First, enter any nickname you like—or tap the <strong class="text-white">🎲 Random</strong> button to generate a fun alias such as <em>CyberGhost</em> or <em>LofiAstronaut</em>. Next, select your age bracket (18+), pick your country from the flag selector (or choose Worldwide), and tap Male or Female to set your live profile badge. The moment you hit <strong class="text-white">Start Chatting</strong>, your browser connects straight to the live matching engine.
+						</p>
+						<p>
+							Inside the chat workspace, you choose how you want to connect. You can enter the instant <strong class="text-neutral-100">random chat</strong> queue for a spontaneous 1-on-1 pairing, browse the live directory of online users to send a friendly intro message, or step into a Topic Lounge to chat with several people at once. Direct messages start with a smart 2-message intro limit: as soon as your partner replies, unlimited messaging and private voice calling unlock automatically. If a chat isn't clicking, one tap disconnects and moves you on cleanly.
+						</p>
+					</div>
+				</article>
+
+				<!-- 3. Is There Any Charge? -->
+				<article class="glass-card rounded-3xl p-6 sm:p-8">
+					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/25 text-[11px] font-bold uppercase tracking-wider text-emerald-300 mb-3">
+						100% Free Access
+					</div>
+					<h3 class="text-lg sm:text-2xl font-extrabold text-white font-['Space_Grotesk',sans-serif] mb-3">
+						3. Is There Any Charge?
+					</h3>
+					<div class="space-y-3.5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+						<p>
+							<strong class="text-white">No—there is zero charge to use ChatNPlay.</strong> Every core experience on the platform is 100% free for all adult visitors, with no subscription plans, no credit card prompts, and no "VIP" paywall blocking you from talking to people or unlocking features.
+						</p>
+						<p>
+							Many chat websites advertise themselves as free only to lock basic actions behind paid coins or monthly passes—charging you just to filter countries, send voice messages, place audio calls, or reconnect with someone you enjoyed talking to. On ChatNPlay, 1-on-1 matching, direct chats, Topic Lounges, waveform voice notes, WebRTC voice calls, and all five split-screen multiplayer games are completely free from day one.
+						</p>
+						<p>
+							Even social progression features like <strong class="text-neutral-100">Vibe Pass</strong>, daily streak rewards, profile aura styles, and <strong class="text-neutral-100">Saved Vibes</strong> work through Sparks earned organically by staying active—never by pulling out a wallet. You can open ChatNPlay on any phone or desktop browser, chat for five minutes or two hours, and leave without ever paying a cent or handing over billing details.
+						</p>
+					</div>
+				</article>
+
+				<!-- 4. How to Play and Chat at the Same Time? -->
+				<article class="glass-card rounded-3xl p-6 sm:p-8">
+					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-400/25 text-[11px] font-bold uppercase tracking-wider text-pink-300 mb-3">
+						70/30 Split Studio Guide
+					</div>
+					<h3 class="text-lg sm:text-2xl font-extrabold text-white font-['Space_Grotesk',sans-serif] mb-3">
+						4. How to Play and Chat at the Same Time?
+					</h3>
+					<div class="space-y-4 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+						<p>
+							One of the biggest reasons online conversations fizzle out is running out of things to say after introductions. ChatNPlay solves that with a built-in <strong class="text-white">70/30 Split Studio</strong> that lets you <strong class="text-neutral-100">chat and play</strong> live mini-games right inside your conversation—without switching tabs, losing your messages, or installing any extra apps.
+						</p>
+
+						<!-- Short Actual Steps -->
+						<div class="rounded-2xl bg-[#0c0f1a]/90 border border-white/[0.08] p-4 sm:p-5">
+							<h4 class="text-xs sm:text-sm font-bold text-white mb-3">
+								Quick Steps to Play While Chatting:
+							</h4>
+							<ol class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-neutral-300">
+								<li class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+									<span class="font-extrabold text-indigo-300 block mb-0.5">Step 1 — Match with a Partner</span>
+									Join random chat or open an active 1-on-1 direct chat so the message bar is unlocked.
+								</li>
+								<li class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+									<span class="font-extrabold text-pink-300 block mb-0.5">Step 2 — Tap the Games Button</span>
+									Click the glowing <strong class="text-white">Games</strong> button next to your text box (or pick a 1-tap starter game).
+								</li>
+								<li class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+									<span class="font-extrabold text-cyan-300 block mb-0.5">Step 3 — Choose Game &amp; Rounds</span>
+									Pick any of the 5 games and match length. An instant invite card drops directly into your partner's chat.
+								</li>
+								<li class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+									<span class="font-extrabold text-amber-300 block mb-0.5">Step 4 — Play in Split Screen</span>
+									Once accepted, the interactive game board opens beside your live chat feed so you can tease, guess, and message in real time.
+								</li>
+							</ol>
+						</div>
+
+						<p>
+							Every game inside the drawer is designed for two strangers to break the ice effortlessly while keeping full chat open right alongside the board:
+						</p>
+
+						<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs">
+							<div class="p-4 rounded-2xl bg-[#0e111d] border border-pink-500/20 space-y-1.5">
+								<div class="font-bold text-white text-sm">🎨 Draw &amp; Guess (3, 5, or 10 Rounds)</div>
+								<p class="text-neutral-400 leading-relaxed">
+									Choose a quick 3-round, classic 5-round, or marathon 10-round match. Players take turns picking a secret word and sketching on a live neon canvas with 12 colors, brush sizes, paint bucket fill, and undo—while the other player races the timer to type guesses and chat live.
+								</p>
+							</div>
+
+							<div class="p-4 rounded-2xl bg-[#0e111d] border border-amber-500/20 space-y-1.5">
+								<div class="font-bold text-white text-sm">🃏 Flip the Card (4×4 · 3 or 5 Rounds)</div>
+								<p class="text-neutral-400 leading-relaxed">
+									A 4×4 memory matrix where you and your partner take turns flipping two tiles to uncover matching emoji pairs. Finding a pair scores points and sparks friendly banter in the side chat panel as you race to win the series.
+								</p>
+							</div>
+
+							<div class="p-4 rounded-2xl bg-[#0e111d] border border-indigo-500/20 space-y-1.5">
+								<div class="font-bold text-white text-sm">🔮 Vibe Sync (Blind Reveal · 5 Categories)</div>
+								<p class="text-neutral-400 leading-relaxed">
+									Pick from <em>Surprise Mix</em>, <em>Chill Vibes</em>, <em>Would You Rather</em>, <em>Deep 3AM</em>, or <em>Flirt &amp; Spicy</em>. Both players lock in their answers secretly first—once both answer, both choices reveal together and calculate your live vibe compatibility.
+								</p>
+							</div>
+
+							<div class="p-4 rounded-2xl bg-[#0e111d] border border-cyan-500/20 space-y-1.5">
+								<div class="font-bold text-white text-sm">❌⭕ Tic-Tac-Toe &amp; 🪨📄✂️ RPS Best of 3</div>
+								<p class="text-neutral-400 leading-relaxed">
+									Want something super fast? Launch a 3×3 <strong>Tic-Tac-Toe</strong> board or a Best-of-3 <strong>Stone Paper Scissors</strong> showdown where each move stays hidden until both players lock in. You can also tap the <strong>🎲 Dice</strong> button anytime to drop a random Icebreaker question.
+								</p>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<!-- 5. ChatNPlay vs. Big Login-Required Platforms -->
+				<article class="glass-card rounded-3xl p-6 sm:p-8">
+					<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-400/25 text-[11px] font-bold uppercase tracking-wider text-amber-300 mb-3">
+						Platform Comparison
+					</div>
+					<h3 class="text-lg sm:text-2xl font-extrabold text-white font-['Space_Grotesk',sans-serif] mb-3">
+						5. ChatNPlay vs. Big Platforms That Demand Login or Signup
+					</h3>
+					<p class="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-4">
+						Most well-known social networks, dating apps, and major chat platforms force visitors through lengthy sign-up funnels—asking for phone numbers, email addresses, Google/Apple logins, or selfie verification—before letting you say a single word. They also archive your messages indefinitely and gate basic features behind paid tiers. Here is how <strong class="text-white">ChatNPlay</strong> compares side-by-side:
+					</p>
+
+					<div class="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#0b0e19]">
+						<table class="w-full text-left text-xs border-collapse">
+							<thead>
+								<tr class="border-b border-white/[0.08] bg-white/[0.03] text-neutral-200">
+									<th class="py-3 px-4 font-bold">Feature</th>
+									<th class="py-3 px-4 font-bold text-emerald-300">✅ ChatNPlay (chatnplay.chat)</th>
+									<th class="py-3 px-4 font-bold text-red-300">❌ Big Login-First Platforms</th>
+								</tr>
+							</thead>
+							<tbody class="divide-y divide-white/[0.06] text-neutral-300">
+								<tr>
+									<td class="py-3 px-4 font-semibold text-white">Account / Signup</td>
+									<td class="py-3 px-4">No signup, no email, no phone number required</td>
+									<td class="py-3 px-4 text-neutral-400">Mandatory email, phone OTP, or Google/Meta login</td>
+								</tr>
+								<tr>
+									<td class="py-3 px-4 font-semibold text-white">Time to First Chat</td>
+									<td class="py-3 px-4">Under 10 seconds straight from homepage</td>
+									<td class="py-3 px-4 text-neutral-400">3–10 minutes of profile setup &amp; verification</td>
+								</tr>
+								<tr>
+									<td class="py-3 px-4 font-semibold text-white">Chat History Storage</td>
+									<td class="py-3 px-4">Ephemeral memory only — zero chat logs stored</td>
+									<td class="py-3 px-4 text-neutral-400">Permanent cloud transcripts &amp; behavioral profiling</td>
+								</tr>
+								<tr>
+									<td class="py-3 px-4 font-semibold text-white">Cost &amp; Paywalls</td>
+									<td class="py-3 px-4">100% free matching, calls, lounges &amp; games</td>
+									<td class="py-3 px-4 text-neutral-400">Subscriptions, coin packs, or locked filters</td>
+								</tr>
+								<tr>
+									<td class="py-3 px-4 font-semibold text-white">Camera Exposure</td>
+									<td class="py-3 px-4">Zero cameras — text, voice notes &amp; audio calls</td>
+									<td class="py-3 px-4 text-neutral-400">Forced camera prompts or unwanted video feeds</td>
+								</tr>
+								<tr>
+									<td class="py-3 px-4 font-semibold text-white">Built-in Activities</td>
+									<td class="py-3 px-4">5 live split-screen games while chatting</td>
+									<td class="py-3 px-4 text-neutral-400">Plain text box only — easy to run out of topics</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</article>
+
+				<!-- 6. Home Page FAQs (12 Questions & Answers) -->
+				<article class="glass-card rounded-3xl p-6 sm:p-8">
+					<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+						<div>
+							<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-2">
+								Frequently Asked Questions
+							</div>
+							<h3 class="text-lg sm:text-2xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">
+								Quick Answers About Chatting &amp; Playing on ChatNPlay
+							</h3>
+						</div>
+						<a href="/faq" class="text-xs font-semibold text-indigo-300 hover:text-indigo-200 hover:underline shrink-0">
+							View Full FAQ Page →
+						</a>
+					</div>
+
+					<div class="space-y-3">
+						{homeFaqs.map((item, idx) => (
+							<details
+								open={idx < 2}
+								class="group bg-[#0c0f1a]/90 border border-white/[0.08] open:border-indigo-400/40 rounded-2xl p-4 sm:p-5 transition-colors"
+							>
+								<summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-white text-xs sm:text-sm">
+									<span>{item.q}</span>
+									<span class="text-indigo-300 text-base font-extrabold shrink-0 group-open:rotate-45 transition-transform">+</span>
+								</summary>
+								<p class="mt-2.5 text-xs sm:text-[13px] text-neutral-300 leading-relaxed border-t border-white/[0.06] pt-2.5">
+									{item.a}
+								</p>
+							</details>
+						))}
+					</div>
+				</article>
+
+			</div>
+
+			<!-- Natural SEO & Platform Overview -->
+			<div class="mt-8 glass-card rounded-3xl p-6 sm:p-7 max-w-4xl mx-auto text-center sm:text-left">
+				<h3 class="text-sm sm:text-base font-bold text-white font-['Space_Grotesk',sans-serif] mb-2">
+					Free Chats with Strangers : Be Anonymous
+				</h3>
+				<p class="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
+					Whether you want a quick <strong class="text-neutral-200 font-semibold">free chat with strangers</strong>, spontaneous <strong class="text-neutral-200 font-semibold">random chat online</strong>, or a calm space for <strong class="text-neutral-200 font-semibold">chatting online</strong> and <strong class="text-neutral-200 font-semibold">online chatting</strong> without creating an account, ChatNPlay connects you in seconds. Pick a nickname to <strong class="text-neutral-200 font-semibold">talk to stranger</strong> matches worldwide, start a 1-on-1 <strong class="text-neutral-200 font-semibold">chat with stranger</strong> partners or explore topic lounges to <strong class="text-neutral-200 font-semibold">chat with girls online</strong> and guys across countries, or <strong class="text-neutral-200 font-semibold">chat and play</strong> built-in games like Draw &amp; Guess and Vibe Sync to <strong class="text-neutral-200 font-semibold">chat and make friends</strong> and <strong class="text-neutral-200 font-semibold">make friends online</strong> effortlessly. Every <strong class="text-neutral-200 font-semibold">instant chat</strong>, <strong class="text-neutral-200 font-semibold">random chat</strong>, and <strong class="text-neutral-200 font-semibold">online chat</strong> room stays camera-free and anonymous—so you can enjoy safe <strong class="text-neutral-200 font-semibold">stranger chat</strong> and <strong class="text-neutral-200 font-semibold">chat online</strong> anytime.
+				</p>
+			</div>
+
+		</div>
+	</section>
+
 </Layout>
+
+<script>
+	// Cool Gen-Z Nickname Generator
+	const RANDOM_NAMES = [
+		'CyberGhost',
+		'LofiAstronaut',
+		'NightOwl404',
+		'VelvetViper',
+		'PixelDrifter',
+		'CosmicRebel',
+		'NeonSamurai',
+		'Overthinker99',
+		'VibeNomad',
+		'StarGazerX',
+		'SolarFlare',
+		'AuraChaser'
+	];
+
+	const nickInput = document.getElementById('nickInput') as HTMLInputElement;
+	const displayNick = document.getElementById('displayNick');
+	const randomNickBtn = document.getElementById('randomNickBtn');
+	const genderRadios = document.querySelectorAll('input[name="genderRadio"]') as NodeListOf<HTMLInputElement>;
+	const liveAvatar = document.getElementById('liveAvatar');
+
+	// Random Nickname click
+	randomNickBtn?.addEventListener('click', () => {
+		const randomChosen = RANDOM_NAMES[Math.floor(Math.random() * RANDOM_NAMES.length)];
+		if (nickInput) {
+			nickInput.value = randomChosen;
+			if (displayNick) displayNick.textContent = randomChosen;
+		}
+	});
+
+	nickInput?.addEventListener('input', () => {
+		if (displayNick) {
+			displayNick.textContent = nickInput.value.trim() || 'Stranger';
+		}
+	});
+
+	function updateGenderUI() {
+		genderRadios.forEach((radio) => {
+			const label = radio.closest('.gender-btn');
+			if (!label) return;
+			const spanText = label.querySelector('span');
+
+			if (radio.checked) {
+				if (radio.value === 'female') {
+					label.classList.add('border-pink-500/80', 'bg-pink-500/15', 'shadow-pink-500/20');
+					label.classList.remove('border-neutral-800', 'bg-[#11131c]/90', 'border-cyan-500/80', 'bg-cyan-500/15');
+					spanText?.classList.add('text-white');
+					spanText?.classList.remove('text-neutral-400');
+
+					// Update Live Avatar preview to Neon Rose
+					if (liveAvatar) {
+						liveAvatar.className = 'relative w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 bg-gradient-to-tr from-rose-500 via-pink-500 to-rose-400 text-white shadow-lg shadow-pink-500/25 border border-pink-400/40';
+					}
+				} else {
+					label.classList.add('border-cyan-500/80', 'bg-cyan-500/15', 'shadow-cyan-500/20');
+					label.classList.remove('border-neutral-800', 'bg-[#11131c]/90', 'border-pink-500/80', 'bg-pink-500/15');
+					spanText?.classList.add('text-white');
+					spanText?.classList.remove('text-neutral-400');
+
+					// Update Live Avatar preview to Electric Cyan
+					if (liveAvatar) {
+						liveAvatar.className = 'relative w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 bg-gradient-to-tr from-cyan-600 via-sky-500 to-blue-500 text-white shadow-lg shadow-cyan-500/25 border border-sky-400/40';
+					}
+				}
+			} else {
+				label.classList.remove('border-cyan-500/80', 'border-pink-500/80', 'bg-cyan-500/15', 'bg-pink-500/15');
+				label.classList.add('border-neutral-800', 'bg-[#11131c]/90');
+				spanText?.classList.remove('text-white');
+				spanText?.classList.add('text-neutral-400');
+			}
+		});
+	}
+
+	const countrySelect = document.getElementById('countryInput') as HTMLSelectElement;
+	const updateCountryFlagUI = () => {
+		const selectedOpt = countrySelect?.selectedOptions[0];
+		const code = (selectedOpt?.value || 'IN').toLowerCase();
+		const flagImg = document.getElementById('selectedCountryFlagImg') as HTMLImageElement;
+		const displayFlag = document.getElementById('displayFlag') as HTMLImageElement;
+		const src = code === 'global' ? '/flags/globe.svg' : `/flags/${code}.png`;
+		if (flagImg) flagImg.src = src;
+		if (displayFlag) displayFlag.src = src;
+	};
+
+	genderRadios.forEach((r) => {
+		r.addEventListener('change', updateGenderUI);
+	});
+	countrySelect?.addEventListener('change', updateCountryFlagUI);
+
+	// Restore from localStorage preferences
+	try {
+		const saved = localStorage.getItem('vibechat_profile_pref') || localStorage.getItem('vibechat_profile');
+		if (saved) {
+			const p = JSON.parse(saved);
+			const age = document.getElementById('ageInput') as HTMLSelectElement;
+			const country = document.getElementById('countryInput') as HTMLSelectElement;
+
+			if (nickInput && p.nickname) {
+				nickInput.value = p.nickname;
+				if (displayNick) displayNick.textContent = p.nickname;
+			}
+			if (age && p.age) age.value = p.age;
+			if (country && p.countryCode) {
+				country.value = p.countryCode;
+			}
+			if (p.gender) {
+				const targetRadio = document.querySelector(`input[name="genderRadio"][value="${p.gender}"]`) as HTMLInputElement;
+				if (targetRadio) {
+					targetRadio.checked = true;
+				}
+			}
+		}
+	} catch (e) {
+		console.error(e);
+	}
+
+	updateGenderUI();
+	updateCountryFlagUI();
+
+	// Form Submit
+	const form = document.getElementById('onboardingForm');
+	form?.addEventListener('submit', (e) => {
+		e.preventDefault();
+
+		let userId = 'usr_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 7);
+		sessionStorage.setItem('vibechat_uid', userId);
+
+		const nick = nickInput?.value.trim() || 'Stranger';
+		const age = (document.getElementById('ageInput') as HTMLSelectElement)?.value || '22';
+		const countrySelect = document.getElementById('countryInput') as HTMLSelectElement;
+		const selectedCountryOption = countrySelect?.selectedOptions[0];
+		const countryCode = selectedCountryOption?.value || 'IN';
+		const countryName = selectedCountryOption?.getAttribute('data-name') || 'India';
+		const countryFlag = selectedCountryOption?.getAttribute('data-flag') || '🇮🇳';
+
+		const selectedRadio = document.querySelector('input[name="genderRadio"]:checked') as HTMLInputElement;
+		const gender = selectedRadio ? selectedRadio.value : 'male';
+
+		const profile = {
+			userId,
+			nickname: nick,
+			age,
+			gender,
+			country: countryName,
+			countryCode,
+			countryFlag,
+			topics: []
+		};
+
+		sessionStorage.setItem('vibechat_profile', JSON.stringify(profile));
+		localStorage.setItem('vibechat_profile_pref', JSON.stringify({
+			nickname: nick,
+			age,
+			gender,
+			country: countryName,
+			countryCode,
+			countryFlag,
+			topics: []
+		}));
+		window.location.href = '/chat';
+	});
+</script>

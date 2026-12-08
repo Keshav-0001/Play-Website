@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG, absoluteUrl } from '../config/site';
+
+const aboutSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'AboutPage',
+	name: `About ${SITE_CONFIG.name}`,
+	url: absoluteUrl('/about'),
+	description:
+		'Learn how ChatNPlay makes anonymous stranger chat safer, camera-free, ephemeral, and fun with live split-screen games and topic lounges.'
+};
+---
+
+<Layout
+	title="Free Chats with Strangers : Be Anonymous — About ChatNPlay"
+	description="Discover how ChatNPlay powers free random chat online: 100% ephemeral anonymous conversations, zero-camera safety, automated anti-spam moderation, topic lounges, and live split-screen games."
+	schema={aboutSchema}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="text-center mb-12">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-xs font-semibold text-cyan-300 mb-3">
+				About {SITE_CONFIG.name}
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif] tracking-tight">
+				Real Conversations, Zero Cameras, Built-In Games
+			</h1>
+			<p class="text-sm text-neutral-400 mt-3 max-w-2xl mx-auto leading-relaxed">
+				{SITE_CONFIG.name} is an ephemeral anonymous chat platform designed to bring back spontaneous online conversations without accounts, persistent message tracking, or webcam exposure.
+			</p>
+		</div>
+
+		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed">
+			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+				<h2 class="text-lg font-bold text-white mb-2 font-['Space_Grotesk',sans-serif]">Why We Built {SITE_CONFIG.name}</h2>
+				<p class="text-neutral-300">
+					Older random chat platforms suffered from three broken problems: intrusive webcams, unmoderated spam bots, and dead silence after saying "hi". {SITE_CONFIG.name} solves all three by combining a strictly camera-free architecture, proactive automated moderation, and interactive 70/30 split-screen games you can play while chatting with your partner.
+				</p>
+			</section>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+				<section class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+					<div class="text-xl mb-2">🔒</div>
+					<h2 class="text-base font-bold text-white mb-1.5">Ephemeral by Design</h2>
+					<p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">
+						No email sign-up, phone number, or permanent chat database. Direct chat history lives strictly in active session memory and clears automatically when the session ends.
+					</p>
+				</section>
+
+				<section class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+					<div class="text-xl mb-2">🎮</div>
+					<h2 class="text-base font-bold text-white mb-1.5">Play Games While Chatting</h2>
+					<p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">
+						Break awkward silences instantly with <strong>Draw &amp; Guess</strong>, <strong>4×4 Flip the Card</strong>, <strong>Tic-Tac-Toe</strong>, <strong>RPS</strong>, and <strong>Blind Vibe Sync</strong> in side-by-side 70/30 view.
+					</p>
+				</section>
+
+				<section class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+					<div class="text-xl mb-2">🎧</div>
+					<h2 class="text-base font-bold text-white mb-1.5">Consent-First Live Voice Calls</h2>
+					<p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">
+						Voice calling unlocks only after both people exchange messages and agree to connect. Calls run peer-to-peer with instant mute and hang-up controls.
+					</p>
+				</section>
+
+				<section class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+					<div class="text-xl mb-2">🛡️</div>
+					<h2 class="text-base font-bold text-white mb-1.5">Active Abuse &amp; Spam Protection</h2>
+					<p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">
+						Our real-time filter blocks abusive slurs, off-platform social/handle spam, and disguised phone numbers automatically before they reach another user.
+					</p>
+				</section>
+			</div>
+
+			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+				<div>
+					<h2 class="text-base font-bold text-white">Questions or Safety Feedback?</h2>
+					<p class="text-xs sm:text-sm text-neutral-400 mt-1">
+						Read our <a href="/faq" class="text-cyan-300 hover:underline">FAQ</a>, review our <a href="/safety" class="text-cyan-300 hover:underline">Safety Code</a>, or reach out on our <a href="/contact" class="text-cyan-300 hover:underline">Contact page</a>.
+					</p>
+				</div>
+				<a
+					href="/"
+					class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs sm:text-sm shrink-0 transition-all"
+				>
+					Start Chatting Free →
+				</a>
+			</section>
+		</div>
+	</div>
+</Layout>

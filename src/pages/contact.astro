@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG, absoluteUrl } from '../config/site';
+
+const contactSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'ContactPage',
+	name: `Contact ${SITE_CONFIG.name}`,
+	url: absoluteUrl('/contact'),
+	description: `Contact ${SITE_CONFIG.name} for user support, safety escalation, bug reports, or privacy and DMCA requests.`
+};
+---
+
+<Layout
+	title={`Contact & Support — ${SITE_CONFIG.name}`}
+	description={`Get in touch with the ${SITE_CONFIG.name} team for support, safety reports, privacy requests, bug reports, or DMCA inquiries.`}
+	schema={contactSchema}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="text-center mb-10">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-indigo-300 mb-3">
+				Support &amp; Trust Desk
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">Contact {SITE_CONFIG.name}</h1>
+			<p class="text-sm text-neutral-400 mt-2 max-w-xl mx-auto">
+				Need help, spotted a bug, or want to report a safety or legal concern? Use the appropriate channel below.
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+				<div class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1.5">General Support &amp; Feedback</div>
+				<h2 class="text-base font-bold text-white mb-2">Help, Bugs &amp; Feature Requests</h2>
+				<p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4">
+					Questions about Topic Lounges, Vibe Pass, split-screen games, or connection issues? Email our support desk anytime.
+				</p>
+				<a
+					href={`mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent(`${SITE_CONFIG.name} Support Inquiry`)}`}
+					class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition-all"
+				>
+					✉️ {SITE_CONFIG.supportEmail}
+				</a>
+			</div>
+
+			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+				<div class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-1.5">Trust, Safety &amp; Legal</div>
+				<h2 class="text-base font-bold text-white mb-2">Abuse Escalation, Privacy &amp; DMCA</h2>
+				<p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4">
+					For urgent safety violations, minor-safety alerts, privacy inquiries, or takedown notices, contact our trust team directly.
+				</p>
+				<a
+					href={`mailto:${SITE_CONFIG.safetyEmail}?subject=${encodeURIComponent(`${SITE_CONFIG.name} Safety / Legal Report`)}`}
+					class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs font-bold transition-all"
+				>
+					🛡️ {SITE_CONFIG.safetyEmail}
+				</a>
+			</div>
+		</div>
+
+		<div class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl space-y-5">
+			<div>
+				<h2 class="text-base font-bold text-white">In-Chat Moderation Is Instant</h2>
+				<p class="text-xs sm:text-sm text-neutral-400 mt-1 leading-relaxed">
+					If someone violates our <a href="/guidelines" class="text-cyan-300 hover:underline">Community Guidelines</a> during a live conversation, use the in-chat <strong>Block</strong> or <strong>Report</strong> buttons immediately—you never have to wait for email review to disconnect safely.
+				</p>
+			</div>
+
+			<div class="border-t border-white/[0.07] pt-5">
+				<h2 class="text-base font-bold text-white">Before Reaching Out</h2>
+				<p class="text-xs sm:text-sm text-neutral-400 mt-1 leading-relaxed">
+					Remember that ChatNPlay does not store chat transcripts or require user accounts. If you are reporting a bug, please include your browser name, device type (desktop or mobile), and a brief description of what happened. You can also check our <a href="/faq" class="text-cyan-300 hover:underline">FAQ page</a> for quick answers.
+				</p>
+			</div>
+		</div>
+	</div>
+</Layout>

@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+	title={`Privacy Policy — ${SITE_CONFIG.name}`}
+	description="Read ChatNPlay's Privacy Policy: zero personal identifiers collected, ephemeral in-memory chat with zero saved logs, local browser storage, and automated safety screening."
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="mb-10">
+			<h1 class="text-3xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">Privacy Policy</h1>
+			<p class="text-xs text-neutral-400 mt-2">Last updated: {SITE_CONFIG.legalUpdatedLabel} • 100% Ephemeral &amp; Anonymous</p>
+		</div>
+
+		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">1. We Collect No Personal Identifiers</h2>
+				<p>
+					ChatNPlay does not request, collect, or store your email address, phone number, real name, physical address, or payment details. You join using an arbitrary nickname and age bracket of your choice.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">2. Ephemeral Chat Messages (Zero Logs)</h2>
+				<p>
+					Private messages exchanged during a chat are transmitted in memory via encrypted WebSockets directly between participants. Once a conversation is ended or disconnected, the room and its message payloads are permanently cleared from memory. We do not store chat histories on disk or in persistent databases.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">3. Browser Local Storage</h2>
+				<p>
+					We store your selected nickname, age range, and topic preferences locally on your own device using standard browser <code class="text-indigo-300">localStorage</code>. This data never leaves your device unless sent as ephemeral matchmaking criteria. You can clear this anytime by resetting your browser cookies/storage.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">4. No Sale of User Data</h2>
+				<p>
+					We do not sell, rent, or trade user information or conversation transcripts to data brokers, ad networks, or third parties under any circumstances.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">5. Automated Moderation & Security</h2>
+				<p>
+					Automated heuristics operate in-flight to detect profanity, disguised phone number spam, and unauthorized social handles before message delivery. These checks are conducted in memory and are discarded immediately after processing.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">6. Contact for Privacy Questions</h2>
+				<p>
+					If you have any questions about privacy or data handling, email us at <a href={`mailto:${SITE_CONFIG.safetyEmail}`} class="text-cyan-300 hover:underline">{SITE_CONFIG.safetyEmail}</a> or visit our <a href="/contact" class="text-cyan-300 hover:underline">Contact page</a>.
+				</p>
+			</section>
+		</div>
+	</div>
+</Layout>

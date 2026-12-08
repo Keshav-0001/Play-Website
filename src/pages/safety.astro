@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+	title={`Safety & Trust Code — ${SITE_CONFIG.name}`}
+	description="Learn how ChatNPlay protects users: strict 18+ requirement, zero-camera architecture, automated anti-scam and profanity filtering, and instant disconnect or reporting."
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="text-center mb-12">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-indigo-400 mb-3">
+				Trust & Safety
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white">Safety Guidelines & Community Standards</h1>
+			<p class="text-sm text-neutral-400 mt-2 max-w-xl mx-auto">
+				ChatNPlay was built specifically to eliminate the abuse, harassment, and predatory behavior that ruined older stranger-chat platforms.
+			</p>
+		</div>
+
+		<div class="space-y-6">
+			<!-- Rule 1 -->
+			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+				<div class="flex items-start gap-4">
+					<div class="w-10 h-10 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center font-bold shrink-0">
+						18+
+					</div>
+					<div>
+						<h2 class="text-base font-bold text-white">Strictly Adults 18 and Over</h2>
+						<p class="text-sm text-neutral-400 mt-1 leading-relaxed">
+							ChatNPlay is exclusively for adults. Anyone who indicates they are a minor, or any user engaging with minors, is permanently banned across their session and IP network. Zero exceptions.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Rule 2 -->
+			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+				<div class="flex items-start gap-4">
+					<div class="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold shrink-0">
+						📷
+					</div>
+					<div>
+						<h2 class="text-base font-bold text-white">Zero Cameras Policy</h2>
+						<p class="text-sm text-neutral-400 mt-1 leading-relaxed">
+							Traditional video chat platforms (like Omegle or Chatroulette) exposed users to non-consensual flashing, recorded footage, and sextortion. By design, ChatNPlay has <strong>no camera support</strong>. We focus on real conversation, thoughts, and shared hobbies.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Rule 3 -->
+			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+				<div class="flex items-start gap-4">
+					<div class="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center font-bold shrink-0">
+						🛡️
+					</div>
+					<div>
+						<h2 class="text-base font-bold text-white">Automated Anti-Scam Shield</h2>
+						<p class="text-sm text-neutral-400 mt-1 leading-relaxed">
+							Bots and predatory users frequently try to funnel people to third-party apps (Snapchat, Instagram, Telegram, WhatsApp) to execute financial or extortion scams. Our real-time engine automatically detects and blocks phone numbers and off-platform social handles in early messages.
+						</p>
+					</div>
+				</div>
+			</div>
+
+			<!-- Rule 4 -->
+			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+				<div class="flex items-start gap-4">
+					<div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold shrink-0">
+						⛔
+					</div>
+					<div>
+						<h2 class="text-base font-bold text-white">Silent Disconnect & Reporting</h2>
+						<p class="text-sm text-neutral-400 mt-1 leading-relaxed">
+							If someone makes you uncomfortable, tap <strong>"Next"</strong> or <strong>"Report"</strong>. The connection is severed instantly without notifying the other party, and you will never be matched with that session again.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="mt-10 text-center space-y-4">
+			<a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 transition-all">
+				<span>Start Chatting Free</span>
+				<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+				</svg>
+			</a>
+			<p class="text-xs text-neutral-400">
+				Also review our <a href="/guidelines" class="text-cyan-300 hover:underline">Community Guidelines</a>, <a href="/privacy" class="text-cyan-300 hover:underline">Privacy Policy</a>, and <a href="/disclaimer" class="text-cyan-300 hover:underline">Disclaimer</a>.
+			</p>
+		</div>
+	</div>
+</Layout>

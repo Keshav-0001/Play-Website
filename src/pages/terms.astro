@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
+---
+
+<Layout
+	title={`Terms of Service — ${SITE_CONFIG.name}`}
+	description="Read ChatNPlay's Terms of Service covering 18+ eligibility, prohibited conduct, automated moderation, and acceptable platform usage."
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="mb-10">
+			<h1 class="text-3xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">Terms of Service</h1>
+			<p class="text-xs text-neutral-400 mt-2">Effective: {SITE_CONFIG.legalUpdatedLabel}</p>
+		</div>
+
+		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">1. Eligibility</h2>
+				<p>
+					You must be at least 18 years of age to access or use ChatNPlay. If you are under the age of 18, you are strictly prohibited from using this service.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">2. Prohibited Conduct</h2>
+				<p>Users must not engage in:</p>
+				<ul class="list-disc list-inside mt-2 space-y-1 text-neutral-400">
+					<li>Any exploitation, discussion, or promotion involving minors.</li>
+					<li>Harassment, threats, stalking, hate speech, or defamation.</li>
+					<li>Distribution of malware, phishing links, or automated bot messaging.</li>
+					<li>Commercial advertising or mass unsolicited outreach.</li>
+				</ul>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">3. Termination &amp; Moderation</h2>
+				<p>
+					We reserve the right to reject prohibited messages, disconnect violating sessions, or block connections that violate these Terms or our <a href="/guidelines" class="text-cyan-300 hover:underline">Community Guidelines</a>.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">4. Contact &amp; Legal Notices</h2>
+				<p>
+					For legal inquiries or takedown notices, reach us via <a href="/contact" class="text-cyan-300 hover:underline">our Contact page</a> or <a href={`mailto:${SITE_CONFIG.safetyEmail}`} class="text-cyan-300 hover:underline">{SITE_CONFIG.safetyEmail}</a>.
+				</p>
+			</section>
+		</div>
+	</div>
+</Layout>

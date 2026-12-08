@@ -1,0 +1,152 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG, absoluteUrl } from '../config/site';
+import { BLOG_CATEGORIES, BLOG_POSTS } from '../data/blogPosts';
+
+const blogSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Blog',
+	name: `${SITE_CONFIG.name} Blog`,
+	url: absoluteUrl('/blog'),
+	description:
+		'Articles on the art of attraction, human psychology, presence, confidence, posture, communication skills, attachments, and emotions.',
+	blogPost: BLOG_POSTS.map((post) => ({
+		'@type': 'BlogPosting',
+		headline: post.title,
+		description: post.excerpt,
+		url: absoluteUrl(`/blog/${post.slug}`)
+	}))
+};
+---
+
+<Layout
+	title={`Blog — Psychology, Presence, Confidence & Communication | ${SITE_CONFIG.name}`}
+	description="Explore ChatNPlay's blog cards on the art of attraction lessons, human psychology, personal presence, confidence, posture, communication skills, attachments, and emotions."
+	schema={blogSchema}
+>
+	<div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 w-full">
+		<!-- Blog Header -->
+		<div class="text-center mb-10">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-xs font-semibold text-indigo-300 mb-3">
+				{SITE_CONFIG.name} Journal • {BLOG_POSTS.length} Articles
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif] tracking-tight">
+				Psychology, Presence &amp; Art of Connection
+			</h1>
+			<p class="text-xs sm:text-sm text-neutral-400 mt-2.5 max-w-2xl mx-auto leading-relaxed">
+				Pick any card below to open the full article—covering art of attraction lessons, human psychology, presence, confidence, posture, communication skills, attachments, and emotions.
+			</p>
+
+			<!-- Category Filter Chips -->
+			<div class="mt-6 flex flex-wrap items-center justify-center gap-2" id="blogFilterBar">
+				{BLOG_CATEGORIES.map((cat, idx) => (
+					<button
+						type="button"
+						data-blog-filter={cat}
+						class={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border ${
+							idx === 0
+								? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white border-transparent shadow-md shadow-indigo-600/25'
+								: 'bg-white/[0.05] text-neutral-300 border-white/[0.1] hover:bg-indigo-500/10'
+						}`}
+					>
+						{cat}
+					</button>
+				))}
+			</div>
+		</div>
+
+		<!-- Card Grid (Click Any Card to Open Dedicated Full Article Page) -->
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="blogCardsGrid">
+			{BLOG_POSTS.map((post) => (
+				<a
+					href={`/blog/${post.slug}`}
+					data-category={post.category}
+					class="blog-card group glass-card rounded-3xl p-6 flex flex-col justify-between transition-all cursor-pointer"
+				>
+					<div>
+						<!-- Card Top Row -->
+						<div class="flex items-center justify-between gap-2 mb-4">
+							<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-500/12 border border-pink-400/30 text-[11px] font-bold text-pink-300">
+								<span>{post.emoji}</span>
+								<span>{post.topic}</span>
+							</div>
+							<span class="text-[11px] font-semibold text-cyan-300 shrink-0">{post.readTime}</span>
+						</div>
+
+						<!-- Title -->
+						<h2 class="text-base sm:text-lg font-extrabold text-white font-['Space_Grotesk',sans-serif] leading-snug group-hover:text-indigo-300 transition-colors mb-2.5">
+							{post.title}
+						</h2>
+
+						<!-- Excerpt -->
+						<p class="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
+							{post.excerpt}
+						</p>
+					</div>
+
+					<!-- Card Footer -->
+					<div class="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs font-bold">
+						<span class="text-neutral-500 font-medium">{post.date}</span>
+						<span class="text-indigo-300 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
+							<span>Read Full Article</span>
+							<span>→</span>
+						</span>
+					</div>
+				</a>
+			))}
+		</div>
+
+		<!-- Bottom CTA -->
+		<div class="mt-12 glass-panel rounded-3xl p-6 sm:p-8 text-center">
+			<h2 class="text-lg sm:text-xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">
+				Put These Communication Skills Into Practice Live
+			</h2>
+			<p class="text-xs sm:text-sm text-neutral-400 mt-1.5 max-w-lg mx-auto">
+				Start a free anonymous chat on {SITE_CONFIG.name}—zero sign-up, zero stored logs, and 5 split-screen games.
+			</p>
+			<div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+				<a
+					href="/"
+					class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/25 transition-all"
+				>
+					Start Chatting Free →
+				</a>
+				<a
+					href="/faq"
+					class="px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-neutral-200 text-xs sm:text-sm font-bold transition-all"
+				>
+					Read FAQ
+				</a>
+			</div>
+		</div>
+	</div>
+</Layout>
+
+<script is:inline>
+	(function () {
+		const buttons = document.querySelectorAll('[data-blog-filter]');
+		const cards = document.querySelectorAll('.blog-card');
+
+		buttons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const selected = btn.getAttribute('data-blog-filter') || 'All';
+
+				buttons.forEach((b) => {
+					const isSelected = b === btn;
+					b.className = isSelected
+						? 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white border-transparent shadow-md shadow-indigo-600/25'
+						: 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border bg-white/[0.05] text-neutral-300 border-white/[0.1] hover:bg-indigo-500/10';
+				});
+
+				cards.forEach((card) => {
+					const cat = card.getAttribute('data-category');
+					if (selected === 'All' || cat === selected) {
+						card.classList.remove('hidden');
+					} else {
+						card.classList.add('hidden');
+					}
+				});
+			});
+		});
+	})();
+</script>

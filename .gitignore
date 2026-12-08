@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local sqlite database
+server/data/
+*.db
+*.db-*

@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ChatRoom from '../components/ChatRoom.jsx';
+---
+
+<Layout
+	title="Live Room — ChatNPlay"
+	description="Live anonymous ChatNPlay session room with instant matching, topic lounges, and split-screen games."
+	noindex={true}
+	hideHeader={true}
+	hideFooter={true}
+>
+	<div class="flex-1 flex flex-col bg-[#0b0c10] h-full overflow-hidden">
+		<ChatRoom client:only="react" />
+	</div>
+</Layout>
