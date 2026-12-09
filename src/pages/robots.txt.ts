@@ -8,6 +8,8 @@ export const GET: APIRoute = () => {
 Allow: /
 Disallow: /chat
 Disallow: /api/
+Disallow: /admin
+Disallow: /admin/
 
 Sitemap: ${SITE_CONFIG.url}/sitemap.xml
 `;

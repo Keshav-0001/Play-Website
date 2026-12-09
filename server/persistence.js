@@ -50,6 +50,23 @@ db.exec(`
     option_index INTEGER NOT NULL,
     PRIMARY KEY (vibe_pass, prompt)
   );
+
+  CREATE TABLE IF NOT EXISTS blog_posts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT UNIQUE NOT NULL,
+    title TEXT NOT NULL,
+    topic TEXT NOT NULL,
+    category TEXT NOT NULL,
+    emoji TEXT DEFAULT '✨',
+    read_time TEXT DEFAULT '5 min read',
+    date_label TEXT NOT NULL,
+    excerpt TEXT NOT NULL,
+    sections_json TEXT NOT NULL,
+    takeaways_json TEXT NOT NULL,
+    published_iso TEXT NOT NULL,
+    updated_iso TEXT NOT NULL,
+    is_published INTEGER DEFAULT 1
+  );
 `);
 
 export function getTodayDateStr() {
@@ -258,4 +275,220 @@ export function recordReportStrike(reporterKey, targetKey) {
     muted = true;
   }
   return { strikes, muted };
+}
+
+// ==============================================================
+// BLOG POSTS PERSISTENCE (SQLite)
+// ==============================================================
+
+function sanitizeSlug(raw) {
+  const clean = String(raw || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 90);
+  return clean || `post-${Date.now().toString(36)}`;
+}
+
+function formatMonthYear(iso) {
+  try {
+    const d = iso ? new Date(iso) : new Date();
+    if (Number.isNaN(d.getTime())) return 'December 2026';
+    return d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+  } catch {
+    return 'December 2026';
+  }
+}
+
+function computeReadTime(sections = [], excerpt = '') {
+  const words = [
+    excerpt,
+    ...sections.flatMap((s) => [s.heading || '', ...(s.paragraphs || [])])
+  ]
+    .join(' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean).length;
+  const mins = Math.max(1, Math.round(words / 180));
+  return `${mins} min read`;
+}
+
+function hydrateBlogRow(row) {
+  if (!row) return null;
+  let sections = [];
+  let takeaways = [];
+  try {
+    sections = JSON.parse(row.sections_json || '[]');
+  } catch {}
+  try {
+    takeaways = JSON.parse(row.takeaways_json || '[]');
+  } catch {}
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: row.title,
+    topic: row.topic,
+    category: row.category,
+    emoji: row.emoji || '✨',
+    readTime: row.read_time || '5 min read',
+    dateLabel: row.date_label,
+    excerpt: row.excerpt,
+    sections: Array.isArray(sections) ? sections : [],
+    takeaways: Array.isArray(takeaways) ? takeaways : [],
+    publishedIso: row.published_iso,
+    updatedIso: row.updated_iso,
+    isPublished: Boolean(row.is_published)
+  };
+}
+
+export function seedBlogPostsIfEmpty(initialPosts = []) {
+  const row = db.prepare('SELECT COUNT(*) AS cnt FROM blog_posts').get();
+  if ((row?.cnt || 0) > 0) return;
+
+  const stmt = db.prepare(`
+    INSERT INTO blog_posts (
+      slug, title, topic, category, emoji, read_time, date_label, excerpt,
+      sections_json, takeaways_json, published_iso, updated_iso, is_published
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+  `);
+
+  for (const post of initialPosts) {
+    const nowIso = post.publishedIso || new Date().toISOString();
+    stmt.run(
+      sanitizeSlug(post.slug || post.title),
+      String(post.title || '').trim(),
+      String(post.topic || post.category || 'Guide').trim(),
+      String(post.category || 'Communication').trim(),
+      String(post.emoji || '✨').trim(),
+      String(post.readTime || computeReadTime(post.sections, post.excerpt)).trim(),
+      String(post.dateLabel || formatMonthYear(nowIso)).trim(),
+      String(post.excerpt || '').trim(),
+      JSON.stringify(post.sections || []),
+      JSON.stringify(post.takeaways || []),
+      nowIso,
+      nowIso
+    );
+  }
+}
+
+export function listBlogPostsDb({ includeDrafts = false } = {}) {
+  const sql = includeDrafts
+    ? 'SELECT * FROM blog_posts ORDER BY published_iso DESC, id DESC'
+    : 'SELECT * FROM blog_posts WHERE is_published = 1 ORDER BY published_iso DESC, id DESC';
+  return db.prepare(sql).all().map(hydrateBlogRow);
+}
+
+export function getBlogPostBySlugDb(slug, { includeDrafts = false } = {}) {
+  if (!slug) return null;
+  const sql = includeDrafts
+    ? 'SELECT * FROM blog_posts WHERE slug = ?'
+    : 'SELECT * FROM blog_posts WHERE slug = ? AND is_published = 1';
+  return hydrateBlogRow(db.prepare(sql).get(String(slug).trim()));
+}
+
+export function saveBlogPostDb(input, existingSlug = null) {
+  const title = String(input.title || '').trim();
+  const topic = String(input.topic || input.category || 'Communication').trim();
+  const category = String(input.category || 'Communication').trim();
+  const emoji = String(input.emoji || '✨').trim().slice(0, 8) || '✨';
+  const excerpt = String(input.excerpt || '').trim();
+  const sections = Array.isArray(input.sections)
+    ? input.sections
+        .map((s) => ({
+          heading: String(s?.heading || '').trim(),
+          paragraphs: Array.isArray(s?.paragraphs)
+            ? s.paragraphs.map((p) => String(p || '').trim()).filter(Boolean)
+            : []
+        }))
+        .filter((s) => s.heading || s.paragraphs.length > 0)
+    : [];
+  const takeaways = Array.isArray(input.takeaways)
+    ? input.takeaways.map((t) => String(t || '').trim()).filter(Boolean)
+    : [];
+
+  if (!title || !excerpt || sections.length === 0) {
+    return { error: 'Title, excerpt, and at least one section with content are required.' };
+  }
+
+  const nowIso = new Date().toISOString();
+  const readTime = String(input.readTime || '').trim() || computeReadTime(sections, excerpt);
+  const isPublished = input.isPublished === false ? 0 : 1;
+
+  if (existingSlug) {
+    const existing = getBlogPostBySlugDb(existingSlug, { includeDrafts: true });
+    if (!existing) {
+      return { error: 'Article not found.' };
+    }
+    const targetSlug = input.slug ? sanitizeSlug(input.slug) : existing.slug;
+    if (targetSlug !== existing.slug) {
+      const collision = getBlogPostBySlugDb(targetSlug, { includeDrafts: true });
+      if (collision) {
+        return { error: `Another article already uses slug "${targetSlug}".` };
+      }
+    }
+    const dateLabel = String(input.dateLabel || existing.dateLabel || formatMonthYear(existing.publishedIso)).trim();
+
+    db.prepare(`
+      UPDATE blog_posts SET
+        slug = ?, title = ?, topic = ?, category = ?, emoji = ?,
+        read_time = ?, date_label = ?, excerpt = ?, sections_json = ?,
+        takeaways_json = ?, updated_iso = ?, is_published = ?
+      WHERE id = ?
+    `).run(
+      targetSlug,
+      title,
+      topic,
+      category,
+      emoji,
+      readTime,
+      dateLabel,
+      excerpt,
+      JSON.stringify(sections),
+      JSON.stringify(takeaways),
+      nowIso,
+      isPublished,
+      existing.id
+    );
+
+    return { ok: true, post: getBlogPostBySlugDb(targetSlug, { includeDrafts: true }) };
+  }
+
+  let baseSlug = sanitizeSlug(input.slug || title);
+  let uniqueSlug = baseSlug;
+  let suffix = 2;
+  while (getBlogPostBySlugDb(uniqueSlug, { includeDrafts: true })) {
+    uniqueSlug = `${baseSlug}-${suffix++}`;
+  }
+
+  const dateLabel = String(input.dateLabel || formatMonthYear(nowIso)).trim();
+
+  db.prepare(`
+    INSERT INTO blog_posts (
+      slug, title, topic, category, emoji, read_time, date_label, excerpt,
+      sections_json, takeaways_json, published_iso, updated_iso, is_published
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    uniqueSlug,
+    title,
+    topic,
+    category,
+    emoji,
+    readTime,
+    dateLabel,
+    excerpt,
+    JSON.stringify(sections),
+    JSON.stringify(takeaways),
+    nowIso,
+    nowIso,
+    isPublished
+  );
+
+  return { ok: true, post: getBlogPostBySlugDb(uniqueSlug, { includeDrafts: true }) };
+}
+
+export function deleteBlogPostDb(slug) {
+  if (!slug) return { error: 'Missing slug.' };
+  const res = db.prepare('DELETE FROM blog_posts WHERE slug = ?').run(String(slug).trim());
+  return { ok: res.changes > 0 };
 }

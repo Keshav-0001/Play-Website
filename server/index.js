@@ -1,3 +1,4 @@
+import './loadEnv.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
@@ -62,6 +63,7 @@ import {
   sanitizeNickname,
   clearSequenceBuffersOlderThan
 } from './moderation.js';
+import { registerBlogRoutes } from './blogRoutes.js';
 
 const allowedOriginsRaw = process.env.ALLOWED_ORIGIN ? process.env.ALLOWED_ORIGIN.trim() : '';
 const corsOrigin = allowedOriginsRaw
@@ -2032,6 +2034,10 @@ app.get('/health', (req, res) => {
 
 // Serve compiled Astro static bundle (`dist/`) in production
 const distDir = path.resolve(process.cwd(), 'dist');
+
+// Register SSR /blog, /blog/:slug, dynamic /sitemap.xml, and hidden /api/admin/* blog routes
+registerBlogRoutes(app, { distDir });
+
 if (process.env.SERVE_STATIC !== 'false' && fs.existsSync(distDir)) {
   app.use(
     express.static(distDir, {

@@ -1,0 +1,17 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import AdminBlogPanel from '../../components/AdminBlogPanel.jsx';
+import { SITE_CONFIG } from '../../config/site';
+---
+
+<Layout
+	title={`Admin Blog Publisher — ${SITE_CONFIG.name}`}
+	description="Private blog management console."
+	noindex={true}
+	hideHeader={false}
+	hideFooter={false}
+>
+	<div class="flex-1">
+		<AdminBlogPanel client:only="react" />
+	</div>
+</Layout>
