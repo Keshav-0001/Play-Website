@@ -8,70 +8,158 @@ const aboutSchema = {
 	name: `About ${SITE_CONFIG.name}`,
 	url: absoluteUrl('/about'),
 	description:
-		'Learn how ChatNPlay makes anonymous stranger chat safer, camera-free, ephemeral, and fun with live split-screen games and topic lounges.'
+		'Learn why we built ChatNPlay from a real user perspective: 100% free direct stranger connections, zero money or room charges, no signup, no cameras, and built-in games.'
 };
 ---
 
 <Layout
-	title="Free Chats with Strangers : Be Anonymous — About ChatNPlay"
-	description="Discover how ChatNPlay powers free random chat online: 100% ephemeral anonymous conversations, zero-camera safety, automated anti-spam moderation, topic lounges, and live split-screen games."
+	title="About ChatNPlay — Free Anonymous Chat & Split-Screen Games"
+	description="Why we built ChatNPlay from a user perspective: 100% free random and direct stranger chat with zero room charges, zero subscriptions, no signup, and live split-screen games."
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'About', path: '/about' }
+	]}
 	schema={aboutSchema}
 >
 	<div class="max-w-4xl mx-auto px-4 py-12">
 		<div class="text-center mb-12">
 			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-xs font-semibold text-cyan-300 mb-3">
-				About {SITE_CONFIG.name}
+				About {SITE_CONFIG.name} • User-First Philosophy
 			</div>
 			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif] tracking-tight">
-				Real Conversations, Zero Cameras, Built-In Games
+				Built for Real Human Connection — Not Paywalls or Clutter
 			</h1>
-			<p class="text-sm text-neutral-400 mt-3 max-w-2xl mx-auto leading-relaxed">
-				{SITE_CONFIG.name} is an ephemeral anonymous chat platform designed to bring back spontaneous online conversations without accounts, persistent message tracking, or webcam exposure.
+			<p class="text-sm text-neutral-300 mt-3 max-w-2xl mx-auto leading-relaxed">
+				{SITE_CONFIG.name} is an ephemeral, anonymous online chat platform designed around one simple belief: talking to someone new should feel natural, respectful, instant, and <strong>100% free</strong> — without subscriptions, room charges, or personal data collection.
 			</p>
 		</div>
 
 		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed">
-			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
-				<h2 class="text-lg font-bold text-white mb-2 font-['Space_Grotesk',sans-serif]">Why We Built {SITE_CONFIG.name}</h2>
+			<!-- Why We Decided to Build This Website -->
+			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl space-y-4">
+				<div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-300">
+					<span>💡</span>
+					<span>Our Story</span>
+				</div>
+				<h2 class="text-xl font-bold text-white font-['Space_Grotesk',sans-serif]">Why We Decided to Build {SITE_CONFIG.name}</h2>
 				<p class="text-neutral-300">
-					Older random chat platforms suffered from three broken problems: intrusive webcams, unmoderated spam bots, and dead silence after saying "hi". {SITE_CONFIG.name} solves all three by combining a strictly camera-free architecture, proactive automated moderation, and interactive 70/30 split-screen games you can play while chatting with your partner.
+					Most chat websites today have forgotten why people visit them in the first place. When you open an ordinary chat platform just wanting a genuine conversation after a long day, you usually run into the same frustrating walls: endless account registration forms, coin packages just to unlock messages, paid "VIP room passes", chaotic public rooms full of spam bots, or uncomfortable webcam roulette screens.
+				</p>
+				<p class="text-neutral-300">
+					We decided to build {SITE_CONFIG.name} because we wanted a calm, honest space where anyone could drop in with a nickname, meet real people at their own pace, and actually enjoy the conversation. Instead of treating users like wallets or data profiles, we designed every single feature around comfort, simplicity, and authentic human chemistry.
 				</p>
 			</section>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-				<section class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
-					<div class="text-xl mb-2">🔒</div>
-					<h2 class="text-base font-bold text-white mb-1.5">Ephemeral by Design</h2>
-					<p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">
-						No email sign-up, phone number, or permanent chat database. Direct chat history lives strictly in active session memory and clears automatically when the session ends.
-					</p>
-				</section>
+			<!-- How It Connects People Directly -->
+			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl space-y-4">
+				<div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-300">
+					<span>🤝</span>
+					<span>Direct Connection</span>
+				</div>
+				<h2 class="text-xl font-bold text-white font-['Space_Grotesk',sans-serif]">How {SITE_CONFIG.name} Connects You Directly With People</h2>
+				<p class="text-neutral-300">
+					Great conversations happen one-on-one, not by shouting into a crowded room of 500 strangers. {SITE_CONFIG.name} gives you multiple direct ways to connect with real people online right now — and lets you stay completely in control of who you talk to:
+				</p>
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+					<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+						<h3 class="font-bold text-white text-sm mb-1">1. Instant 1-on-1 Directory &amp; Direct Chat</h3>
+						<p class="text-xs text-neutral-400 leading-relaxed">
+							Browse active online users with interest tags, filter by All, Men, or Women, and tap anyone to start a private, direct 1-on-1 message immediately.
+						</p>
+					</div>
+					<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+						<h3 class="font-bold text-white text-sm mb-1">2. Instant Match &amp; 3-Min Speed Vibe</h3>
+						<p class="text-xs text-neutral-400 leading-relaxed">
+							Don’t feel like browsing? Hit <strong>Instant Match</strong> for immediate random pairing, or launch <strong>3-Min Speed Vibe</strong> for a focused timed spark that continues only if you both choose to keep chatting.
+						</p>
+					</div>
+					<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+						<h3 class="font-bold text-white text-sm mb-1">3. Topic Lounges to Private DMs</h3>
+						<p class="text-xs text-neutral-400 leading-relaxed">
+							Join shared interest rooms like <em>Late Night Lounge</em>, <em>Music &amp; Chill</em>, or <em>Games &amp; Banter</em>, spot people sharing your wavelength, and click anyone inside to take the chat 1-on-1.
+						</p>
+					</div>
+					<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+						<h3 class="font-bold text-white text-sm mb-1">4. Mutual-Reply Comfort Gate</h3>
+						<p class="text-xs text-neutral-400 leading-relaxed">
+							No one gets spammed in their inbox. A new sender can send up to 2 introductory messages — full unlimited chatting, games, and voice calls unlock only once you reply back.
+						</p>
+					</div>
+				</div>
+			</section>
 
-				<section class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
-					<div class="text-xl mb-2">🎮</div>
-					<h2 class="text-base font-bold text-white mb-1.5">Play Games While Chatting</h2>
-					<p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">
-						Break awkward silences instantly with <strong>Draw &amp; Guess</strong>, <strong>4×4 Flip the Card</strong>, <strong>Tic-Tac-Toe</strong>, <strong>RPS</strong>, and <strong>Blind Vibe Sync</strong> in side-by-side 70/30 view.
-					</p>
-				</section>
+			<!-- No Money Charge, No Room Charge -->
+			<section class="bg-[#12141c] border border-emerald-500/30 p-6 sm:p-8 rounded-3xl space-y-4">
+				<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-xs font-bold text-emerald-300">
+					<span>💸 Zero Fees Promise</span>
+				</div>
+				<h2 class="text-xl font-bold text-white font-['Space_Grotesk',sans-serif]">No Money Charge. No Room Charge. Ever.</h2>
+				<p class="text-neutral-300">
+					Unlike platforms that tease free access and then lock basic chats, gender filters, private rooms, or voice calls behind "gold memberships" or coin packs, every single corner of {SITE_CONFIG.name} is completely free to use:
+				</p>
+				<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-neutral-300">
+					<li class="flex items-start gap-2">
+						<span class="text-emerald-400 font-bold shrink-0">✓</span>
+						<span><strong>No room charges:</strong> Every Topic Lounge and private 1-on-1 chat room costs $0.</span>
+					</li>
+					<li class="flex items-start gap-2">
+						<span class="text-emerald-400 font-bold shrink-0">✓</span>
+						<span><strong>No message limits or coins:</strong> Send unlimited messages after mutual connection without buying credits.</span>
+					</li>
+					<li class="flex items-start gap-2">
+						<span class="text-emerald-400 font-bold shrink-0">✓</span>
+						<span><strong>No paid filters:</strong> Browse All, Men, or Women freely — never locked behind a VIP paywall.</span>
+					</li>
+					<li class="flex items-start gap-2">
+						<span class="text-emerald-400 font-bold shrink-0">✓</span>
+						<span><strong>Free games &amp; voice calls:</strong> All 5 split-screen games, voice notes, and live peer-to-peer calls are included free.</span>
+					</li>
+				</ul>
+			</section>
 
-				<section class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
-					<div class="text-xl mb-2">🎧</div>
-					<h2 class="text-base font-bold text-white mb-1.5">Consent-First Live Voice Calls</h2>
-					<p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">
-						Voice calling unlocks only after both people exchange messages and agree to connect. Calls run peer-to-peer with instant mute and hang-up controls.
-					</p>
-				</section>
+			<!-- Built From the User's Perspective -->
+			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl space-y-4">
+				<div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
+					<span>🧭</span>
+					<span>Designed Around You</span>
+				</div>
+				<h2 class="text-xl font-bold text-white font-['Space_Grotesk',sans-serif]">Built Strictly From the User’s Perspective</h2>
+				<p class="text-neutral-300">
+					We asked ourselves a straightforward question before writing a single line of code: <em>"If we were logging in as a stranger tonight, what would actually make us stay and feel comfortable?"</em> That mindset shaped every decision on {SITE_CONFIG.name}:
+				</p>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+					<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+						<div class="text-lg mb-1.5">⚡</div>
+						<h3 class="text-sm font-bold text-white mb-1">Zero Friction to Start</h3>
+						<p class="text-xs text-neutral-400 leading-relaxed">
+							No email verification, no password reset loops, no phone numbers. Enter a temporary nickname, age (18+), and mood — you’re in within seconds.
+						</p>
+					</div>
+					<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+						<div class="text-lg mb-1.5">🔒</div>
+						<h3 class="text-sm font-bold text-white mb-1">True Ephemeral Privacy</h3>
+						<p class="text-xs text-neutral-400 leading-relaxed">
+							Conversations aren’t mined to build ad profiles. Your chat messages live only in active session memory and disappear cleanly when your session ends.
+						</p>
+					</div>
+					<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+						<div class="text-lg mb-1.5">🎮</div>
+						<h3 class="text-sm font-bold text-white mb-1">No More Awkward "Hi / Hey" Silences</h3>
+						<p class="text-xs text-neutral-400 leading-relaxed">
+							We built <strong>Draw &amp; Guess</strong>, <strong>4×4 Flip the Card</strong>, <strong>Tic-Tac-Toe</strong>, <strong>RPS</strong>, and <strong>Blind Vibe Sync</strong> right beside your chat window in 70/30 split-screen so breaking the ice feels effortless.
+						</p>
+					</div>
+					<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+						<div class="text-lg mb-1.5">🛡️</div>
+						<h3 class="text-sm font-bold text-white mb-1">Camera-Free Peace of Mind</h3>
+						<p class="text-xs text-neutral-400 leading-relaxed">
+							No uninvited video feeds ever. Pair that with automated slur/spam filtering, one-click Block &amp; Report, and consent-only voice calls, so you stay relaxed and safe.
+						</p>
+					</div>
+				</div>
+			</section>
 
-				<section class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
-					<div class="text-xl mb-2">🛡️</div>
-					<h2 class="text-base font-bold text-white mb-1.5">Active Abuse &amp; Spam Protection</h2>
-					<p class="text-neutral-400 text-xs sm:text-sm leading-relaxed">
-						Our real-time filter blocks abusive slurs, off-platform social/handle spam, and disguised phone numbers automatically before they reach another user.
-					</p>
-				</section>
-			</div>
-
+			<!-- Bottom CTA -->
 			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 				<div>
 					<h2 class="text-base font-bold text-white">Questions or Safety Feedback?</h2>

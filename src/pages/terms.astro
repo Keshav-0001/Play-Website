@@ -6,6 +6,10 @@ import { SITE_CONFIG } from '../config/site';
 <Layout
 	title={`Terms of Service — ${SITE_CONFIG.name}`}
 	description="Read ChatNPlay's Terms of Service covering 18+ eligibility, prohibited conduct, automated moderation, and acceptable platform usage."
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Terms of Service', path: '/terms' }
+	]}
 >
 	<div class="max-w-4xl mx-auto px-4 py-12">
 		<div class="mb-10">
@@ -15,9 +19,9 @@ import { SITE_CONFIG } from '../config/site';
 
 		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
 			<section>
-				<h2 class="text-base font-bold text-white mb-2">1. Eligibility</h2>
+				<h2 class="text-base font-bold text-white mb-2">1. Eligibility (18+ Only)</h2>
 				<p>
-					You must be at least 18 years of age to access or use ChatNPlay. If you are under the age of 18, you are strictly prohibited from using this service.
+					You must be at least 18 years of age to access or use ChatNPlay. By entering the platform, you represent that you meet the legal age requirement in your jurisdiction. If you are under 18, you are strictly prohibited from using this service.
 				</p>
 			</section>
 
@@ -26,23 +30,30 @@ import { SITE_CONFIG } from '../config/site';
 				<p>Users must not engage in:</p>
 				<ul class="list-disc list-inside mt-2 space-y-1 text-neutral-400">
 					<li>Any exploitation, discussion, or promotion involving minors.</li>
-					<li>Harassment, threats, stalking, hate speech, or defamation.</li>
+					<li>Harassment, threats, stalking, hate speech, or non-consensual sexual content.</li>
 					<li>Distribution of malware, phishing links, or automated bot messaging.</li>
-					<li>Commercial advertising or mass unsolicited outreach.</li>
+					<li>Commercial advertising, spam, or soliciting personal contact details/handles.</li>
 				</ul>
 			</section>
 
 			<section>
 				<h2 class="text-base font-bold text-white mb-2">3. Termination &amp; Moderation</h2>
 				<p>
-					We reserve the right to reject prohibited messages, disconnect violating sessions, or block connections that violate these Terms or our <a href="/guidelines" class="text-cyan-300 hover:underline">Community Guidelines</a>.
+					We reserve the right to reject prohibited messages, disconnect violating sessions, or mute connections that violate these Terms or our <a href="/guidelines" class="text-cyan-300 hover:underline">Community Guidelines</a>.
 				</p>
 			</section>
 
 			<section>
-				<h2 class="text-base font-bold text-white mb-2">4. Contact &amp; Legal Notices</h2>
+				<h2 class="text-base font-bold text-white mb-2">4. Service Availability &amp; Limitation of Liability</h2>
 				<p>
-					For legal inquiries or takedown notices, reach us via <a href="/contact" class="text-cyan-300 hover:underline">our Contact page</a> or <a href={`mailto:${SITE_CONFIG.safetyEmail}`} class="text-cyan-300 hover:underline">{SITE_CONFIG.safetyEmail}</a>.
+					ChatNPlay is provided free of charge on an "as-is" and "as-available" basis without warranties of uninterrupted uptime or specific partner availability. To the fullest extent permitted by law, ChatNPlay is not liable for independent user-generated messages, voice interactions, or temporary service interruptions.
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">5. Updates &amp; Related Notices</h2>
+				<p>
+					We may update these Terms periodically; continued use of the platform constitutes acceptance of the current Terms. Please also review our <a href="/privacy" class="text-cyan-300 hover:underline">Privacy Policy</a>, <a href="/disclaimer" class="text-cyan-300 hover:underline">Disclaimer</a>, and <a href="/contact" class="text-cyan-300 hover:underline">Contact page</a>.
 				</p>
 			</section>
 		</div>

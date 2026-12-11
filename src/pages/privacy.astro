@@ -6,6 +6,10 @@ import { SITE_CONFIG } from '../config/site';
 <Layout
 	title={`Privacy Policy — ${SITE_CONFIG.name}`}
 	description="Read ChatNPlay's Privacy Policy: zero personal identifiers collected, ephemeral in-memory chat with zero saved logs, local browser storage, and automated safety screening."
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Privacy Policy', path: '/privacy' }
+	]}
 >
 	<div class="max-w-4xl mx-auto px-4 py-12">
 		<div class="mb-10">
@@ -17,21 +21,21 @@ import { SITE_CONFIG } from '../config/site';
 			<section>
 				<h2 class="text-base font-bold text-white mb-2">1. We Collect No Personal Identifiers</h2>
 				<p>
-					ChatNPlay does not request, collect, or store your email address, phone number, real name, physical address, or payment details. You join using an arbitrary nickname and age bracket of your choice.
+					ChatNPlay does not request, collect, or store your email address, phone number, real name, physical address, or payment details. You join using an arbitrary nickname and age bracket (18+) of your choice.
 				</p>
 			</section>
 
 			<section>
-				<h2 class="text-base font-bold text-white mb-2">2. Ephemeral Chat Messages (Zero Logs)</h2>
+				<h2 class="text-base font-bold text-white mb-2">2. Ephemeral Chat Messages &amp; Voice Audio (Zero Logs)</h2>
 				<p>
-					Private messages exchanged during a chat are transmitted in memory via encrypted WebSockets directly between participants. Once a conversation is ended or disconnected, the room and its message payloads are permanently cleared from memory. We do not store chat histories on disk or in persistent databases.
+					Messages and voice notes exchanged during a chat are transmitted in memory via encrypted WebSockets directly between participants. Once a conversation ends or participants disconnect, the session and its message payloads are cleared from active memory—we never archive chat transcripts on disk or in a database. Optional live audio calls run peer-to-peer over WebRTC and are never recorded.
 				</p>
 			</section>
 
 			<section>
-				<h2 class="text-base font-bold text-white mb-2">3. Browser Local Storage</h2>
+				<h2 class="text-base font-bold text-white mb-2">3. Browser Local Storage &amp; Anonymous Vibe Pass</h2>
 				<p>
-					We store your selected nickname, age range, and topic preferences locally on your own device using standard browser <code class="text-indigo-300">localStorage</code>. This data never leaves your device unless sent as ephemeral matchmaking criteria. You can clear this anytime by resetting your browser cookies/storage.
+					We store your selected nickname, age bracket, country selection, sound/theme preferences, and optional anonymous Vibe Pass token locally on your device using browser <code class="text-indigo-300">localStorage</code>. Optional Vibe Pass metadata (such as Sparks balance, profile aura style, badges, and mutual Saved Vibe bonds) is tied strictly to that random anonymous token—never to a real name, email, or account. You can clear local storage anytime in your browser settings.
 				</p>
 			</section>
 
@@ -43,16 +47,16 @@ import { SITE_CONFIG } from '../config/site';
 			</section>
 
 			<section>
-				<h2 class="text-base font-bold text-white mb-2">5. Automated Moderation & Security</h2>
+				<h2 class="text-base font-bold text-white mb-2">5. Automated Moderation &amp; Security</h2>
 				<p>
-					Automated heuristics operate in-flight to detect profanity, disguised phone number spam, and unauthorized social handles before message delivery. These checks are conducted in memory and are discarded immediately after processing.
+					Automated heuristics operate in-flight to detect profanity, disguised phone number spam, and unauthorized social handles before message delivery. Community report strikes are evaluated in active memory to temporarily mute repeat offenders and keep sessions safe.
 				</p>
 			</section>
 
 			<section>
-				<h2 class="text-base font-bold text-white mb-2">6. Contact for Privacy Questions</h2>
+				<h2 class="text-base font-bold text-white mb-2">6. Policy &amp; Safety Resources</h2>
 				<p>
-					If you have any questions about privacy or data handling, email us at <a href={`mailto:${SITE_CONFIG.safetyEmail}`} class="text-cyan-300 hover:underline">{SITE_CONFIG.safetyEmail}</a> or visit our <a href="/contact" class="text-cyan-300 hover:underline">Contact page</a>.
+					For full safety standards, see our <a href="/safety" class="text-cyan-300 hover:underline">Safety Code</a>, <a href="/cookies" class="text-cyan-300 hover:underline">Cookie Policy</a>, <a href="/faq" class="text-cyan-300 hover:underline">FAQ</a>, or visit our <a href="/contact" class="text-cyan-300 hover:underline">Contact page</a>.
 				</p>
 			</section>
 		</div>

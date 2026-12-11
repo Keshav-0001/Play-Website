@@ -14,6 +14,10 @@ const contactSchema = {
 <Layout
 	title={`Contact & Support — ${SITE_CONFIG.name}`}
 	description={`Get in touch with the ${SITE_CONFIG.name} team for support, safety reports, privacy requests, bug reports, or DMCA inquiries.`}
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Contact', path: '/contact' }
+	]}
 	schema={contactSchema}
 >
 	<div class="max-w-4xl mx-auto px-4 py-12">
@@ -30,29 +34,29 @@ const contactSchema = {
 		<div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
 			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
 				<div class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1.5">General Support &amp; Feedback</div>
-				<h2 class="text-base font-bold text-white mb-2">Help, Bugs &amp; Feature Requests</h2>
+				<h2 class="text-base font-bold text-white mb-2">Help, Guides &amp; Feature Answers</h2>
 				<p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4">
-					Questions about Topic Lounges, Vibe Pass, split-screen games, or connection issues? Email our support desk anytime.
+					Have questions about Topic Lounges, Vibe Pass, split-screen games, or voice calls? Browse our answers or use the live Help Assistant in the bottom corner.
 				</p>
 				<a
-					href={`mailto:${SITE_CONFIG.supportEmail}?subject=${encodeURIComponent(`${SITE_CONFIG.name} Support Inquiry`)}`}
+					href="/faq"
 					class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition-all"
 				>
-					✉️ {SITE_CONFIG.supportEmail}
+					<span>Browse FAQ &amp; Help →</span>
 				</a>
 			</div>
 
 			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
-				<div class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-1.5">Trust, Safety &amp; Legal</div>
-				<h2 class="text-base font-bold text-white mb-2">Abuse Escalation, Privacy &amp; DMCA</h2>
+				<div class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-1.5">Trust, Safety &amp; Policies</div>
+				<h2 class="text-base font-bold text-white mb-2">Abuse Controls, Privacy &amp; Rules</h2>
 				<p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4">
-					For urgent safety violations, minor-safety alerts, privacy inquiries, or takedown notices, contact our trust team directly.
+					Review how automated anti-scam moderation, 18+ safety protections, and instant in-chat Block &amp; Report controls keep every session protected.
 				</p>
 				<a
-					href={`mailto:${SITE_CONFIG.safetyEmail}?subject=${encodeURIComponent(`${SITE_CONFIG.name} Safety / Legal Report`)}`}
+					href="/safety"
 					class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs font-bold transition-all"
 				>
-					🛡️ {SITE_CONFIG.safetyEmail}
+					<span>View Safety Code →</span>
 				</a>
 			</div>
 		</div>

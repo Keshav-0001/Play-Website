@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG, absoluteUrl } from '../config/site';
+
+const loungesSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: 'Free Topic Chat Rooms & Lounges — ChatNPlay',
+	url: absoluteUrl('/lounges'),
+	description:
+		'Join free anonymous Topic Lounges on ChatNPlay without registration. Chat in real time around shared moods and switch to 1-on-1 conversations anytime.'
+};
+---
+
+<Layout
+	title={`Free Topic Chat Rooms & Lounges — No Signup | ${SITE_CONFIG.name}`}
+	description="Join free anonymous topic chat rooms on ChatNPlay with zero registration. Jump into themed lounges, roll icebreakers, react live, and start 1-on-1 chats anytime."
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Topic Lounges', path: '/lounges' }
+	]}
+	schema={loungesSchema}
+>
+	<div class="max-w-5xl mx-auto px-4 py-12 space-y-10">
+		<div class="text-center space-y-3">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-500/10 border border-pink-400/25 text-xs font-semibold text-pink-300">
+				💬 Live Group Rooms • Zero Registration
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif] tracking-tight">
+				Anonymous Topic Chat Lounges — Meet People by Vibe
+			</h1>
+			<p class="text-sm text-neutral-300 max-w-2xl mx-auto leading-relaxed">
+				Prefer meeting people around shared interests before jumping into 1-on-1 chat? ChatNPlay Topic Lounges gather real adults (18+) into calm, moderated themed rooms.
+			</p>
+			<div class="pt-2">
+				<a
+					href="/"
+					class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition-all"
+				>
+					Enter Topic Lounges Free →
+				</a>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+			<article class="glass-card rounded-3xl p-6 space-y-2">
+				<h2 class="text-base font-extrabold text-white font-['Space_Grotesk',sans-serif]">🌙 Late Night Lounge</h2>
+				<p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+					Unwind after hours with night owls sharing thoughts, midnight stories, and calm conversation prompts.
+				</p>
+			</article>
+			<article class="glass-card rounded-3xl p-6 space-y-2">
+				<h2 class="text-base font-extrabold text-white font-['Space_Grotesk',sans-serif]">🎧 Music &amp; Chill</h2>
+				<p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+					Trade favorite tracks, discover indie artists, and talk with listeners who match your playlist mood.
+				</p>
+			</article>
+			<article class="glass-card rounded-3xl p-6 space-y-2">
+				<h2 class="text-base font-extrabold text-white font-['Space_Grotesk',sans-serif]">🎮 Games &amp; Banter</h2>
+				<p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+					Find playful partners ready to jump straight into Draw &amp; Guess, Vibe Sync, or Flip the Card.
+				</p>
+			</article>
+		</div>
+
+		<section class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+			<h2 class="text-xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">Why ChatNPlay Lounges Feel Different</h2>
+			<ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-neutral-300">
+				<li class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+					<strong class="text-white block mb-1">1. Instant 1-on-1 Transition</strong>
+					Click any participant inside a lounge to send a friendly direct message with our 2-message anti-spam intro gate.
+				</li>
+				<li class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+					<strong class="text-white block mb-1">2. Interactive Topic Prompts &amp; Reactions</strong>
+					Vote on rotating conversation topics, roll icebreakers, and react to messages in real time.
+				</li>
+				<li class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+					<strong class="text-white block mb-1">3. Zero Chat Logs Saved</strong>
+					Messages travel purely through active server memory and vanish when sessions clear.
+				</li>
+				<li class="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.07]">
+					<strong class="text-white block mb-1">4. Automated Anti-Spam Moderation</strong>
+					Profanity, disguised phone numbers, and off-platform handle spam are filtered before delivery.
+				</li>
+			</ul>
+			<div class="pt-2 flex flex-wrap gap-4 text-xs text-neutral-400">
+				<a href="/games" class="text-indigo-300 hover:underline">Explore 5 Chat Games →</a>
+				<a href="/voice-chat" class="text-cyan-300 hover:underline">Camera-Free Voice Chat →</a>
+				<a href="/safety" class="text-emerald-300 hover:underline">Read Safety Code →</a>
+			</div>
+		</section>
+	</div>
+</Layout>

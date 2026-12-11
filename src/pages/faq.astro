@@ -82,6 +82,10 @@ const faqSchema = {
 <Layout
 	title={`Talk to Strangers Online FAQ — ${SITE_CONFIG.name}`}
 	description="Answers to common questions about free random chat online on ChatNPlay: anonymous stranger chat, zero-log privacy, live split-screen games, voice calls, moderation rules, and Vibe Pass."
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'FAQ', path: '/faq' }
+	]}
 	schema={faqSchema}
 >
 	<div class="max-w-4xl mx-auto px-4 py-12">

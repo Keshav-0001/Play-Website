@@ -6,7 +6,6 @@ export const prerender = true;
 export const GET: APIRoute = () => {
   const body = `User-agent: *
 Allow: /
-Disallow: /chat
 Disallow: /api/
 Disallow: /admin
 Disallow: /admin/

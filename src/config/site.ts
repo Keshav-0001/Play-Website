@@ -11,9 +11,11 @@ export const SITE_CONFIG = {
   isPlaceholderDomain: !import.meta.env.PUBLIC_SITE_URL,
   defaultTitle: 'Talk to Strangers Online - Free Random Chat — ChatNPlay',
   defaultDescription:
-    'Talk to strangers online with free random chat on ChatNPlay. Enjoy free chats with strangers: be anonymous, instant chat, voice calls, and chat and play live games to make friends online—100% free with no signup.',
+    'Talk to strangers online with free anonymous random chat on ChatNPlay. Join topic lounges, send voice notes, make private audio calls, and play 5 live games—100% free with no signup.',
   defaultKeywords:
-    'Talk to Strangers Online - Free Random Chat, Free Chats with Strangers : Be Anonymous, free chat with strangers, chat with stranger, stranger chat, talk to stranger, chatting online, online chatting, online chat, chat online, random chat, random chat online, instant chat, chat and make friends, make friends online, chat and play, chat with girls online',
+    'free random chat, talk to strangers online, anonymous chat, topic chat lounges, camera-free voice chat, multiplayer chat games',
+  ogImage: '/og-image.png',
+  ogImageAlt: 'ChatNPlay — Free anonymous random chat, voice calls, topic lounges, and split-screen games',
   supportEmail: import.meta.env.PUBLIC_SUPPORT_EMAIL || 'support@chatnplay.chat',
   safetyEmail: import.meta.env.PUBLIC_SAFETY_EMAIL || 'safety@chatnplay.chat',
   legalUpdatedLabel: 'December 2026',
@@ -22,5 +24,6 @@ export const SITE_CONFIG = {
 
 export function absoluteUrl(path = '/') {
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
-  return cleanPath === '/' ? `${SITE_CONFIG.url}/` : `${SITE_CONFIG.url}${cleanPath}`;
+  const normalized = cleanPath.replace(/\/+$/, '') || '/';
+  return normalized === '/' ? `${SITE_CONFIG.url}/` : `${SITE_CONFIG.url}${normalized}`;
 }

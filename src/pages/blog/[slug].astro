@@ -17,26 +17,50 @@ interface Props {
 const { post } = Astro.props;
 const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug).slice(0, 3);
 
+const canonicalUrl = absoluteUrl(`/blog/${post.slug}`);
+
 const articleSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'BlogPosting',
 	headline: post.title,
 	description: post.excerpt,
 	articleSection: post.topic,
-	url: absoluteUrl(`/blog/${post.slug}`),
+	image: absoluteUrl(SITE_CONFIG.ogImage),
+	datePublished: post.publishedIso,
+	dateModified: post.updatedIso,
+	mainEntityOfPage: {
+		'@type': 'WebPage',
+		'@id': canonicalUrl
+	},
+	author: {
+		'@type': 'Organization',
+		name: `${SITE_CONFIG.name} Editorial Team`,
+		url: SITE_CONFIG.url
+	},
 	publisher: {
 		'@type': 'Organization',
 		name: SITE_CONFIG.name,
-		url: SITE_CONFIG.url
-	}
+		url: SITE_CONFIG.url,
+		logo: {
+			'@type': 'ImageObject',
+			url: absoluteUrl('/apple-touch-icon.png')
+		}
+	},
+	url: canonicalUrl
 };
 ---
 
 <Layout
-	title={`${post.title} — ${SITE_CONFIG.name} Blog`}
+	title={`${post.title} | ${SITE_CONFIG.name}`}
 	description={post.excerpt}
 	canonicalPath={`/blog/${post.slug}`}
 	ogType="article"
+	ogImageAlt={post.title}
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Blog', path: '/blog' },
+		{ name: post.title, path: `/blog/${post.slug}` }
+	]}
 	schema={articleSchema}
 >
 	<article class="max-w-4xl mx-auto px-4 py-10 sm:py-14 w-full">

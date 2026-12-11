@@ -55,6 +55,7 @@ import { GameLauncherDrawer, GameMessageCard } from './ChatGames.jsx';
 import { PublicLoungeView } from './PublicLoungeView.jsx';
 import { SkribblArena } from './SkribblArena.jsx';
 import { GameSplitArena } from './GameSplitArena.jsx';
+import { ConnectionWalker } from './ConnectionWalker.jsx';
 
 const BADGE_OPTIONS = [
   { id: 'funny', label: 'Funny', icon: '😂' },
@@ -366,7 +367,7 @@ export default function ChatRoom() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('chatnplay_theme') || 'dark';
+      const saved = localStorage.getItem('chatnplay_chat_theme') || 'dark';
       setTheme(saved);
       if (saved === 'light') {
         document.documentElement.classList.remove('dark');
@@ -382,7 +383,7 @@ export default function ChatRoom() {
     const next = theme === 'light' ? 'dark' : 'light';
     setTheme(next);
     try {
-      localStorage.setItem('chatnplay_theme', next);
+      localStorage.setItem('chatnplay_chat_theme', next);
     } catch {}
     if (next === 'light') {
       document.documentElement.classList.remove('dark');
@@ -430,6 +431,13 @@ export default function ChatRoom() {
   const [messages, setMessages] = useState([]);
   const [inputText, setInputText] = useState('');
   const [partnerTyping, setPartnerTyping] = useState(false);
+  const [walkerState, setWalkerState] = useState(null);
+  const [isTabVisible, setIsTabVisible] = useState(
+    () => (typeof document === 'undefined' ? true : !document.hidden)
+  );
+  const walkShownPartnersRef = useRef(new Set());
+  const pendingWalkKeysRef = useRef(new Set());
+  const prevWalkConnRef = useRef({ key: null, bothActive: false });
   const [typingUsers, setTypingUsers] = useState({}); // { [userId]: boolean }
   const typingTimeoutsRef = useRef({});
   const [searchTime, setSearchTime] = useState(0);
@@ -2166,6 +2174,118 @@ export default function ChatRoom() {
     ? messages.filter((m) => (m.senderUserId === profile.userId || m.senderId === socket?.id) && !m.isSystem).length
     : 0;
 
+  const bothParticipatedInDirect = chatMode === 'direct' && Boolean(currentPartnerId) && mySentMessagesCount >= 1 && partnerHasReplied;
+  const resolvedWalkGender =
+    partner?.gender === 'female' || partner?.gender === 'male'
+      ? partner.gender
+      : profile.gender === 'female'
+        ? 'male'
+        : 'female';
+
+  // Track browser tab visibility so the walk waits if the user is on another browser tab
+  useEffect(() => {
+    if (typeof document === 'undefined') return undefined;
+    const handleVisibility = () => setIsTabVisible(!document.hidden);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, []);
+
+  const isChatWindowVisible =
+    chatViewMode === 'chat' &&
+    isTabVisible &&
+    (typeof window === 'undefined' || window.innerWidth >= 1024 || mobileView === 'chat');
+
+  // Trigger walking character when two users connect (Random) or complete mutual reply (Direct),
+  // waiting until the user actually has this chat window visible on screen.
+  useEffect(() => {
+    if (status !== 'MATCHED' || !partner?.userId) {
+      setWalkerState(null);
+      prevWalkConnRef.current = { key: null, bothActive: false };
+      return;
+    }
+
+    const connKey = `${chatMode}:${partner.userId}`;
+
+    // Remember pending one-way direct chats so if she replies while you're away, we play it when you return
+    if (chatMode === 'direct' && mySentMessagesCount >= 1 && !partnerHasReplied && !walkShownPartnersRef.current.has(connKey)) {
+      pendingWalkKeysRef.current.add(connKey);
+    }
+
+    // Wait until the chat window & tab are actually visible on screen
+    if (!isChatWindowVisible) {
+      return;
+    }
+
+    const prev = prevWalkConnRef.current;
+    const isPendingOrFresh = pendingWalkKeysRef.current.has(connKey) || nonSystemCount <= 4;
+
+    if (prev.key !== connKey) {
+      prevWalkConnRef.current = { key: connKey, bothActive: bothParticipatedInDirect };
+
+      if (chatMode === 'random' && nonSystemCount === 0 && !walkShownPartnersRef.current.has(connKey)) {
+        walkShownPartnersRef.current.add(connKey);
+        pendingWalkKeysRef.current.delete(connKey);
+        setWalkerState({
+          partnerId: partner.userId,
+          partnerName: partner.nickname || 'Stranger',
+          walkGender: resolvedWalkGender,
+          msgCountAtStart: nonSystemCount
+        });
+        return;
+      }
+
+      if (chatMode === 'direct' && bothParticipatedInDirect && isPendingOrFresh && !walkShownPartnersRef.current.has(connKey)) {
+        walkShownPartnersRef.current.add(connKey);
+        pendingWalkKeysRef.current.delete(connKey);
+        setWalkerState({
+          partnerId: partner.userId,
+          partnerName: partner.nickname || 'Stranger',
+          walkGender: resolvedWalkGender,
+          msgCountAtStart: nonSystemCount
+        });
+      }
+      return;
+    }
+
+    if (chatMode === 'direct' && !prev.bothActive && bothParticipatedInDirect && !walkShownPartnersRef.current.has(connKey)) {
+      walkShownPartnersRef.current.add(connKey);
+      pendingWalkKeysRef.current.delete(connKey);
+      setWalkerState({
+        partnerId: partner.userId,
+        partnerName: partner.nickname || 'Stranger',
+        walkGender: resolvedWalkGender,
+        msgCountAtStart: nonSystemCount
+      });
+    }
+
+    prevWalkConnRef.current = { key: connKey, bothActive: bothParticipatedInDirect };
+  }, [
+    status,
+    chatMode,
+    partner?.userId,
+    partner?.nickname,
+    resolvedWalkGender,
+    bothParticipatedInDirect,
+    mySentMessagesCount,
+    partnerHasReplied,
+    nonSystemCount,
+    isChatWindowVisible
+  ]);
+
+  // Disappear immediately as soon as either user starts chatting or typing
+  useEffect(() => {
+    if (!walkerState) return;
+    if (
+      status !== 'MATCHED' ||
+      partner?.userId !== walkerState.partnerId ||
+      nonSystemCount > walkerState.msgCountAtStart ||
+      inputText.trim().length > 0 ||
+      partnerTyping
+    ) {
+      setWalkerState(null);
+    }
+  }, [walkerState, status, partner?.userId, nonSystemCount, inputText, partnerTyping]);
+
   // Is chat locked due to reaching 2 messages without partner replying?
   const isChatLockedByLimit = chatMode === 'direct' && !partnerHasReplied && mySentMessagesCount >= 2;
   const remainingMessagesBeforeLock = (chatMode === 'direct' && !partnerHasReplied)
@@ -2841,36 +2961,35 @@ export default function ChatRoom() {
       {/* ============================================================== */}
       {/* 1. RESPONSIVE APP RAIL (Bottom bar < lg, Slim left rail lg+)   */}
       {/* ============================================================== */}
-      <nav className="w-full h-16 px-2 border-t border-white/[0.08] lg:border-t-0 lg:w-[72px] lg:h-full lg:px-0 shrink-0 bg-[#0c0d15] lg:border-r lg:border-white/[0.06] flex flex-row lg:flex-col items-center lg:py-4 justify-around lg:justify-between select-none z-30">
+      <nav className="rail-chill-bg w-full h-16 px-2 border-t border-white/[0.08] lg:border-t-0 lg:w-[74px] lg:h-full lg:px-0 shrink-0 bg-[#0c0d15] lg:border-r lg:border-white/[0.06] flex flex-row lg:flex-col items-center lg:py-4 justify-around lg:justify-between select-none z-30">
         
         {/* Top / Main Nav Items */}
-        <div className="flex flex-row lg:flex-col items-center justify-around lg:justify-start gap-1 xs:gap-2 lg:gap-4 w-full">
-          {/* Logo (Desktop Rail) */}
+        <div className="flex flex-row lg:flex-col items-center justify-around lg:justify-start gap-1 xs:gap-2 lg:gap-3.5 w-full">
+          {/* Logo (Desktop Rail — Chill Breathing Glow) */}
           <a
             href="/"
             title="ChatNPlay Home"
-            className="hidden lg:flex w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-violet-400 items-center justify-center text-white shadow-lg shadow-indigo-600/30 hover:scale-105 active:scale-95 transition-all"
+            className="hidden lg:flex w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-500 to-pink-500 items-center justify-center text-white animate-chill-breathe hover:scale-110 hover:rotate-6 active:scale-95 transition-all duration-300"
           >
             <MessageCircle className="w-5 h-5" />
           </a>
 
-          {/* Profile Icon */}
+          {/* Profile Icon (Clean single online dot) */}
           <div
             onClick={() => {
               setEditNickname(profile.nickname || 'Stranger');
               setShowProfileModal(true);
             }}
             title={`Your Profile: ${profile.nickname} (Click to view)`}
-            className="cursor-pointer group relative hover:scale-105 active:scale-95 transition-transform shrink-0"
+            className="cursor-pointer group relative hover:scale-105 hover:-translate-y-0.5 active:scale-95 transition-all duration-300 shrink-0"
           >
             <UserAvatar gender={profile.gender} size="md" isOnline={true} auraStyle={dailyVibe.auraStyle} />
-            <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#0c0d15] shadow-sm"></span>
           </div>
 
           <div className="hidden lg:block w-8 h-px bg-white/[0.08] my-0.5"></div>
 
           {/* Rail Navigation Icons */}
-          <div className="flex flex-row lg:flex-col items-center justify-around lg:justify-start gap-1 xs:gap-2 lg:gap-3 flex-1 lg:flex-none lg:w-full">
+          <div className="flex flex-row lg:flex-col items-center justify-around lg:justify-start gap-1 xs:gap-2 lg:gap-2.5 flex-1 lg:flex-none lg:w-full">
             {/* People Directory Icon */}
             <button
               type="button"
@@ -2879,13 +2998,16 @@ export default function ChatRoom() {
                 setMobileView('users');
               }}
               title="People Directory"
-              className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col lg:flex-row items-center justify-center transition-all cursor-pointer ${
+              className={`group relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col lg:flex-row items-center justify-center transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 active:scale-95 cursor-pointer ${
                 sidebarTab === 'people'
-                  ? 'bg-gradient-to-tr from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/30'
+                  ? 'bg-gradient-to-tr from-indigo-600 via-violet-600 to-pink-500 text-white shadow-lg shadow-indigo-600/35'
                   : 'text-neutral-400 hover:text-white hover:bg-white/[0.06]'
               }`}
             >
-              <Users className="w-5 h-5" />
+              {sidebarTab === 'people' && (
+                <span className="hidden lg:block absolute -left-3 w-1 h-6 rounded-r-full bg-gradient-to-b from-indigo-400 to-pink-400 shadow-[0_0_10px_rgba(129,140,248,0.8)]" />
+              )}
+              <Users className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
               <span className="lg:hidden text-[9px] font-bold mt-0.5 leading-none">People</span>
             </button>
 
@@ -2897,15 +3019,18 @@ export default function ChatRoom() {
                 setMobileView('users');
               }}
               title="Message Module & Inbox"
-              className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col lg:flex-row items-center justify-center transition-all cursor-pointer ${
+              className={`group relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col lg:flex-row items-center justify-center transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 active:scale-95 cursor-pointer ${
                 sidebarTab === 'chats'
-                  ? 'bg-gradient-to-tr from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/30'
+                  ? 'bg-gradient-to-tr from-indigo-600 via-violet-600 to-pink-500 text-white shadow-lg shadow-indigo-600/35'
                   : gameReadyCount > 0
                   ? 'bg-amber-500/20 text-amber-300 border border-amber-400/60 shadow-lg shadow-amber-500/20'
                   : 'text-neutral-400 hover:text-white hover:bg-white/[0.06]'
               }`}
             >
-              <MessageCircle className="w-5 h-5" />
+              {sidebarTab === 'chats' && (
+                <span className="hidden lg:block absolute -left-3 w-1 h-6 rounded-r-full bg-gradient-to-b from-indigo-400 to-pink-400 shadow-[0_0_10px_rgba(129,140,248,0.8)]" />
+              )}
+              <MessageCircle className="w-5 h-5 group-hover:-rotate-6 group-hover:scale-110 transition-transform duration-300" />
               <span className="lg:hidden text-[9px] font-bold mt-0.5 leading-none">Chats</span>
               {totalUnreads > 0 && (
                 <span className="absolute -top-1 -right-1 flex h-4 w-4">
@@ -2935,13 +3060,16 @@ export default function ChatRoom() {
                 socket?.emit('get_lounges_summary');
               }}
               title="Public Topic Lounges"
-              className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col items-center justify-center transition-all cursor-pointer ${
+              className={`group relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col items-center justify-center transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 active:scale-95 cursor-pointer ${
                 sidebarTab === 'lounges'
                   ? 'bg-gradient-to-tr from-orange-500 to-rose-500 text-white shadow-lg shadow-orange-500/30'
                   : 'text-neutral-400 hover:text-white hover:bg-white/[0.06]'
               }`}
             >
-              <Flame className="w-4 h-4 sm:w-5 sm:h-5" />
+              {sidebarTab === 'lounges' && (
+                <span className="hidden lg:block absolute -left-3 w-1 h-6 rounded-r-full bg-gradient-to-b from-orange-400 to-rose-400 shadow-[0_0_10px_rgba(251,146,60,0.8)]" />
+              )}
+              <Flame className={`w-4 h-4 sm:w-5 sm:h-5 ${sidebarTab === 'lounges' ? 'animate-chill-sway' : 'group-hover:animate-chill-sway'}`} />
               <span className="text-[9px] font-bold mt-0.5 leading-none">Lounges</span>
             </button>
 
@@ -2956,13 +3084,16 @@ export default function ChatRoom() {
                 });
               }}
               title="Saved Vibes & Reconnect Pass"
-              className={`relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col items-center justify-center transition-all cursor-pointer ${
+              className={`group relative w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col items-center justify-center transition-all duration-300 ease-out hover:-translate-y-0.5 hover:scale-105 active:scale-95 cursor-pointer ${
                 sidebarTab === 'vibes'
                   ? 'bg-gradient-to-tr from-pink-500 to-rose-500 text-white shadow-lg shadow-pink-500/30'
                   : 'text-neutral-400 hover:text-white hover:bg-white/[0.06]'
               }`}
             >
-              <Heart className="w-4 h-4" />
+              {sidebarTab === 'vibes' && (
+                <span className="hidden lg:block absolute -left-3 w-1 h-6 rounded-r-full bg-gradient-to-b from-pink-400 to-rose-400 shadow-[0_0_10px_rgba(244,114,182,0.8)]" />
+              )}
+              <Heart className={`w-4 h-4 ${sidebarTab === 'vibes' ? 'animate-chill-heartbeat fill-current' : 'group-hover:animate-chill-heartbeat'}`} />
               <span className="text-[9px] font-bold mt-0.5 leading-none">Vibes</span>
               {savedVibes.filter((v) => v.isOnline).length > 0 && (
                 <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-[#0c0d15]" />
@@ -2974,19 +3105,19 @@ export default function ChatRoom() {
               type="button"
               onClick={() => setShowSafetyModal(true)}
               title="Safety Guidelines"
-              className="hidden lg:flex w-12 h-12 rounded-2xl items-center justify-center text-neutral-400 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer"
+              className="group hidden lg:flex w-12 h-12 rounded-2xl items-center justify-center text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             >
-              <ShieldCheck className="w-5 h-5" />
+              <ShieldCheck className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
             </button>
 
-            {/* Spontaneous Mode Icon (Instant Match) */}
+            {/* Spontaneous Mode Icon (Instant Match — Shimmer + Chill Float) */}
             <button
               type="button"
               onClick={() => handleStartRandomChat(false)}
               title="Random Chat"
-              className="relative group w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col items-center justify-center bg-gradient-to-tr from-amber-500/20 via-purple-600/25 to-pink-500/25 hover:from-amber-500/35 hover:via-purple-600/40 hover:to-pink-500/40 border border-amber-400/40 hover:border-amber-400 text-amber-300 hover:text-white shadow-lg shadow-amber-500/15 active:scale-95 transition-all cursor-pointer"
+              className="shimmer-badge relative group w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex flex-col items-center justify-center bg-gradient-to-tr from-amber-500/20 via-purple-600/25 to-pink-500/25 hover:from-amber-500/35 hover:via-purple-600/40 hover:to-pink-500/40 border border-amber-400/40 hover:border-amber-400 text-amber-300 hover:text-white shadow-lg shadow-amber-500/15 hover:-translate-y-0.5 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             >
-              <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300 group-hover:scale-110 transition-transform" />
+              <Zap className="w-4 h-4 sm:w-5 sm:h-5 text-amber-300 group-hover:scale-115 group-hover:rotate-12 transition-transform duration-300" />
               <span className="text-[9px] font-bold text-amber-300 group-hover:text-white mt-0.5 leading-none">
                 Random
               </span>
@@ -2999,45 +3130,62 @@ export default function ChatRoom() {
         </div>
 
         {/* Bottom Rail Actions: Theme, Ambient Radio, Sound & Exit (Desktop Rail) */}
-        <div className="hidden lg:flex flex-col items-center gap-2.5 w-full">
+        <div className="hidden lg:flex flex-col items-center gap-2 w-full">
           <button
             type="button"
             onClick={handleToggleTheme}
             title={theme === 'light' ? 'Switch to Dark Theme' : 'Switch to Light Theme'}
-            className="w-11 h-11 rounded-xl flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer"
+            className="group w-11 h-11 rounded-xl flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/[0.06] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
           >
-            {theme === 'light' ? <Moon className="w-4 h-4 text-indigo-400" /> : <Sun className="w-4 h-4 text-amber-300" />}
+            {theme === 'light' ? (
+              <Moon className="w-4 h-4 text-indigo-400 group-hover:-rotate-12 transition-transform duration-300" />
+            ) : (
+              <Sun className="w-4 h-4 text-amber-300 group-hover:rotate-45 transition-transform duration-500" />
+            )}
           </button>
           <button
             type="button"
             onClick={handleCycleAmbient}
             title={`Ambient Soundscape: ${ambientMode.toUpperCase()} (Click to cycle: Rain, Lo-Fi, Ocean, Cosmic, Zen, Off)`}
-            className={`w-11 h-11 rounded-xl flex flex-col items-center justify-center transition-all cursor-pointer ${
+            className={`group w-11 h-11 rounded-xl flex flex-col items-center justify-center transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer ${
               ambientMode !== 'off'
-                ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/40'
+                ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/45 shadow-md shadow-indigo-500/20'
                 : 'text-neutral-400 hover:text-white hover:bg-white/[0.06]'
             }`}
           >
-            <Music className="w-4 h-4" />
-            {ambientMode !== 'off' && (
-              <span className="text-[8px] font-bold uppercase mt-0.5">{ambientMode}</span>
+            {ambientMode !== 'off' ? (
+              <>
+                <div className="flex items-end gap-[2px] h-3.5">
+                  <span className="w-[2.5px] rounded-full bg-indigo-400 animate-eq-1"></span>
+                  <span className="w-[2.5px] rounded-full bg-pink-400 animate-eq-2"></span>
+                  <span className="w-[2.5px] rounded-full bg-cyan-400 animate-eq-3"></span>
+                  <span className="w-[2.5px] rounded-full bg-amber-300 animate-eq-4"></span>
+                </div>
+                <span className="text-[8px] font-extrabold uppercase mt-1 tracking-wider">{ambientMode}</span>
+              </>
+            ) : (
+              <Music className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
             )}
           </button>
           <button
             type="button"
             onClick={() => setSoundEnabled(!soundEnabled)}
             title={soundEnabled ? 'Mute Sound Effects' : 'Enable Sound Effects'}
-            className="w-11 h-11 rounded-xl flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer"
+            className="group w-11 h-11 rounded-xl flex items-center justify-center text-neutral-400 hover:text-white hover:bg-white/[0.06] hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
           >
-            {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-400" /> : <VolumeX className="w-4 h-4 text-neutral-500" />}
+            {soundEnabled ? (
+              <Volume2 className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform duration-300" />
+            ) : (
+              <VolumeX className="w-4 h-4 text-neutral-500 group-hover:scale-110 transition-transform duration-300" />
+            )}
           </button>
 
           <a
             href="/"
             title="Leave / Exit"
-            className="w-11 h-11 rounded-xl flex items-center justify-center text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-all"
+            className="group w-11 h-11 rounded-xl flex items-center justify-center text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 hover:scale-105 active:scale-95 transition-all duration-300"
           >
-            <LogOut className="w-4 h-4" />
+            <LogOut className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-300" />
           </a>
         </div>
       </nav>
@@ -4780,6 +4928,11 @@ export default function ChatRoom() {
                     </div>
                   )}
                 </div>
+
+                {/* Walking character animation upon mutual connection (disappears when chatting starts) */}
+                {walkerState && (
+                  <ConnectionWalker partner={walkerState} onDone={() => setWalkerState(null)} />
+                )}
 
                 {/* Floating Bottom Input Dock */}
                 <div className="p-2.5 sm:p-4 bg-[#0d0f17] border-t border-neutral-800/80 shrink-0">

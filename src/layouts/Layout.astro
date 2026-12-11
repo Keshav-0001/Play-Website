@@ -3,6 +3,11 @@ import '../styles/global.css';
 import { SITE_CONFIG, absoluteUrl } from '../config/site';
 import HelpChatbot from '../components/HelpChatbot.jsx';
 
+interface BreadcrumbItem {
+	name: string;
+	path: string;
+}
+
 interface Props {
 	title?: string;
 	description?: string;
@@ -10,6 +15,9 @@ interface Props {
 	canonicalPath?: string;
 	noindex?: boolean;
 	ogType?: string;
+	ogImage?: string;
+	ogImageAlt?: string;
+	breadcrumbs?: BreadcrumbItem[];
 	schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 	hideFooter?: boolean;
 	hideHeader?: boolean;
@@ -18,26 +26,44 @@ interface Props {
 const { 
 	title = SITE_CONFIG.defaultTitle,
 	description = SITE_CONFIG.defaultDescription,
-	keywords = SITE_CONFIG.defaultKeywords,
 	canonicalPath = Astro.url.pathname,
 	noindex = false,
 	ogType = 'website',
+	ogImage = SITE_CONFIG.ogImage,
+	ogImageAlt = SITE_CONFIG.ogImageAlt,
+	breadcrumbs,
 	schema,
 	hideFooter = false,
 	hideHeader = false
 } = Astro.props;
 
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const canonicalUrl = absoluteUrl(canonicalPath);
+const ogImageUrl = absoluteUrl(ogImage);
+const isHome = currentPath === '/';
+
 const baseSchemas: Array<Record<string, unknown>> = noindex
 	? []
-	: [
+	: isHome
+	? [
+			{
+				'@context': 'https://schema.org',
+				'@type': 'Organization',
+				name: SITE_CONFIG.name,
+				url: SITE_CONFIG.url,
+				logo: absoluteUrl('/apple-touch-icon.png'),
+				contactPoint: {
+					'@type': 'ContactPoint',
+					url: absoluteUrl('/contact'),
+					contactType: 'customer support'
+				}
+			},
 			{
 				'@context': 'https://schema.org',
 				'@type': 'WebSite',
 				name: SITE_CONFIG.name,
 				url: SITE_CONFIG.url,
-				description: SITE_CONFIG.defaultDescription,
-				keywords: SITE_CONFIG.defaultKeywords
+				description: SITE_CONFIG.defaultDescription
 			},
 			{
 				'@context': 'https://schema.org',
@@ -46,53 +72,94 @@ const baseSchemas: Array<Record<string, unknown>> = noindex
 				url: SITE_CONFIG.url,
 				applicationCategory: 'SocialNetworkingApplication',
 				operatingSystem: 'Any (Web Browser)',
+				browserRequirements: 'Requires JavaScript and a modern web browser',
+				featureList: [
+					'Free 1-on-1 anonymous random chat',
+					'Public Topic Lounges',
+					'Voice notes and private WebRTC audio calls',
+					'5 live split-screen multiplayer games (Draw & Guess, Flip the Card, Vibe Sync, Tic-Tac-Toe, Stone Paper Scissors)',
+					'Zero registration and zero stored chat logs'
+				],
 				offers: {
 					'@type': 'Offer',
 					price: '0',
 					priceCurrency: 'USD'
 				},
-				description: SITE_CONFIG.defaultDescription,
-				keywords: SITE_CONFIG.defaultKeywords
+				description: SITE_CONFIG.defaultDescription
 			}
-	  ];
-const extraSchemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
-const allSchemas = [...baseSchemas, ...extraSchemas];
-const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+	  ]
+	: [];
+
+const breadcrumbSchema: Array<Record<string, unknown>> =
+	!noindex && Array.isArray(breadcrumbs) && breadcrumbs.length > 0
+		? [
+				{
+					'@context': 'https://schema.org',
+					'@type': 'BreadcrumbList',
+					itemListElement: breadcrumbs.map((item, idx) => ({
+						'@type': 'ListItem',
+						position: idx + 1,
+						name: item.name,
+						item: absoluteUrl(item.path)
+					}))
+				}
+		  ]
+		: [];
+
+const extraSchemas = noindex ? [] : Array.isArray(schema) ? schema : schema ? [schema] : [];
+const allSchemas = [...baseSchemas, ...breadcrumbSchema, ...extraSchemas];
+const isChatRoute = currentPath === '/chat';
+const defaultTheme = isChatRoute ? 'dark' : 'light';
+const themeStorageKey = isChatRoute ? 'chatnplay_chat_theme' : 'chatnplay_site_theme';
 const isNavActive = (href: string) =>
 	href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`);
 ---
 
 <!doctype html>
-<html lang="en" class={`dark ${hideFooter ? 'h-full overflow-hidden' : ''}`}>
+<html lang="en" class={`${isChatRoute ? 'dark' : 'light-theme'} ${hideFooter ? 'h-full overflow-hidden' : ''}`}>
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta name="theme-color" content="#06070a" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta name="keywords" content={keywords} />
 		<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
-		<link rel="canonical" href={canonicalUrl} />
-		<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-		<meta property="og:type" content={ogType} />
-		<meta property="og:site_name" content={SITE_CONFIG.name} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonicalUrl} />
-		<meta name="twitter:card" content="summary" />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
+		{!noindex && (
+			<>
+				<link rel="canonical" href={canonicalUrl} />
+				<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+				<meta property="og:type" content={ogType} />
+				<meta property="og:locale" content="en_US" />
+				<meta property="og:site_name" content={SITE_CONFIG.name} />
+				<meta property="og:title" content={title} />
+				<meta property="og:description" content={description} />
+				<meta property="og:url" content={canonicalUrl} />
+				<meta property="og:image" content={ogImageUrl} />
+				<meta property="og:image:width" content="1200" />
+				<meta property="og:image:height" content="630" />
+				<meta property="og:image:alt" content={ogImageAlt} />
+				<meta name="twitter:card" content="summary_large_image" />
+				<meta name="twitter:title" content={title} />
+				<meta name="twitter:description" content={description} />
+				<meta name="twitter:image" content={ogImageUrl} />
+				<meta name="twitter:image:alt" content={ogImageAlt} />
+			</>
+		)}
 		{allSchemas.map((item) => (
 			<script type="application/ld+json" set:html={JSON.stringify(item)} />
 		))}
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-		<script is:inline>
+		<script is:inline define:vars={{ defaultTheme, themeStorageKey }}>
 			(function () {
 				try {
-					var savedTheme = localStorage.getItem('chatnplay_theme') || 'dark';
+					var savedTheme = localStorage.getItem(themeStorageKey) || defaultTheme;
 					if (savedTheme === 'light') {
 						document.documentElement.classList.remove('dark');
 						document.documentElement.classList.add('light-theme');
@@ -186,7 +253,7 @@ const isNavActive = (href: string) =>
 					}
 
 					try {
-						syncThemeUI(localStorage.getItem('chatnplay_theme') || 'dark');
+						syncThemeUI(localStorage.getItem('chatnplay_site_theme') || 'light');
 					} catch (e) {}
 
 					const toggleBtn = document.getElementById('themeToggleBtn');
@@ -194,7 +261,7 @@ const isNavActive = (href: string) =>
 						const isLight = document.documentElement.classList.contains('light-theme');
 						const next = isLight ? 'dark' : 'light';
 						try {
-							localStorage.setItem('chatnplay_theme', next);
+							localStorage.setItem('chatnplay_site_theme', next);
 						} catch (e) {}
 						syncThemeUI(next);
 					});
@@ -239,9 +306,12 @@ const isNavActive = (href: string) =>
 							</p>
 						</div>
 
-						<nav aria-label="Platform links" class="md:col-span-3 flex flex-col items-center md:items-start gap-2">
-							<span class="text-[11px] font-bold uppercase tracking-wider text-neutral-300">Platform</span>
+						<nav aria-label="Platform links" class="md:col-span-3 grid grid-cols-2 gap-x-6 gap-y-2 text-center md:text-left">
+							<span class="col-span-2 text-[11px] font-bold uppercase tracking-wider text-neutral-300">Platform</span>
 							<a href="/" class="hover:text-white transition-colors">Home</a>
+							<a href="/games" class="hover:text-white transition-colors">Chat Games</a>
+							<a href="/lounges" class="hover:text-white transition-colors">Topic Lounges</a>
+							<a href="/voice-chat" class="hover:text-white transition-colors">Voice Chat</a>
 							<a href="/blog" class="hover:text-white transition-colors">Blog</a>
 							<a href="/about" class="hover:text-white transition-colors">About Us</a>
 							<a href="/faq" class="hover:text-white transition-colors">FAQ</a>

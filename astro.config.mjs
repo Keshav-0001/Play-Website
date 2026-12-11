@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 // https://astro.build/config
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://chatnplay.chat',
+  trailingSlash: 'never',
   integrations: [react()],
 
   vite: {

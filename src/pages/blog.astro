@@ -9,19 +9,25 @@ const blogSchema = {
 	name: `${SITE_CONFIG.name} Blog`,
 	url: absoluteUrl('/blog'),
 	description:
-		'Articles on the art of attraction, human psychology, presence, confidence, posture, communication skills, attachments, and emotions.',
+		'Guides on conversation skills, safe anonymous chatting, human psychology, presence, confidence, and emotional connection.',
 	blogPost: BLOG_POSTS.map((post) => ({
 		'@type': 'BlogPosting',
 		headline: post.title,
 		description: post.excerpt,
+		datePublished: post.publishedIso,
+		dateModified: post.updatedIso,
 		url: absoluteUrl(`/blog/${post.slug}`)
 	}))
 };
 ---
 
 <Layout
-	title={`Blog — Psychology, Presence, Confidence & Communication | ${SITE_CONFIG.name}`}
-	description="Explore ChatNPlay's blog cards on the art of attraction lessons, human psychology, personal presence, confidence, posture, communication skills, attachments, and emotions."
+	title={`${SITE_CONFIG.name} Blog — Psychology, Presence & Communication`}
+	description="Explore ChatNPlay's guides on conversation skills, safe anonymous chatting, human psychology, presence, confidence, and emotional connection."
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Blog', path: '/blog' }
+	]}
 	schema={blogSchema}
 >
 	<div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 w-full">

@@ -2035,6 +2035,65 @@ app.get('/health', (req, res) => {
 // Serve compiled Astro static bundle (`dist/`) in production
 const distDir = path.resolve(process.cwd(), 'dist');
 
+// Canonical host (non-www) + trailing-slash (no trailing slash) 301 normalization
+const configuredSiteUrl = (process.env.PUBLIC_SITE_URL || '').trim().replace(/\/+$/, '');
+let canonicalHost = '';
+let canonicalProtocol = 'https';
+if (configuredSiteUrl) {
+  try {
+    const parsed = new URL(configuredSiteUrl);
+    canonicalHost = parsed.host.toLowerCase();
+    canonicalProtocol = parsed.protocol.replace(/:$/, '') || 'https';
+  } catch { }
+}
+
+app.use((req, res, next) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+  if (req.path.startsWith('/socket.io') || req.path.startsWith('/api/') || req.path === '/health') {
+    return next();
+  }
+
+  const reqHost = String(req.get('x-forwarded-host') || req.get('host') || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  const isLocalHost = reqHost.startsWith('localhost') || reqHost.startsWith('127.0.0.1');
+  const needsHostRedirect =
+    canonicalHost &&
+    !isLocalHost &&
+    reqHost &&
+    reqHost !== canonicalHost &&
+    reqHost === `www.${canonicalHost}`;
+
+  const hasTrailingSlash =
+    req.path.length > 1 &&
+    req.path.endsWith('/') &&
+    !path.extname(req.path);
+
+  if (needsHostRedirect || hasTrailingSlash) {
+    const targetPath = hasTrailingSlash ? req.path.replace(/\/+$/, '') || '/' : req.path;
+    const queryIdx = req.originalUrl.indexOf('?');
+    const queryStr = queryIdx >= 0 ? req.originalUrl.slice(queryIdx) : '';
+    const targetOrigin = needsHostRedirect ? `${canonicalProtocol}://${canonicalHost}` : '';
+    return res.redirect(301, `${targetOrigin}${targetPath}${queryStr}`);
+  }
+
+  if (req.path === '/chat' || req.path === '/admin' || req.path.startsWith('/admin/')) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+  }
+
+  if (req.path === '/404' || req.path === '/404.html') {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+    const notFoundFile = path.join(distDir, '404.html');
+    if (fs.existsSync(notFoundFile)) {
+      return res.status(404).sendFile(notFoundFile);
+    }
+    return res.status(404).send('Not Found');
+  }
+
+  return next();
+});
+
 // Register SSR /blog, /blog/:slug, dynamic /sitemap.xml, and hidden /api/admin/* blog routes
 registerBlogRoutes(app, { distDir });
 
@@ -2042,15 +2101,35 @@ if (process.env.SERVE_STATIC !== 'false' && fs.existsSync(distDir)) {
   app.use(
     express.static(distDir, {
       extensions: ['html'],
+      redirect: false,
       setHeaders: (res, filePath) => {
         if (filePath.includes(`${path.sep}_astro${path.sep}`)) {
-          res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        } else if (
+          filePath.includes(`${path.sep}flags${path.sep}`) ||
+          /\.(png|svg|ico|webp|jpg|jpeg|webmanifest)$/i.test(filePath)
+        ) {
+          res.setHeader('Cache-Control', 'public, max-age=86400');
         } else if (filePath.endsWith('.html')) {
           res.setHeader('Cache-Control', 'no-cache');
         }
       }
     })
   );
+
+  // Serve directory index HTML for clean extensionless URLs without trailing-slash redirects
+  app.use((req, res, next) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+    if (path.extname(req.path)) return next();
+    const safeRel = path.normalize(req.path).replace(/^(\.\.[/\\])+/, '').replace(/^[/\\]+/, '');
+    const candidate = safeRel ? path.join(distDir, safeRel, 'index.html') : path.join(distDir, 'index.html');
+    if (candidate.startsWith(distDir) && fs.existsSync(candidate)) {
+      res.setHeader('Cache-Control', 'no-cache');
+      return res.sendFile(candidate);
+    }
+    return next();
+  });
+
   const notFoundFile = path.join(distDir, '404.html');
   app.use((req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();

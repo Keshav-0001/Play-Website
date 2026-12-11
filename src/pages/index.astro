@@ -70,7 +70,6 @@ const homeFaqSchema = {
 <Layout
 	title={SITE_CONFIG.defaultTitle}
 	description={SITE_CONFIG.defaultDescription}
-	keywords={SITE_CONFIG.defaultKeywords}
 	schema={homeFaqSchema}
 >
 	
@@ -128,7 +127,7 @@ const homeFaqSchema = {
 								<!-- Nickname with 🎲 Random Button -->
 								<div>
 									<div class="flex items-center justify-between mb-1.5">
-										<label class="text-xs font-bold text-neutral-300">Nickname</label>
+										<label for="nickInput" class="text-xs font-bold text-neutral-300">Nickname</label>
 										<button
 											type="button"
 											id="randomNickBtn"
@@ -149,7 +148,7 @@ const homeFaqSchema = {
 								<!-- Age & Country Selection Grid -->
 								<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
 									<div>
-										<label class="block text-xs font-bold text-neutral-300 mb-1.5">Age (18+)</label>
+										<label for="ageInput" class="block text-xs font-bold text-neutral-300 mb-1.5">Age (18+)</label>
 										<select
 											id="ageInput"
 											class="w-full bg-[#11131c]/90 border border-white/10 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500 transition-all font-medium cursor-pointer"
@@ -164,7 +163,7 @@ const homeFaqSchema = {
 									</div>
 
 									<div>
-										<label class="block text-xs font-bold text-neutral-300 mb-1.5">Country</label>
+										<label for="countryInput" class="block text-xs font-bold text-neutral-300 mb-1.5">Country</label>
 										<div class="relative">
 											<div class="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">
 												<img id="selectedCountryFlagImg" src="/flags/in.png" class="w-4.5 h-3 rounded-[2px] object-cover shadow-xs border border-white/20" alt="Country Flag" />
@@ -282,18 +281,18 @@ const homeFaqSchema = {
 							Match 1-on-1 or join Topic Lounges in 10 seconds—and play 5 live split-screen games right inside your chat.
 						</p>
 						<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] font-semibold">
-							<div class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] text-neutral-200 flex items-center gap-1.5">
+							<a href="/games" class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] hover:border-indigo-400/40 text-neutral-200 flex items-center gap-1.5 transition-colors">
 								<span>🎮</span><span>5 Live Games</span>
-							</div>
-							<div class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] text-neutral-200 flex items-center gap-1.5">
+							</a>
+							<a href="/voice-chat" class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] hover:border-cyan-400/40 text-neutral-200 flex items-center gap-1.5 transition-colors">
 								<span>🎧</span><span>Audio &amp; Voice</span>
-							</div>
-							<div class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] text-neutral-200 flex items-center gap-1.5">
-								<span>🔒</span><span>Zero Logs</span>
-							</div>
-							<div class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] text-neutral-200 flex items-center gap-1.5">
+							</a>
+							<a href="/lounges" class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] hover:border-pink-400/40 text-neutral-200 flex items-center gap-1.5 transition-colors">
+								<span>💬</span><span>Topic Lounges</span>
+							</a>
+							<a href="/safety" class="px-2.5 py-2 rounded-xl bg-[#0c0f1a]/90 border border-white/[0.08] hover:border-emerald-400/40 text-neutral-200 flex items-center gap-1.5 transition-colors">
 								<span>🛡️</span><span>18+ Moderated</span>
-							</div>
+							</a>
 						</div>
 					</div>
 
@@ -379,9 +378,9 @@ const homeFaqSchema = {
 
 			<!-- Comparison Box: Old Chat Sites vs ChatNPlay -->
 			<div class="mt-10 glass-panel rounded-3xl p-6 sm:p-7 border border-white/[0.08] max-w-3xl mx-auto">
-				<h4 class="text-xs font-bold text-white uppercase tracking-wider text-center mb-5">
+				<h3 class="text-xs font-bold text-white uppercase tracking-wider text-center mb-5">
 					Why Choose ChatNPlay
-				</h4>
+				</h3>
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
 					<div class="p-4 rounded-2xl bg-red-950/20 border border-red-500/20 space-y-2">
 						<div class="font-bold text-red-300 flex items-center gap-1.5">
@@ -642,13 +641,13 @@ const homeFaqSchema = {
 
 			</div>
 
-			<!-- Natural SEO & Platform Overview -->
+			<!-- Natural Platform Summary & Internal Hub Links -->
 			<div class="mt-8 glass-card rounded-3xl p-6 sm:p-7 max-w-4xl mx-auto text-center sm:text-left">
 				<h3 class="text-sm sm:text-base font-bold text-white font-['Space_Grotesk',sans-serif] mb-2">
-					Free Chats with Strangers : Be Anonymous
+					Anonymous Random Chat, Topic Lounges &amp; Live Games
 				</h3>
 				<p class="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
-					Whether you want a quick <strong class="text-neutral-200 font-semibold">free chat with strangers</strong>, spontaneous <strong class="text-neutral-200 font-semibold">random chat online</strong>, or a calm space for <strong class="text-neutral-200 font-semibold">chatting online</strong> and <strong class="text-neutral-200 font-semibold">online chatting</strong> without creating an account, ChatNPlay connects you in seconds. Pick a nickname to <strong class="text-neutral-200 font-semibold">talk to stranger</strong> matches worldwide, start a 1-on-1 <strong class="text-neutral-200 font-semibold">chat with stranger</strong> partners or explore topic lounges to <strong class="text-neutral-200 font-semibold">chat with girls online</strong> and guys across countries, or <strong class="text-neutral-200 font-semibold">chat and play</strong> built-in games like Draw &amp; Guess and Vibe Sync to <strong class="text-neutral-200 font-semibold">chat and make friends</strong> and <strong class="text-neutral-200 font-semibold">make friends online</strong> effortlessly. Every <strong class="text-neutral-200 font-semibold">instant chat</strong>, <strong class="text-neutral-200 font-semibold">random chat</strong>, and <strong class="text-neutral-200 font-semibold">online chat</strong> room stays camera-free and anonymous—so you can enjoy safe <strong class="text-neutral-200 font-semibold">stranger chat</strong> and <strong class="text-neutral-200 font-semibold">chat online</strong> anytime.
+					ChatNPlay makes it simple to talk to strangers online in a calm, camera-free space with zero registration and zero saved chat logs. Choose a nickname to match 1-on-1 in instant random chat, explore open <a href="/lounges" class="text-indigo-300 hover:underline">Topic Lounges</a>, send voice notes or join consent-only <a href="/voice-chat" class="text-indigo-300 hover:underline">audio calls</a>, and break the ice with five built-in <a href="/games" class="text-indigo-300 hover:underline">multiplayer chat games</a> right inside your split-screen room. Learn more in our <a href="/safety" class="text-indigo-300 hover:underline">Safety Code</a> or <a href="/faq" class="text-indigo-300 hover:underline">FAQ</a>.
 				</p>
 			</div>
 
@@ -736,11 +735,18 @@ const homeFaqSchema = {
 	const updateCountryFlagUI = () => {
 		const selectedOpt = countrySelect?.selectedOptions[0];
 		const code = (selectedOpt?.value || 'IN').toLowerCase();
+		const countryLabel = selectedOpt?.getAttribute('data-name') || 'Country';
 		const flagImg = document.getElementById('selectedCountryFlagImg') as HTMLImageElement;
 		const displayFlag = document.getElementById('displayFlag') as HTMLImageElement;
 		const src = code === 'global' ? '/flags/globe.svg' : `/flags/${code}.png`;
-		if (flagImg) flagImg.src = src;
-		if (displayFlag) displayFlag.src = src;
+		if (flagImg) {
+			flagImg.src = src;
+			flagImg.alt = `${countryLabel} flag`;
+		}
+		if (displayFlag) {
+			displayFlag.src = src;
+			displayFlag.alt = `${countryLabel} flag`;
+		}
 	};
 
 	genderRadios.forEach((r) => {

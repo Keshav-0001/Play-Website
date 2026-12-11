@@ -465,15 +465,46 @@ html.light-theme .bg-neutral-900 {
   background-color: #ffffff !important;
 }
 
-/* Soft Slate-100 for Bot Bubbles & Form Controls on White Cards */
+/* Soft Slate Pills & Notices for Neutral Opacity Classes (System offline/online pills, etc.) */
+html.light-theme [class*="bg-neutral-800/"],
+html.light-theme [class*="bg-neutral-900/"],
+html.light-theme [class*="bg-neutral-950"] {
+  background-color: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+}
+
+html.light-theme .hover\:bg-neutral-800:hover,
+html.light-theme .hover\:bg-neutral-700:hover {
+  background-color: #e2e8f0 !important;
+}
+
+/* Soft Slate-100 for Bot Bubbles, Starters & Form Controls on White Cards */
 html.light-theme .bg-\[\#161a2b\],
 html.light-theme .bg-\[\#141726\],
 html.light-theme .bg-\[\#11131c\]\/90,
 html.light-theme .bg-\[\#0c0f1a\]\/90,
 html.light-theme .bg-\[\#0d101c\],
 html.light-theme .bg-\[\#0d101d\],
-html.light-theme .bg-\[\#0e111d\] {
-  background-color: #f1f5f9 !important;
+html.light-theme .bg-\[\#0e111d\],
+html.light-theme [class*="bg-[#1e2132"] {
+  background-color: #f8fafc !important;
+}
+
+/* Override Dark Hex Gradients (e.g. from-[#181a29] to-[#10121c]) on Cards/Modals */
+html.light-theme [class*="from-[#0"]:not(header):not(nav),
+html.light-theme [class*="from-[#1"]:not(header):not(nav),
+html.light-theme [class*="from-[#2"]:not(header):not(nav),
+html.light-theme [class*="to-[#0"]:not(header):not(nav),
+html.light-theme [class*="to-[#1"]:not(header):not(nav),
+html.light-theme [class*="to-[#2"]:not(header):not(nav) {
+  background-image: none !important;
+  background-color: #ffffff !important;
+}
+
+/* Light-Mode Active 'All' Segmented Tab Pill */
+html.light-theme [class*="from-neutral-8"] {
+  background-image: linear-gradient(to right, #4f46e5, #6366f1) !important;
+  border-color: rgba(79, 70, 229, 0.35) !important;
 }
 
 html.light-theme .glass-panel,
@@ -504,36 +535,57 @@ html.light-theme nav.md\:hidden a.text-white {
   color: #ffffff !important;
 }
 
-html.light-theme .bg-red-950\/20 {
-  background-color: rgba(244, 63, 94, 0.07) !important;
+html.light-theme .bg-red-950\/20,
+html.light-theme [class*="bg-red-950"] {
+  background-color: rgba(244, 63, 94, 0.08) !important;
 }
 
 html.light-theme .bg-emerald-950\/20,
-html.light-theme .bg-emerald-950\/60 {
-  background-color: rgba(16, 185, 129, 0.09) !important;
+html.light-theme .bg-emerald-950\/60,
+html.light-theme [class*="bg-emerald-950"] {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+html.light-theme [class*="bg-orange-950"] {
+  background-color: rgba(249, 115, 22, 0.1) !important;
+}
+
+html.light-theme [class*="bg-indigo-950"] {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+
+html.light-theme [class*="from-indigo-950"] {
+  background-image: linear-gradient(135deg, #eef2ff 0%, #fdf2f8 100%) !important;
+}
+
+html.light-theme [class*="from-amber-950"] {
+  background-image: linear-gradient(135deg, #fffbeb 0%, #fdf2f8 100%) !important;
 }
 
 /* Crisp Slate Borders */
 html.light-theme [class*="border-white/"],
-html.light-theme .border-neutral-800,
-html.light-theme .border-neutral-800\/80,
-html.light-theme .border-neutral-700,
-html.light-theme .border-neutral-700\/80 {
+html.light-theme [class*="border-neutral-800"],
+html.light-theme [class*="border-neutral-700"] {
   border-color: #e2e8f0 !important;
 }
 
 /* Primary & Secondary Typography */
 html.light-theme .text-white,
+html.light-theme [class*="text-white/"],
 html.light-theme .text-neutral-100,
-html.light-theme .text-neutral-200 {
+html.light-theme [class*="text-neutral-100/"],
+html.light-theme .text-neutral-200,
+html.light-theme [class*="text-neutral-200/"] {
   color: #0f172a !important;
 }
 
-html.light-theme .text-neutral-300 {
+html.light-theme .text-neutral-300,
+html.light-theme [class*="text-neutral-300/"] {
   color: #334155 !important;
 }
 
-html.light-theme .text-neutral-400 {
+html.light-theme .text-neutral-400,
+html.light-theme [class*="text-neutral-400/"] {
   color: #475569 !important;
 }
 
@@ -547,32 +599,47 @@ html.light-theme .hover\:text-white:hover {
 }
 
 /* Solid & Gradient Colored Buttons/Bubbles Keep Crisp White Text */
-html.light-theme [class*="from-indigo-6"].text-white,
-html.light-theme [class*="from-indigo-6"] .text-white,
-html.light-theme [class*="from-indigo-5"].text-white,
-html.light-theme [class*="from-indigo-5"] .text-white,
-html.light-theme [class*="from-violet-6"].text-white,
-html.light-theme [class*="from-violet-6"] .text-white,
-html.light-theme [class*="from-pink-6"].text-white,
-html.light-theme [class*="from-pink-6"] .text-white,
-html.light-theme [class*="from-pink-5"].text-white,
-html.light-theme [class*="from-pink-5"] .text-white,
-html.light-theme [class*="from-orange-5"].text-white,
-html.light-theme [class*="from-orange-5"] .text-white,
-html.light-theme [class*="from-rose-5"].text-white,
-html.light-theme [class*="from-rose-5"] .text-white,
-html.light-theme [class*="bg-indigo-6"].text-white,
-html.light-theme [class*="bg-indigo-6"] .text-white,
-html.light-theme [class*="bg-indigo-5"].text-white,
-html.light-theme [class*="bg-violet-6"].text-white,
-html.light-theme [class*="bg-rose-6"].text-white,
-html.light-theme [class*="bg-rose-5"].text-white,
-html.light-theme [class*="bg-red-6"].text-white,
-html.light-theme [class*="bg-red-5"].text-white,
-html.light-theme [class*="bg-emerald-6"].text-white,
-html.light-theme [class*="bg-pink-6"].text-white,
-html.light-theme [class*="bg-cyan-6"].text-white {
+html.light-theme [class*="from-indigo-6"]:not([class*="from-indigo-600/"]).text-white,
+html.light-theme [class*="from-indigo-6"]:not([class*="from-indigo-600/"]) .text-white,
+html.light-theme [class*="from-indigo-6"]:not([class*="from-indigo-600/"]) [class*="text-white/"],
+html.light-theme [class*="from-indigo-5"]:not([class*="from-indigo-500/"]).text-white,
+html.light-theme [class*="from-indigo-5"]:not([class*="from-indigo-500/"]) .text-white,
+html.light-theme [class*="from-violet-6"]:not([class*="from-violet-600/"]).text-white,
+html.light-theme [class*="from-violet-6"]:not([class*="from-violet-600/"]) .text-white,
+html.light-theme [class*="from-pink-6"]:not([class*="from-pink-600/"]).text-white,
+html.light-theme [class*="from-pink-6"]:not([class*="from-pink-600/"]) .text-white,
+html.light-theme [class*="from-pink-5"]:not([class*="from-pink-500/"]).text-white,
+html.light-theme [class*="from-pink-5"]:not([class*="from-pink-500/"]) .text-white,
+html.light-theme [class*="from-orange-5"]:not([class*="from-orange-500/"]).text-white,
+html.light-theme [class*="from-orange-5"]:not([class*="from-orange-500/"]) .text-white,
+html.light-theme [class*="from-rose-5"]:not([class*="from-rose-500/"]).text-white,
+html.light-theme [class*="from-rose-5"]:not([class*="from-rose-500/"]) .text-white,
+html.light-theme [class*="from-rose-6"]:not([class*="from-rose-600/"]).text-white,
+html.light-theme [class*="from-rose-6"]:not([class*="from-rose-600/"]) .text-white,
+html.light-theme [class*="from-sky-6"]:not([class*="from-sky-600/"]).text-white,
+html.light-theme [class*="from-sky-6"]:not([class*="from-sky-600/"]) .text-white,
+html.light-theme [class*="from-neutral-8"]:not([class*="from-neutral-800/"]).text-white,
+html.light-theme [class*="from-neutral-8"]:not([class*="from-neutral-800/"]) .text-white,
+html.light-theme [class*="bg-indigo-6"]:not([class*="bg-indigo-600/"]).text-white,
+html.light-theme [class*="bg-indigo-6"]:not([class*="bg-indigo-600/"]) .text-white,
+html.light-theme [class*="bg-indigo-5"]:not([class*="bg-indigo-500/"]).text-white,
+html.light-theme [class*="bg-violet-6"]:not([class*="bg-violet-600/"]).text-white,
+html.light-theme [class*="bg-rose-6"]:not([class*="bg-rose-600/"]).text-white,
+html.light-theme [class*="bg-rose-5"]:not([class*="bg-rose-500/"]).text-white,
+html.light-theme [class*="bg-red-6"]:not([class*="bg-red-600/"]).text-white,
+html.light-theme [class*="bg-red-5"]:not([class*="bg-red-500/"]).text-white,
+html.light-theme [class*="bg-emerald-6"]:not([class*="bg-emerald-600/"]).text-white,
+html.light-theme [class*="bg-pink-6"]:not([class*="bg-pink-600/"]).text-white,
+html.light-theme [class*="bg-cyan-6"]:not([class*="bg-cyan-600/"]).text-white {
   color: #ffffff !important;
+}
+
+/* Keep bright accent icons inside solid/gradient colored buttons vibrant */
+html.light-theme [class*="from-indigo-6"] .text-amber-300,
+html.light-theme [class*="from-indigo-6"] .text-amber-200,
+html.light-theme [class*="from-violet-6"] .text-amber-300,
+html.light-theme [class*="bg-indigo-6"] .text-amber-300 {
+  color: #fde68a !important;
 }
 
 /* Keep translucent /15, /20, /25 gradient cards readable with dark text */
@@ -607,58 +674,65 @@ html.light-theme [data-angel-label="true"] > div:last-child {
   color: #475569 !important;
 }
 
-/* High-Contrast Accent Text on White */
-html.light-theme .text-indigo-100,
-html.light-theme .text-indigo-200,
-html.light-theme .text-indigo-300,
-html.light-theme .text-indigo-400 {
+/* High-Contrast Accent Text on White (including /90, /80 opacity variants) */
+html.light-theme [class*="text-indigo-100"],
+html.light-theme [class*="text-indigo-200"],
+html.light-theme [class*="text-indigo-300"],
+html.light-theme [class*="text-indigo-400"] {
   color: #3730a3 !important;
 }
 
-html.light-theme .text-cyan-100,
-html.light-theme .text-cyan-200,
-html.light-theme .text-cyan-300,
-html.light-theme .text-cyan-400,
-html.light-theme .text-sky-200,
-html.light-theme .text-sky-300 {
+html.light-theme [class*="text-cyan-100"],
+html.light-theme [class*="text-cyan-200"],
+html.light-theme [class*="text-cyan-300"],
+html.light-theme [class*="text-cyan-400"],
+html.light-theme [class*="text-sky-200"],
+html.light-theme [class*="text-sky-300"] {
   color: #0e7490 !important;
 }
 
-html.light-theme .text-pink-100,
-html.light-theme .text-pink-200,
-html.light-theme .text-pink-300,
-html.light-theme .text-pink-400,
-html.light-theme .text-rose-200,
-html.light-theme .text-rose-300,
-html.light-theme .text-rose-400 {
+html.light-theme [class*="text-pink-100"],
+html.light-theme [class*="text-pink-200"],
+html.light-theme [class*="text-pink-300"],
+html.light-theme [class*="text-pink-400"],
+html.light-theme [class*="text-rose-200"],
+html.light-theme [class*="text-rose-300"],
+html.light-theme [class*="text-rose-400"] {
   color: #9f1239 !important;
 }
 
-html.light-theme .text-emerald-100,
-html.light-theme .text-emerald-200,
-html.light-theme .text-emerald-300,
-html.light-theme .text-emerald-400 {
+html.light-theme [class*="text-emerald-100"],
+html.light-theme [class*="text-emerald-200"],
+html.light-theme [class*="text-emerald-300"],
+html.light-theme [class*="text-emerald-400"] {
   color: #065f46 !important;
 }
 
-html.light-theme .text-amber-100,
-html.light-theme .text-amber-200,
-html.light-theme .text-amber-300,
-html.light-theme .text-amber-400,
-html.light-theme .text-yellow-200,
-html.light-theme .text-yellow-300,
-html.light-theme .text-yellow-400 {
-  color: #854d0e !important;
+html.light-theme [class*="text-amber-100"],
+html.light-theme [class*="text-amber-200"],
+html.light-theme [class*="text-amber-300"],
+html.light-theme [class*="text-amber-400"],
+html.light-theme [class*="text-yellow-200"],
+html.light-theme [class*="text-yellow-300"],
+html.light-theme [class*="text-yellow-400"] {
+  color: #92400e !important;
 }
 
-html.light-theme .text-red-200,
-html.light-theme .text-red-300,
-html.light-theme .text-red-400 {
+html.light-theme [class*="text-orange-100"],
+html.light-theme [class*="text-orange-200"],
+html.light-theme [class*="text-orange-300"],
+html.light-theme [class*="text-orange-400"] {
+  color: #9a3412 !important;
+}
+
+html.light-theme [class*="text-red-200"],
+html.light-theme [class*="text-red-300"],
+html.light-theme [class*="text-red-400"] {
   color: #9f1239 !important;
 }
 
-html.light-theme .text-purple-200,
-html.light-theme .text-purple-300 {
+html.light-theme [class*="text-purple-200"],
+html.light-theme [class*="text-purple-300"] {
   color: #5b21b6 !important;
 }
 
@@ -723,4 +797,173 @@ html.light-theme canvas {
   canvas {
     cursor: crosshair;
   }
+}
+
+/* ===================================================
+   CHILL & UNIQUE APP RAIL MICRO-ANIMATIONS
+   =================================================== */
+
+@keyframes chillBreathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.28);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 10px 26px rgba(236, 72, 153, 0.36);
+  }
+}
+
+@keyframes chillSway {
+  0%, 100% { transform: rotate(-4deg) scale(1); }
+  50% { transform: rotate(5deg) scale(1.08); }
+}
+
+@keyframes chillHeartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.16); }
+  45% { transform: scale(0.97); }
+  65% { transform: scale(1.1); }
+}
+
+@keyframes railAuroraFlow {
+  0%, 100% { background-position: 0% 0%; }
+  50% { background-position: 0% 100%; }
+}
+
+.animate-chill-breathe {
+  animation: chillBreathe 4.2s ease-in-out infinite;
+}
+
+.animate-chill-sway {
+  animation: chillSway 2.4s ease-in-out infinite;
+}
+
+.group:hover .group-hover\:animate-chill-sway {
+  animation: chillSway 1.6s ease-in-out infinite;
+}
+
+.animate-chill-heartbeat {
+  animation: chillHeartbeat 2.2s ease-in-out infinite;
+}
+
+.group:hover .group-hover\:animate-chill-heartbeat {
+  animation: chillHeartbeat 1.4s ease-in-out infinite;
+}
+
+.rail-chill-bg {
+  background-image: linear-gradient(
+    180deg,
+    rgba(99, 102, 241, 0.08) 0%,
+    rgba(12, 13, 21, 0.96) 28%,
+    rgba(236, 72, 153, 0.07) 58%,
+    rgba(12, 13, 21, 0.98) 100%
+  );
+  background-size: 100% 220%;
+  animation: railAuroraFlow 14s ease-in-out infinite;
+}
+
+html.light-theme .rail-chill-bg {
+  background-image: linear-gradient(
+    180deg,
+    rgba(238, 242, 255, 0.95) 0%,
+    rgba(248, 250, 252, 0.98) 35%,
+    rgba(253, 242, 248, 0.92) 70%,
+    rgba(248, 250, 252, 0.98) 100%
+  ) !important;
+  background-size: 100% 220%;
+  animation: railAuroraFlow 14s ease-in-out infinite;
+}
+
+/* ===== Connection Character Walk-Across Animation ===== */
+@keyframes walkAcrossStage {
+  0% {
+    transform: translateX(-110px);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(calc(100vw - 60px));
+    opacity: 0;
+  }
+}
+
+@keyframes walkStepBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes walkLimbA {
+  0%, 100% {
+    transform: rotate(-20deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes walkLimbB {
+  0%, 100% {
+    transform: rotate(22deg);
+  }
+  50% {
+    transform: rotate(-20deg);
+  }
+}
+
+@keyframes walkHairFlow {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+.animate-walk-across {
+  animation: walkAcrossStage 14s linear forwards;
+  will-change: transform, opacity;
+}
+
+.animate-walk-bob {
+  animation: walkStepBob 0.78s ease-in-out infinite;
+}
+
+.animate-walk-limb-a {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: walkLimbA 1.05s ease-in-out infinite;
+}
+
+.animate-walk-limb-b {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: walkLimbB 1.05s ease-in-out infinite;
+}
+
+.animate-walk-hair {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: walkHairFlow 1.2s ease-in-out infinite;
+}
+
+html.light-theme .html-light-pill-girl {
+  background-color: rgba(253, 242, 248, 0.96) !important;
+  color: #9d174d !important;
+  border-color: rgba(236, 72, 153, 0.45) !important;
+}
+
+html.light-theme .html-light-pill-boy {
+  background-color: rgba(239, 246, 255, 0.96) !important;
+  color: #1d4ed8 !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
 }

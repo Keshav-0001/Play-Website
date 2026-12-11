@@ -6,6 +6,10 @@ import { SITE_CONFIG } from '../config/site';
 <Layout
 	title={`Disclaimer — ${SITE_CONFIG.name}`}
 	description={`Read the ${SITE_CONFIG.name} Disclaimer regarding user-generated conversations, ephemeral sessions, 18+ age compliance, and no warranty of user conduct.`}
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Disclaimer', path: '/disclaimer' }
+	]}
 >
 	<div class="max-w-4xl mx-auto px-4 py-12">
 		<div class="mb-10">

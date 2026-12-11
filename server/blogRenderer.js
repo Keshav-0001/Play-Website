@@ -29,7 +29,7 @@ export function getPublicSiteUrl(req) {
   if (envUrl) return envUrl;
   if (req) {
     const proto = req.headers['x-forwarded-proto'] || req.protocol || 'https';
-    const host = req.get('host');
+    const host = String(req.get('host') || '').replace(/^www\./i, '');
     if (host) return `${proto}://${host}`;
   }
   return 'https://chatnplay.chat';
@@ -53,7 +53,7 @@ function loadAstroBlogShell(distDir) {
   }
 }
 
-function renderWithAstroShell(distDir, { title, description, canonicalUrl, ogType, schemas, mainHtml }) {
+function renderWithAstroShell(distDir, { title, description, canonicalUrl, ogType, ogImageUrl, ogImageAlt, schemas, mainHtml }) {
   const shell = loadAstroBlogShell(distDir);
   if (!shell) return null;
 
@@ -83,6 +83,26 @@ function renderWithAstroShell(distDir, { title, description, canonicalUrl, ogTyp
     /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
     `<meta property="og:url" content="${escapeHtml(canonicalUrl)}">`
   );
+  if (ogImageUrl) {
+    html = html.replace(
+      /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:image" content="${escapeHtml(ogImageUrl)}">`
+    );
+    html = html.replace(
+      /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">`
+    );
+  }
+  if (ogImageAlt) {
+    html = html.replace(
+      /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:image:alt" content="${escapeHtml(ogImageAlt)}">`
+    );
+    html = html.replace(
+      /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">`
+    );
+  }
   html = html.replace(
     /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
     `<meta name="twitter:title" content="${escapeHtml(title)}">`
@@ -115,45 +135,12 @@ function renderWithAstroShell(distDir, { title, description, canonicalUrl, ogTyp
   return html;
 }
 
-function buildBaseSchemas(siteUrl) {
-  const defaultDesc =
-    'Talk to strangers online with free random chat on ChatNPlay. Enjoy free chats with strangers: be anonymous, instant chat, voice calls, and chat and play live games to make friends online—100% free with no signup.';
-  const defaultKeywords =
-    'Talk to Strangers Online - Free Random Chat, Free Chats with Strangers : Be Anonymous, free chat with strangers, chat with stranger, stranger chat, talk to stranger, chatting online, online chatting, online chat, chat online, random chat, random chat online, instant chat, chat and make friends, make friends online, chat and play, chat with girls online';
-
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebSite',
-      name: 'ChatNPlay',
-      url: siteUrl,
-      description: defaultDesc,
-      keywords: defaultKeywords
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: 'ChatNPlay',
-      url: siteUrl,
-      applicationCategory: 'SocialNetworkingApplication',
-      operatingSystem: 'Any (Web Browser)',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD'
-      },
-      description: defaultDesc,
-      keywords: defaultKeywords
-    }
-  ];
-}
-
 export function renderBlogIndexHtml(distDir, posts, req) {
   const siteUrl = getPublicSiteUrl(req);
   const canonicalUrl = `${siteUrl}/blog`;
-  const title = 'Blog — Psychology, Presence, Confidence & Communication | ChatNPlay';
+  const title = 'ChatNPlay Blog — Psychology, Presence & Communication';
   const description =
-    "Explore ChatNPlay's blog cards on the art of attraction lessons, human psychology, personal presence, confidence, posture, communication skills, attachments, and emotions.";
+    "Explore ChatNPlay's guides on conversation skills, safe anonymous chatting, human psychology, presence, confidence, and emotional connection.";
 
   const categories = ['All', ...BLOG_CATEGORIES];
   // Include any custom categories created by admin dynamically
@@ -268,6 +255,15 @@ export function renderBlogIndexHtml(distDir, posts, req) {
     </script>
   `;
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: canonicalUrl }
+    ]
+  };
+
   const blogSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
@@ -278,6 +274,8 @@ export function renderBlogIndexHtml(distDir, posts, req) {
       '@type': 'BlogPosting',
       headline: post.title,
       description: post.excerpt,
+      datePublished: post.publishedIso,
+      dateModified: post.updatedIso || post.publishedIso,
       url: `${siteUrl}/blog/${post.slug}`
     }))
   };
@@ -287,7 +285,9 @@ export function renderBlogIndexHtml(distDir, posts, req) {
     description,
     canonicalUrl,
     ogType: 'website',
-    schemas: [...buildBaseSchemas(siteUrl), blogSchema],
+    ogImageUrl: `${siteUrl}/og-image.png`,
+    ogImageAlt: 'ChatNPlay Blog — Psychology, Presence & Communication',
+    schemas: [breadcrumbSchema, blogSchema],
     mainHtml
   });
 }
@@ -295,7 +295,7 @@ export function renderBlogIndexHtml(distDir, posts, req) {
 export function renderBlogPostHtml(distDir, post, allPosts, req) {
   const siteUrl = getPublicSiteUrl(req);
   const canonicalUrl = `${siteUrl}/blog/${post.slug}`;
-  const title = `${post.title} — ChatNPlay Blog`;
+  const title = `${post.title} | ChatNPlay`;
   const description = post.excerpt;
   const related = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
@@ -414,20 +414,44 @@ export function renderBlogPostHtml(distDir, post, allPosts, req) {
     </article>
   `;
 
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: `${siteUrl}/blog` },
+      { '@type': 'ListItem', position: 3, name: post.title, item: canonicalUrl }
+    ]
+  };
+
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.excerpt,
     articleSection: post.topic,
+    image: `${siteUrl}/og-image.png`,
     datePublished: post.publishedIso,
-    dateModified: post.updatedIso,
-    url: canonicalUrl,
+    dateModified: post.updatedIso || post.publishedIso,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': canonicalUrl
+    },
+    author: {
+      '@type': 'Organization',
+      name: 'ChatNPlay Editorial Team',
+      url: siteUrl
+    },
     publisher: {
       '@type': 'Organization',
       name: 'ChatNPlay',
-      url: siteUrl
-    }
+      url: siteUrl,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteUrl}/apple-touch-icon.png`
+      }
+    },
+    url: canonicalUrl
   };
 
   return renderWithAstroShell(distDir, {
@@ -435,17 +459,22 @@ export function renderBlogPostHtml(distDir, post, allPosts, req) {
     description,
     canonicalUrl,
     ogType: 'article',
-    schemas: [...buildBaseSchemas(siteUrl), articleSchema],
+    ogImageUrl: `${siteUrl}/og-image.png`,
+    ogImageAlt: post.title,
+    schemas: [breadcrumbSchema, articleSchema],
     mainHtml
   });
 }
 
 export function renderDynamicSitemapXml(posts, req) {
   const siteUrl = getPublicSiteUrl(req);
-  const staticDate = '2026-12-08';
+  const staticDate = '2026-12-09';
 
   const staticRoutes = [
     { path: '/', changefreq: 'daily', priority: '1.0', lastmod: staticDate },
+    { path: '/games', changefreq: 'weekly', priority: '0.9', lastmod: staticDate },
+    { path: '/lounges', changefreq: 'weekly', priority: '0.9', lastmod: staticDate },
+    { path: '/voice-chat', changefreq: 'weekly', priority: '0.9', lastmod: staticDate },
     { path: '/blog', changefreq: 'weekly', priority: '0.85', lastmod: posts[0]?.updatedIso?.slice(0, 10) || staticDate },
     { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: staticDate },
     { path: '/faq', changefreq: 'weekly', priority: '0.8', lastmod: staticDate },

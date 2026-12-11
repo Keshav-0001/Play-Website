@@ -6,6 +6,10 @@ import { SITE_CONFIG } from '../config/site';
 <Layout
 	title={`Cookie & Local Storage Policy — ${SITE_CONFIG.name}`}
 	description={`Understand how ${SITE_CONFIG.name} uses browser localStorage and essential storage for your nickname preferences, Vibe Pass, and site settings.`}
+	breadcrumbs={[
+		{ name: 'Home', path: '/' },
+		{ name: 'Cookie Policy', path: '/cookies' }
+	]}
 >
 	<div class="max-w-4xl mx-auto px-4 py-12">
 		<div class="mb-10">
@@ -20,7 +24,7 @@ import { SITE_CONFIG } from '../config/site';
 			<section>
 				<h2 class="text-base font-bold text-white mb-2">1. Essential Browser Storage (<code class="text-cyan-300">localStorage</code>)</h2>
 				<p class="text-neutral-400">
-					Because {SITE_CONFIG.name} requires no user registration, your selected session preferences—such as your chosen nickname, age bracket, country selection, saved Vibe Pass token, and audio notification preferences—are stored locally in your own browser via <code class="text-cyan-300">localStorage</code> so you do not have to re-enter them on reload.
+					Because {SITE_CONFIG.name} requires no user registration, your selected session preferences—such as your chosen nickname, age bracket, country selection, saved Vibe Pass token, sound settings, and light/dark theme preference—are stored locally in your own browser via <code class="text-cyan-300">localStorage</code> (and active tab <code class="text-cyan-300">sessionStorage</code>) so you do not have to re-enter them on reload.
 				</p>
 			</section>
 
@@ -39,9 +43,9 @@ import { SITE_CONFIG } from '../config/site';
 			</section>
 
 			<section>
-				<h2 class="text-base font-bold text-white mb-2">4. Contact Us</h2>
+				<h2 class="text-base font-bold text-white mb-2">4. More Privacy Information</h2>
 				<p class="text-neutral-400">
-					For more details on how privacy works across {SITE_CONFIG.name}, read our <a href="/privacy" class="text-cyan-300 hover:underline">Privacy Policy</a> or reach out at <a href={`mailto:${SITE_CONFIG.safetyEmail}`} class="text-cyan-300 hover:underline">{SITE_CONFIG.safetyEmail}</a>.
+					For full details on how ephemeral privacy works across {SITE_CONFIG.name}, read our <a href="/privacy" class="text-cyan-300 hover:underline">Privacy Policy</a>, <a href="/safety" class="text-cyan-300 hover:underline">Safety Code</a>, or visit our <a href="/contact" class="text-cyan-300 hover:underline">Contact page</a>.
 				</p>
 			</section>
 		</div>

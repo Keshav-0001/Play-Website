@@ -18,6 +18,8 @@ export interface BlogPost {
   emoji: string;
   readTime: string;
   date: string;
+  publishedIso: string;
+  updatedIso: string;
   excerpt: string;
   sections: BlogSection[];
   takeaways: string[];
@@ -33,6 +35,8 @@ export const BLOG_POSTS: BlogPost[] = INITIAL_BLOG_POSTS.map((p) => ({
   emoji: p.emoji,
   readTime: p.readTime,
   date: p.dateLabel,
+  publishedIso: p.publishedIso || '2026-12-08T00:00:00Z',
+  updatedIso: (p as { updatedIso?: string }).updatedIso || p.publishedIso || '2026-12-08T00:00:00Z',
   excerpt: p.excerpt,
   sections: p.sections,
   takeaways: p.takeaways
