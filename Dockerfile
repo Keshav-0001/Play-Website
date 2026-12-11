@@ -1,0 +1,26 @@
+FROM node:24-slim
+
+WORKDIR /app
+
+# Accept public build-time env vars (Railway passes service variables as build args)
+ARG PUBLIC_SITE_URL=https://chatnplay.chat
+ARG PUBLIC_SOCKET_URL=
+ARG PUBLIC_TURN_URL=
+ARG PUBLIC_TURN_USER=
+ARG PUBLIC_TURN_PASS=
+
+ENV PUBLIC_SITE_URL=$PUBLIC_SITE_URL
+ENV PUBLIC_SOCKET_URL=$PUBLIC_SOCKET_URL
+ENV PUBLIC_TURN_URL=$PUBLIC_TURN_URL
+ENV PUBLIC_TURN_USER=$PUBLIC_TURN_USER
+ENV PUBLIC_TURN_PASS=$PUBLIC_TURN_PASS
+ENV NODE_ENV=production
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+RUN npm run build
+
+EXPOSE 4000
+CMD ["node", "server/index.js"]
