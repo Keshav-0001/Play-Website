@@ -4094,11 +4094,11 @@ export default function ChatRoom() {
                 Welcome, <span className="bg-gradient-to-r from-indigo-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">{profile.nickname}</span>!
               </h2>
               <p className="text-sm text-neutral-400 mt-2 max-w-sm leading-relaxed">
-                Select someone from the list, explore Topic Lounges, or launch Instant / Speed Match.
+                Select someone from the list or explore Topic Lounges to start chatting.
               </p>
 
               {/* Crystal Showcase: Play Games While Chatting */}
-              <div className="mt-4 w-full max-w-md px-3.5 py-2.5 rounded-2xl bg-gradient-to-br from-cyan-400/12 via-indigo-500/12 to-violet-400/12 border border-cyan-300/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.26),0_6px_20px_rgba(56,189,248,0.1)] backdrop-blur-md">
+              <div className="mt-4 w-full max-w-md px-3.5 py-2.5 rounded-2xl bg-gradient-to-br from-cyan-400/12 via-indigo-500/12 to-violet-400/12 border border-cyan-300/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.26),0_6px_20px_rgba(56,189,248,0.1)]">
                 <div className="flex items-center justify-center gap-1.5 text-xs font-extrabold text-cyan-100">
                   <Gamepad2 className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
                   <span>Play games while chatting with your partner!</span>
@@ -4194,25 +4194,6 @@ export default function ChatRoom() {
                 </div>
               )}
 
-              <div className="mt-6 flex flex-col sm:flex-row items-center gap-3 w-full justify-center">
-                <button
-                  type="button"
-                  onClick={() => handleStartRandomChat(false)}
-                  className="w-full sm:w-auto justify-center py-3.5 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 text-white font-black text-sm shadow-xl shadow-indigo-600/35 flex items-center gap-2 active:scale-95 transition-all font-['Space_Grotesk',sans-serif] tracking-wide cursor-pointer"
-                >
-                  <Dices className="w-5 h-5 text-amber-300" />
-                  <span>INSTANT MATCH ⚡</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => handleStartRandomChat(true)}
-                  className="w-full sm:w-auto justify-center py-3.5 px-6 rounded-2xl bg-gradient-to-r from-amber-500/20 to-rose-500/20 hover:from-amber-500/35 hover:to-rose-500/35 border border-amber-400/50 text-amber-200 hover:text-white font-black text-sm shadow-lg flex items-center gap-2 active:scale-95 transition-all font-['Space_Grotesk',sans-serif] tracking-wide cursor-pointer"
-                >
-                  <Timer className="w-5 h-5 text-amber-300" />
-                  <span>3-MIN SPEED VIBE ⏱️</span>
-                </button>
-              </div>
             </div>
           </div>
         ) : (
