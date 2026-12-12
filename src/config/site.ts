@@ -16,6 +16,8 @@ export const SITE_CONFIG = {
     'free random chat, talk to strangers online, anonymous chat, topic chat lounges, camera-free voice chat, multiplayer chat games',
   ogImage: '/og-image.png',
   ogImageAlt: 'ChatNPlay — Free anonymous random chat, voice calls, topic lounges, and split-screen games',
+  gtmId: (import.meta.env.PUBLIC_GTM_ID || 'GTM-P7XF2PQD').trim(),
+  gaId: (import.meta.env.PUBLIC_GA_ID || '').trim(),
   supportEmail: import.meta.env.PUBLIC_SUPPORT_EMAIL || 'support@chatnplay.chat',
   safetyEmail: import.meta.env.PUBLIC_SAFETY_EMAIL || 'safety@chatnplay.chat',
   legalUpdatedLabel: 'December 2026',

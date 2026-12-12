@@ -109,6 +109,9 @@ const breadcrumbSchema: Array<Record<string, unknown>> =
 const extraSchemas = noindex ? [] : Array.isArray(schema) ? schema : schema ? [schema] : [];
 const allSchemas = [...baseSchemas, ...breadcrumbSchema, ...extraSchemas];
 const isChatRoute = currentPath === '/chat';
+const isAdminRoute = currentPath === '/admin' || currentPath.startsWith('/admin/');
+const gtmId = !isAdminRoute ? SITE_CONFIG.gtmId : '';
+const gaId = !isAdminRoute ? SITE_CONFIG.gaId : '';
 const defaultTheme = isChatRoute ? 'dark' : 'light';
 const themeStorageKey = isChatRoute ? 'chatnplay_chat_theme' : 'chatnplay_site_theme';
 const isNavActive = (href: string) =>
@@ -118,6 +121,16 @@ const isNavActive = (href: string) =>
 <!doctype html>
 <html lang="en" class={`${isChatRoute ? 'dark' : 'light-theme'} ${hideFooter ? 'h-full overflow-hidden' : ''}`}>
 	<head>
+		{gtmId && (
+			<>
+				<script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gtmId}`}></script>
+				<script is:inline>
+					window.dataLayer = window.dataLayer || [];
+					function gtag(){dataLayer.push(arguments);}
+					gtag('js', new Date());
+				</script>
+			</>
+		)}
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="theme-color" content="#06070a" />
@@ -153,6 +166,17 @@ const isNavActive = (href: string) =>
 		{allSchemas.map((item) => (
 			<script type="application/ld+json" set:html={JSON.stringify(item)} />
 		))}
+		{gaId && (
+			<>
+				<script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+				<script is:inline define:vars={{ gaId }}>
+					window.dataLayer = window.dataLayer || [];
+					function gtag(){dataLayer.push(arguments);}
+					gtag('js', new Date());
+					gtag('config', gaId);
+				</script>
+			</>
+		)}
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
