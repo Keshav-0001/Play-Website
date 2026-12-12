@@ -1,21 +1,22 @@
 {
   "name": "ChatNPlay",
-  "short_name": "ChatNPlay",
-  "description": "Free anonymous random chat, topic lounges, voice calls, and split-screen games with zero sign-up.",
+  "short_name": "ChatnPlay",
   "start_url": "/",
-  "display": "standalone",
-  "background_color": "#06070a",
-  "theme_color": "#06070a",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml"
+      "src": "/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
-      "src": "/apple-touch-icon.png",
-      "sizes": "180x180",
-      "type": "image/png"
+      "src": "/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
-  ]
+  ],
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "display": "standalone"
 }
