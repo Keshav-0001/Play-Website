@@ -14,7 +14,6 @@ export const GET: APIRoute = () => {
   const latestBlogLastmod = (BLOG_POSTS[0]?.updatedIso || SITE_CONFIG.legalUpdatedIso).slice(0, 10);
 
   const coreEntries = LOCALIZED_CORE_ROUTES.flatMap((route) => {
-    const lastmod = route.path === '/blog' ? latestBlogLastmod : SITE_CONFIG.legalUpdatedIso;
     const alternates = getHreflangAlternates(route.path);
     const linksXml = alternates
       .map(
@@ -25,14 +24,21 @@ export const GET: APIRoute = () => {
 
     return SUPPORTED_LOCALES.map((loc) => `  <url>
     <loc>${localizedAbsoluteUrl(loc, route.path)}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${SITE_CONFIG.legalUpdatedIso}</lastmod>
     <changefreq>${route.changefreq}</changefreq>
     <priority>${route.priority}</priority>
 ${linksXml}
   </url>`);
   });
 
-  // Individual blog posts stay English-only without hreflang alternates in Phase 1
+  // Blog index and individual articles stay English-only without hreflang alternates
+  const blogIndexEntry = `  <url>
+    <loc>${absoluteUrl('/blog')}</loc>
+    <lastmod>${latestBlogLastmod}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>`;
+
   const blogPostEntries = BLOG_POSTS.map((post) => {
     const lastmod = (post.updatedIso || post.publishedIso || SITE_CONFIG.legalUpdatedIso).slice(0, 10);
     return `  <url>
@@ -45,7 +51,7 @@ ${linksXml}
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...coreEntries, ...blogPostEntries].join('\n')}
+${[...coreEntries, blogIndexEntry, ...blogPostEntries].join('\n')}
 </urlset>
 `;
 

@@ -9,14 +9,14 @@ interface Props {
 	locale?: Locale;
 }
 
-const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const locale: Locale = DEFAULT_LOCALE;
 const t = getTranslations(locale);
 
 const blogSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'Blog',
-	name: `${SITE_CONFIG.name} ${t.breadcrumbs.blog}`,
-	url: localizedAbsoluteUrl(locale, '/blog'),
+	name: `${SITE_CONFIG.name} Blog`,
+	url: absoluteUrl('/blog'),
 	description: t.blog.description,
 	blogPost: BLOG_POSTS.map((post) => ({
 		'@type': 'BlogPosting',
@@ -30,13 +30,13 @@ const blogSchema = {
 ---
 
 <Layout
-	locale={locale}
-	localizedRoutePath="/blog"
+	locale="en"
+	canonicalPath="/blog"
 	title={t.blog.title}
 	description={t.blog.description}
 	breadcrumbs={[
-		{ name: t.breadcrumbs.home, path: localizedPath(locale, '/') },
-		{ name: t.breadcrumbs.blog, path: localizedPath(locale, '/blog') }
+		{ name: 'Home', path: '/' },
+		{ name: 'Blog', path: '/blog' }
 	]}
 	schema={blogSchema}
 >

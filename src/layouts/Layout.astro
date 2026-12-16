@@ -152,6 +152,9 @@ const gaId = !isAdminRoute ? SITE_CONFIG.gaId : '';
 const defaultTheme = isChatRoute ? 'dark' : 'light';
 const themeStorageKey = isChatRoute ? 'chatnplay_chat_theme' : 'chatnplay_site_theme';
 const isNavActive = (baseRoute: string) => {
+	if (baseRoute === '/blog') {
+		return currentPath === '/blog' || currentPath.startsWith('/blog/');
+	}
 	const localizedHref = localizedPath(resolvedLocale, baseRoute);
 	if (baseRoute === '/') {
 		return currentPath === localizedHref;
@@ -300,7 +303,7 @@ const localeBannerMap = Object.fromEntries(
 
 						<nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 lg:gap-1.5 text-xs sm:text-sm font-semibold text-neutral-300">
 							<a href={localizedPath(resolvedLocale, '/')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.home}</a>
-							<a href={localizedPath(resolvedLocale, '/blog')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/blog') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.blog}</a>
+							<a href="/blog" class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/blog') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.blog}</a>
 							<a href={localizedPath(resolvedLocale, '/about')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/about') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.about}</a>
 							<a href={localizedPath(resolvedLocale, '/faq')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/faq') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.faq}</a>
 							<a href={localizedPath(resolvedLocale, '/safety')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/safety') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.safety}</a>
@@ -487,7 +490,7 @@ const localeBannerMap = Object.fromEntries(
 							<a href={localizedPath(resolvedLocale, '/games')} class="hover:text-white transition-colors">{t.footer.chatGames}</a>
 							<a href={localizedPath(resolvedLocale, '/lounges')} class="hover:text-white transition-colors">{t.footer.topicLounges}</a>
 							<a href={localizedPath(resolvedLocale, '/voice-chat')} class="hover:text-white transition-colors">{t.footer.voiceChat}</a>
-							<a href={localizedPath(resolvedLocale, '/blog')} class="hover:text-white transition-colors">{t.nav.blog}</a>
+							<a href="/blog" class="hover:text-white transition-colors">{t.nav.blog}</a>
 							<a href={localizedPath(resolvedLocale, '/about')} class="hover:text-white transition-colors">{t.footer.aboutUs}</a>
 							<a href={localizedPath(resolvedLocale, '/faq')} class="hover:text-white transition-colors">{t.nav.faq}</a>
 							<a href={localizedPath(resolvedLocale, '/contact')} class="hover:text-white transition-colors">{t.footer.contactUs}</a>
@@ -559,7 +562,7 @@ const localeBannerMap = Object.fromEntries(
 					</a>
 
 					<a
-						href={localizedPath(resolvedLocale, '/blog')}
+						href="/blog"
 						class={`flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-all ${isNavActive('/blog') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'text-neutral-300 hover:text-indigo-300'}`}
 					>
 						<svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

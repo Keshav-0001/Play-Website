@@ -165,14 +165,13 @@ function renderWithAstroShell(distDir, { title, description, canonicalUrl, ogTyp
   return html;
 }
 
-export function renderBlogIndexHtml(distDir, posts, req, locale = 'en') {
-  const safeLocale = SUPPORTED_LOCALES.includes(locale) ? locale : 'en';
-  let html = loadAstroBlogShell(distDir, safeLocale);
+export function renderBlogIndexHtml(distDir, posts, req) {
+  let html = loadAstroBlogShell(distDir, 'en');
   if (!html) return null;
 
   const siteUrl = getPublicSiteUrl(req);
-  const canonicalUrl = localizedAbsoluteUrl(siteUrl, safeLocale, '/blog');
-  const readMoreLabel = READ_MORE_LABELS[safeLocale] || READ_MORE_LABELS.en;
+  const canonicalUrl = `${siteUrl}/blog`;
+  const readMoreLabel = READ_MORE_LABELS.en;
 
   const categories = ['All', ...BLOG_CATEGORIES];
   // Include any custom categories created by admin dynamically
@@ -419,13 +418,13 @@ export function renderBlogPostHtml(distDir, post, allPosts, req) {
 export function renderDynamicSitemapXml(posts, req) {
   const siteUrl = getPublicSiteUrl(req);
   const staticDate = '2026-12-09';
+  const latestBlogLastmod = posts[0]?.updatedIso?.slice(0, 10) || staticDate;
 
   const coreRoutes = [
     { path: '/', changefreq: 'daily', priority: '1.0', lastmod: staticDate },
     { path: '/games', changefreq: 'weekly', priority: '0.9', lastmod: staticDate },
     { path: '/lounges', changefreq: 'weekly', priority: '0.9', lastmod: staticDate },
     { path: '/voice-chat', changefreq: 'weekly', priority: '0.9', lastmod: staticDate },
-    { path: '/blog', changefreq: 'weekly', priority: '0.85', lastmod: posts[0]?.updatedIso?.slice(0, 10) || staticDate },
     { path: '/about', changefreq: 'monthly', priority: '0.8', lastmod: staticDate },
     { path: '/faq', changefreq: 'weekly', priority: '0.8', lastmod: staticDate },
     { path: '/safety', changefreq: 'monthly', priority: '0.8', lastmod: staticDate },
@@ -464,7 +463,14 @@ ${linksXml}
   </url>`);
   });
 
-  // Individual blog posts stay English-only without hreflang alternates in Phase 1
+  // Blog index and individual articles stay English-only without hreflang alternates
+  const blogIndexXml = `  <url>
+    <loc>${escapeXml(`${siteUrl}/blog`)}</loc>
+    <lastmod>${escapeXml(latestBlogLastmod)}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>`;
+
   const postXml = posts.map((post) => {
     const loc = `${siteUrl}/blog/${post.slug}`;
     const lastmod = (post.updatedIso || post.publishedIso || staticDate).slice(0, 10);
@@ -478,7 +484,7 @@ ${linksXml}
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${[...coreXml, ...postXml].join('\n')}
+${[...coreXml, blogIndexXml, ...postXml].join('\n')}
 </urlset>
 `;
 }

@@ -10,7 +10,6 @@ export const LOCALIZED_CORE_ROUTES = [
   { path: '/games', changefreq: 'weekly', priority: '0.9' },
   { path: '/lounges', changefreq: 'weekly', priority: '0.9' },
   { path: '/voice-chat', changefreq: 'weekly', priority: '0.9' },
-  { path: '/blog', changefreq: 'weekly', priority: '0.85' },
   { path: '/about', changefreq: 'monthly', priority: '0.8' },
   { path: '/faq', changefreq: 'weekly', priority: '0.8' },
   { path: '/safety', changefreq: 'monthly', priority: '0.8' },
