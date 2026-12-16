@@ -52,7 +52,7 @@
   },
   "home": {
     "title": "Talk to Strangers Online - Free Random Chat — ChatNPlay",
-    "description": "Talk to strangers online with free anonymous random chat on ChatNPlay. Join topic lounges, send voice notes, make private audio calls, and play 5 live games—100% free with no signup.",
+    "description": "Talk to strangers online with free anonymous random chat on ChatNPlay—a safe Omegle alternative with free All, Men & Women filters (18+), voice calls, topic lounges, and 5 live games without signup.",
     "ogImageAlt": "ChatNPlay — Free anonymous random chat, voice calls, topic lounges, and split-screen games",
     "form": {
       "yourProfile": "Your Profile",
@@ -94,7 +94,7 @@
     },
     "features": {
       "heading": "Talk to Strangers Online - Free Random Chat",
-      "subheading": "Enjoy random chat online with zero video pressure or spam bots—just instant chat, clean text, voice notes, and fun games.",
+      "subheading": "Enjoy random chat online with 18+ adults worldwide—whether you want random chat, free girls and guys conversation via directory filters, voice notes, or split-screen games with zero video pressure.",
       "cards": [
         {
           "emoji": "🫧",
@@ -146,7 +146,7 @@
       "s2Paragraphs": [
         "Starting an instant chat on ChatNPlay takes roughly ten seconds from the homepage. There are no registration forms, email confirmations, phone OTP codes, or passwords to remember.",
         "Enter any nickname you like—or tap Random to generate a fun alias. Choose your age bracket (18+), pick your country flag (or Worldwide), select Male or Female, and click Start Chatting to connect straight to the live matching engine.",
-        "Inside the workspace, join the random queue for 1-on-1 matching, browse online users in the directory, or step into a Topic Lounge. Direct messages start with a 2-message intro limit until your partner replies, keeping cold-spam out."
+        "Inside the workspace, join the random queue for 1-on-1 matching, browse online users with free All, Men, and Women filters (great for respectful 18+ online girls and guys chat without paying for coins), or step into a Topic Lounge. Direct messages start with a 2-message intro limit until your partner replies, keeping cold-spam out."
       ],
       "s3Badge": "100% Free Access",
       "s3Title": "3. Is There Any Charge?",
@@ -173,8 +173,8 @@
         { "title": "❌⭕ Tic-Tac-Toe & 🪨📄✂️ RPS Best of 3", "desc": "Launch a fast 3×3 Tic-Tac-Toe board or a Best-of-3 Stone Paper Scissors showdown, or tap Dice anytime for an instant Icebreaker question." }
       ],
       "s5Badge": "Platform Comparison",
-      "s5Title": "5. ChatNPlay vs. Big Platforms That Demand Login or Signup",
-      "s5Intro": "Most social networks and chat apps demand phone numbers, email verification, or permanent profiles before letting you talk. Here is how ChatNPlay compares:",
+      "s5Title": "5. ChatNPlay vs. Legacy Chat Sites (Omegle, ICQ, Yahoo Chat) & Login-First Apps",
+      "s5Intro": "After classic platforms like Omegle, ICQ, Yahoo Chat Rooms, MSN Messenger, AOL Chat Rooms (AIM), and TalkWithStranger closed or faded—and modern apps started demanding phone OTPs and paid coins—many people still search for a clean, instant replacement. Here is how ChatNPlay compares:",
       "s5Headers": ["Feature", "✅ ChatNPlay (chatnplay.chat)", "❌ Big Login-First Platforms"],
       "s5Rows": [
         ["Account / Signup", "No signup, no email, no phone number required", "Mandatory email, phone OTP, or Google/Meta login"],
@@ -235,6 +235,14 @@
         {
           "q": "Can I use ChatNPlay on my phone without downloading an app?",
           "a": "Yes. ChatNPlay runs directly inside any modern mobile or desktop web browser, with a clean mobile layout and no app installation required."
+        },
+        {
+          "q": "Is ChatNPlay a good Omegle alternative or replacement for classic sites like Yahoo Chat, ICQ, and TalkWithStranger?",
+          "a": "Yes. If you miss fast anonymous chat from discontinued platforms like Omegle, ICQ, Yahoo Chat Rooms, MSN Messenger, AIM, or TalkWithStranger, ChatNPlay gives you instant 1-on-1 matching and Topic Lounges with no signup—while removing webcams, spam bots, and unmoderated abuse."
+        },
+        {
+          "q": "Is ChatNPlay free for online girls chat and chatting with women or men (18+)?",
+          "a": "Yes. Unlike apps that charge coins for gender matching, ChatNPlay lets 18+ adults freely browse the live directory using All, Men, or Women filters and send respectful intro messages (limited to 2 messages until your partner replies) for 100% free."
         }
       ],
       "bottomHeading": "Anonymous Random Chat, Topic Lounges & Live Games",
@@ -432,7 +440,9 @@
       { "q": "Why was my message blocked by moderation?", "a": "ChatNPlay automatically blocks abusive profanity, off-platform social media handle spam, and disguised phone numbers before delivery to keep conversations respectful and scam-free." },
       { "q": "What happens when I Block or Report someone?", "a": "Blocking ends interaction immediately so that session cannot message you again unless you explicitly unblock them. Reporting logs a strike against the abusive session and disconnects you right away." },
       { "q": "Do I need to download an app, or does it work on mobile?", "a": "No app download is required. ChatNPlay runs directly in any modern mobile or desktop web browser." },
-      { "q": "Who can use ChatNPlay? Is there an age limit?", "a": "ChatNPlay is strictly for adults aged 18 and over. Anyone under 18 is prohibited from using the platform." }
+      { "q": "Who can use ChatNPlay? Is there an age limit?", "a": "ChatNPlay is strictly for adults aged 18 and over. Anyone under 18 is prohibited from using the platform." },
+      { "q": "Is ChatNPlay a safe alternative to shut-down sites like Omegle, ICQ, Yahoo Chat, or MSN?", "a": "Yes. Millions still search for classic anonymous chat rooms after Omegle, ICQ, Yahoo Chat Rooms, MSN Messenger, and AIM shut down. ChatNPlay preserves instant no-login 1-on-1 chat and lounges while enforcing strict 18+ moderation, zero cameras, and anti-scam filters." },
+      { "q": "Can I filter by Men or Women for free 18+ chatting?", "a": "Yes. Inside the live user directory, adults (18+) can filter by All, Men, or Women completely free—no coins or VIP paywalls required—with a 2-message comfort gate so everyone stays respected." }
     ],
     "stillTitle": "Still have a question?",
     "stillBefore": "Check our ",

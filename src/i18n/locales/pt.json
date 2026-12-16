@@ -52,7 +52,7 @@
   },
   "home": {
     "title": "Conversar com Estranhos Online - Chat Aleatório Grátis — ChatNPlay",
-    "description": "Converse com estranhos online em um chat aleatório anônimo grátis no ChatNPlay. Entre em salas temáticas, envie mensagens de voz, faça chamadas de áudio e jogue 5 jogos ao vivo sem cadastro.",
+    "description": "Converse com estranhos online em chat aleatório grátis no ChatNPlay—alternativa segura ao Omegle sem câmera com filtro grátis (Todos, Homens e Mulheres 18+), salas temáticas, áudios e 5 jogos sem cadastro.",
     "ogImageAlt": "ChatNPlay — Chat aleatório anônimo grátis, chamadas de voz, salas temáticas e jogos em tela dividida",
     "form": {
       "yourProfile": "Seu Perfil",
@@ -94,7 +94,7 @@
     },
     "features": {
       "heading": "Conversar com Estranhos Online — Chat Aleatório Grátis",
-      "subheading": "Curta um chat aleatório online sem pressão de vídeo ou bots de spam — apenas conversa instantânea, texto limpo, áudios e jogos divertidos.",
+      "subheading": "Curta bate-papo online grátis sem cadastro com adultos (18+) no mundo todo — use filtros gratuitos de Todos, Homens ou Mulheres, notas de voz e jogos sem câmera.",
       "cards": [
         { "emoji": "🫧", "title": "Privacidade em Primeiro Lugar", "desc": "Nenhuma câmera necessária. Seu rosto e identidade real continuam totalmente privados." },
         { "emoji": "🎧", "title": "Notas de Voz e Chamadas", "desc": "Envie recados de voz com forma de onda ou faça chamadas de áudio privadas quando quiser." },
@@ -130,7 +130,7 @@
       "s2Paragraphs": [
         "Começar um chat instantâneo leva cerca de dez segundos direto da página inicial, sem cadastros, e-mails, SMS ou senhas.",
         "Digite qualquer apelido ou clique em Aleatório. Escolha sua idade (18+), país e gênero e clique em Começar a conversar.",
-        "Lá dentro, entre na fila aleatória 1 a 1, navegue pelos usuários online ou escolha uma Sala Temática. Mensagens diretas possuem limite inicial de 2 recados até a resposta do parceiro."
+        "Lá dentro, entre na fila aleatória 1 a 1, filtre gratuitamente por Todos, Homens ou Mulheres para conversar com garotas e rapazes (18+) sem pagar moedas, ou escolha uma Sala Temática. Mensagens diretas possuem limite inicial de 2 recados até a resposta."
       ],
       "s3Badge": "Acesso 100% Gratuito",
       "s3Title": "3. Existe alguma cobrança?",
@@ -157,8 +157,8 @@
         { "title": "❌⭕ Jogo da Velha & 🪨📄✂️ Pedra Papel Tesoura (Melhor de 3)", "desc": "Disputas rápidas de 30 segundos ou perguntas quebra-gelo em 1 clique." }
       ],
       "s5Badge": "Comparação",
-      "s5Title": "5. ChatNPlay vs. Grandes Plataformas que Exigem Login",
-      "s5Intro": "A maioria das redes exige telefone, e-mail ou perfis permanentes. Veja a diferença:",
+      "s5Title": "5. ChatNPlay vs. Chats Antigos (Omegle, ICQ, Yahoo Chat) e Plataformas Pagas",
+      "s5Intro": "Depois que sites clássicos como Omegle, ICQ, Yahoo Chat, MSN Messenger, AIM e TalkWithStranger encerraram ou mudaram, muitos procuram uma alternativa limpa e sem cadastro. Veja a diferença:",
       "s5Headers": ["Recurso", "✅ ChatNPlay (chatnplay.chat)", "❌ Plataformas com Cadastro"],
       "s5Rows": [
         ["Conta / Cadastro", "Sem cadastro, e-mail ou telefone", "E-mail obrigatório, SMS ou login social"],
@@ -183,7 +183,9 @@
         { "q": "E se alguém for ofensivo ou mandar spam?", "a": "Filtros automáticos barram palavrões e golpes, e você pode Bloquear ou Reportar na hora." },
         { "q": "Posso manter contato sem passar WhatsApp ou Instagram?", "a": "Sim, usando o recurso mútuo Salvar Vibe com token anônimo local." },
         { "q": "Qual a diferença para grandes redes de chat?", "a": "Entrada em segundos sem dados pessoais, sem câmeras e com 5 jogos grátis." },
-        { "q": "Funciona no celular sem instalar app?", "a": "Sim, diretamente no navegador do celular ou computador." }
+        { "q": "Funciona no celular sem instalar app?", "a": "Sim, diretamente no navegador do celular ou computador." },
+        { "q": "O ChatNPlay é uma boa alternativa ao Omegle, ICQ, Yahoo Chat ou MSN?", "a": "Sim. Se você sente falta da conversa instantânea de plataformas descontinuadas como Omegle, ICQ, Yahoo Chat, MSN Messenger ou TalkWithStranger, o ChatNPlay entrega o mesmo acesso imediato sem login, porém sem webcams nem spam." },
+        { "q": "É grátis filtrar para conversar com mulheres ou homens (18+)?", "a": "Sim. No diretório online você filtra por Todos, Homens ou Mulheres de graça, sem moedas ou planos VIP, com limite de 2 mensagens iniciais até a resposta mútua." }
       ],
       "bottomHeading": "Chat Aleatório Anônimo, Salas Temáticas e Jogos ao Vivo",
       "bottomBeforeLounges": "O ChatNPlay torna simples conversar com estranhos em paz, sem câmera nem cadastro. Entre no chat 1 a 1, explore nossas ",
@@ -355,7 +357,9 @@
       { "q": "Por que minha mensagem foi bloqueada?", "a": "Nosso filtro barra palavrões, links de golpe e telefones disfarçados." },
       { "q": "O que faz Bloquear ou Reportar?", "a": "Impede novas mensagens daquela sessão e desconecta imediatamente." },
       { "q": "Funciona no celular sem app?", "a": "Sim, direto no navegador." },
-      { "q": "Qual a idade mínima?", "a": "Estritamente 18 anos ou mais." }
+      { "q": "Qual a idade mínima?", "a": "Estritamente 18 anos ou mais." },
+      { "q": "O ChatNPlay substitui sites antigos como Omegle, ICQ ou Yahoo Chat?", "a": "Sim, traz entrada instantânea sem cadastro com proteção 18+ e zero câmeras." },
+      { "q": "O filtro de gênero (Homens ou Mulheres 18+) é gratuito?", "a": "Sim, 100% grátis para todos os adultos." }
     ],
     "stillTitle": "Ainda tem dúvidas?",
     "stillBefore": "Veja as ",

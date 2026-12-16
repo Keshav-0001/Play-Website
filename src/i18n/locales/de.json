@@ -52,7 +52,7 @@
   },
   "home": {
     "title": "Mit Fremden chatten Online - Kostenloser Zufallschat — ChatNPlay",
-    "description": "Mit Fremden online chatten im kostenlosen anonymen Zufallschat auf ChatNPlay. Tritt Themen-Lounges bei, sende Sprachnachrichten, führe private Audioanrufe und spiele 5 Chat Spiele online—100 % kostenlos ohne Anmeldung.",
+    "description": "Mit Fremden online chatten im kostenlosen Zufallschat auf ChatNPlay—die sichere Omegle Alternative ohne Kamera mit kostenlosem Alle-/Männer-/Frauen-Filter (18+), Sprachanrufen, Themen-Lounges und 5 Chat Spielen ohne Anmeldung.",
     "ogImageAlt": "ChatNPlay — Kostenloser anonymer Zufallschat, Sprachanrufe, Themen-Lounges und Split-Screen-Chat-Spiele",
     "form": {
       "yourProfile": "Dein Profil",
@@ -94,7 +94,7 @@
     },
     "features": {
       "heading": "Mit Fremden chatten & Chat Spiele Online",
-      "subheading": "Genieße anonymen Zufallschat online ohne Kameradruck oder Spam-Bots—nur Sofort-Chat, klarer Text, Sprachnotizen und lustige Spiele.",
+      "subheading": "Genieße Zufallschat online und gratis Chat ohne Registrierung mit Erwachsenen (18+) weltweit—inklusive kostenlosem Geschlechtsfilter (Alle, Männer, Frauen), Sprachnotizen und Chat Spielen ohne Kamerazwang.",
       "cards": [
         {
           "emoji": "🫧",
@@ -146,7 +146,7 @@
       "s2Paragraphs": [
         "Ein Sofort-Chat auf ChatNPlay dauert auf der Startseite etwa zehn Sekunden. Es gibt keine Registrierungsformulare, keine E-Mail-Bestätigung, keine Handy-PIN und keine Passwörter.",
         "Gib einen beliebigen Spitznamen ein—oder tippe auf Zufall für einen passenden Alias. Wähle dein Alter (18+), deine Länderflagge (oder Weltweit) sowie dein Geschlecht und klicke auf Chat starten.",
-        "Drinnen kannst du direkt in die Zufalls-Warteschlange für 1-zu-1-Matches springen, aktive Online-Nutzer durchsuchen oder eine Themen-Lounge betreten. Direktnachrichten starten mit einem Limit von 2 Einstiegsnachrichten, bis dein Gegenüber antwortet—so bleibt Spam draußen."
+        "Drinnen kannst du direkt in die Zufalls-Warteschlange für 1-zu-1-Matches springen, aktive Nutzer kostenlos nach Alle, Männer oder Frauen filtern (für respektvollen 18+ Chat ohne Münz-Zwang) oder eine Themen-Lounge betreten. Direktnachrichten starten mit einem Limit von 2 Einstiegsnachrichten, bis dein Gegenüber antwortet."
       ],
       "s3Badge": "100 % Kostenloser Zugang",
       "s3Title": "3. Fallen irgendwelche Gebühren an?",
@@ -173,8 +173,8 @@
         { "title": "❌⭕ Tic-Tac-Toe & 🪨📄✂️ Schere Stein Papier (Best of 3)", "desc": "Starte eine schnelle 3×3-Runde Tic-Tac-Toe, ein Best-of-3 in Schere Stein Papier oder würfle jederzeit eine Eisbrecher-Frage." }
       ],
       "s5Badge": "Plattform-Vergleich",
-      "s5Title": "5. ChatNPlay vs. Große Plattformen mit Registrierungszwang",
-      "s5Intro": "Viele soziale Netzwerke verlangen Handynummer, E-Mail oder dauerhafte Profile vor dem ersten Wort. So schlägt sich ChatNPlay im Vergleich:",
+      "s5Title": "5. ChatNPlay vs. Klassische Plattformen (Omegle, ICQ, Yahoo Chat) & Login-Apps",
+      "s5Intro": "Nachdem beliebte alte Dienste wie Omegle, ICQ, Yahoo Chat, MSN Messenger, AIM oder TalkWithStranger abgeschaltet wurden und neue Apps Handy-Codes oder teure Münzen verlangen, suchen viele eine saubere Alternative ohne Registrierung. So schlägt sich ChatNPlay:",
       "s5Headers": ["Merkmal", "✅ ChatNPlay (chatnplay.chat)", "❌ Plattformen mit Login-Zwang"],
       "s5Rows": [
         ["Konto / Anmeldung", "Keine Anmeldung, keine E-Mail, keine Telefonnummer", "Pflicht-E-Mail, SMS-Code oder Google/Meta-Login"],
@@ -235,6 +235,14 @@
         {
           "q": "Läuft ChatNPlay auf dem Smartphone ohne App-Download?",
           "a": "Ja. ChatNPlay funktioniert direkt in jedem modernen mobilen oder Desktop-Browser ohne Installation."
+        },
+        {
+          "q": "Ist ChatNPlay eine gute Omegle Alternative oder Ersatz für ICQ, Yahoo Chat & MSN?",
+          "a": "Ja. Wer den schnellen Sofort-Chat von eingestellten Plattformen wie Omegle, ICQ, Yahoo Chat, MSN Messenger oder TalkWithStranger vermisst, findet bei ChatNPlay anonymen 1-zu-1-Chat und Themen-Lounges ohne Anmeldung—aber ohne Webcams und Spam."
+        },
+        {
+          "q": "Kann man kostenlos mit Frauen und Männern (18+) chatten?",
+          "a": "Ja. Anders als Bezahl-Apps ermöglicht ChatNPlay Erwachsenen (18+) das kostenlose Filtern nach Alle, Männer oder Frauen im Online-Verzeichnis—mit einem Limit von 2 Einstiegsnachrichten bis zur Antwort."
         }
       ],
       "bottomHeading": "Anonymer Zufallschat, Themen-Lounges & Live-Spiele",
@@ -432,7 +440,9 @@
       { "q": "Warum wurde meine Nachricht von der Moderation blockiert?", "a": "Unser System blockiert Beleidigungen, unerlaubte Social-Handles und getarnte Telefonnummern automatisch zum Schutz vor Betrug und Belästigung." },
       { "q": "Was bewirkt Blockieren oder Melden?", "a": "Blockieren sperrt diese Sitzung sofort gegen weitere Nachrichten. Melden zählt einen Verstoß gegen den Nutzer und trennt dich unmittelbar." },
       { "q": "Brauche ich eine App oder funktioniert es auf dem Handy?", "a": "Keine App nötig. ChatNPlay läuft direkt in jedem modernen mobilen und Desktop-Browser." },
-      { "q": "Wer darf ChatNPlay nutzen? Ab welchem Alter?", "a": "ChatNPlay ist streng Erwachsenen ab 18 Jahren vorbehalten. Minderjährigen ist die Nutzung untersagt." }
+      { "q": "Wer darf ChatNPlay nutzen? Ab welchem Alter?", "a": "ChatNPlay ist streng Erwachsenen ab 18 Jahren vorbehalten. Minderjährigen ist die Nutzung untersagt." },
+      { "q": "Ist ChatNPlay eine sichere Alternative zu eingestellten Diensten wie Omegle, ICQ oder Yahoo Chat?", "a": "Ja. ChatNPlay bietet schnellen Chat ohne Anmeldung wie früher bei Omegle, ICQ oder MSN, schützt aber durch konsequenten Verzicht auf Webcams und automatische Anti-Spam-Filter." },
+      { "q": "Sind Filter für Männer und Frauen (18+) kostenlos?", "a": "Ja. Im Online-Verzeichnis kannst du kostenlos nach Alle, Männer oder Frauen filtern—ohne Münzen oder VIP-Abos." }
     ],
     "stillTitle": "Noch eine Frage offen?",
     "stillBefore": "Sieh dir unsere ",
