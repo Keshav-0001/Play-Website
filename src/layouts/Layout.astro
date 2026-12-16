@@ -538,7 +538,7 @@ const localeBannerMap = Object.fromEntries(
 			</footer>
 		)}
 
-		{!hideFooter && <HelpChatbot client:idle />}
+		{!hideFooter && <HelpChatbot client:idle locale={resolvedLocale} />}
 
 		<!-- Mobile Bottom Navigation Bar (Icons + Labels Side-by-Side) -->
 		{!hideHeader && (
