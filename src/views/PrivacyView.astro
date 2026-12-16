@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
+import { getTranslations } from '../i18n';
+import { DEFAULT_LOCALE, localizedPath, type Locale } from '../i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const t = getTranslations(locale);
+---
+
+<Layout
+	locale={locale}
+	localizedRoutePath="/privacy"
+	title={t.privacy.title}
+	description={t.privacy.description}
+	breadcrumbs={[
+		{ name: t.breadcrumbs.home, path: localizedPath(locale, '/') },
+		{ name: t.breadcrumbs.privacy, path: localizedPath(locale, '/privacy') }
+	]}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="mb-10">
+			<h1 class="text-3xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">{t.privacy.h1}</h1>
+			<p class="text-xs text-neutral-400 mt-2">{t.privacy.updatedPrefix} {SITE_CONFIG.legalUpdatedLabel} • {t.privacy.updatedSuffix}</p>
+		</div>
+
+		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+			{t.privacy.sections.map((sec) => (
+				<section>
+					<h2 class="text-base font-bold text-white mb-2">{sec.title}</h2>
+					<p>{sec.desc}</p>
+				</section>
+			))}
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">{t.privacy.s6Title}</h2>
+				<p>
+					{t.privacy.s6Before}<a href={localizedPath(locale, '/safety')} class="text-cyan-300 hover:underline">{t.privacy.s6Safety}</a>, <a href={localizedPath(locale, '/cookies')} class="text-cyan-300 hover:underline">{t.privacy.s6Cookies}</a>, <a href={localizedPath(locale, '/faq')} class="text-cyan-300 hover:underline">{t.privacy.s6Faq}</a>, {t.privacy.s6OrVisit}<a href={localizedPath(locale, '/contact')} class="text-cyan-300 hover:underline">{t.privacy.s6Contact}</a>{t.privacy.s6After}
+				</p>
+			</section>
+		</div>
+	</div>
+</Layout>

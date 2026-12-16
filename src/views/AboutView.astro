@@ -1,0 +1,129 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getTranslations } from '../i18n';
+import { DEFAULT_LOCALE, localizedAbsoluteUrl, localizedPath, type Locale } from '../i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const t = getTranslations(locale);
+
+const aboutSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'AboutPage',
+	name: t.about.title,
+	url: localizedAbsoluteUrl(locale, '/about'),
+	description: t.about.description
+};
+---
+
+<Layout
+	locale={locale}
+	localizedRoutePath="/about"
+	title={t.about.title}
+	description={t.about.description}
+	breadcrumbs={[
+		{ name: t.breadcrumbs.home, path: localizedPath(locale, '/') },
+		{ name: t.breadcrumbs.about, path: localizedPath(locale, '/about') }
+	]}
+	schema={aboutSchema}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="text-center mb-12">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-400/25 text-xs font-semibold text-cyan-300 mb-3">
+				{t.about.badge}
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif] tracking-tight">
+				{t.about.h1}
+			</h1>
+			<p class="text-sm text-neutral-300 mt-3 max-w-2xl mx-auto leading-relaxed">
+				{t.about.intro}
+			</p>
+		</div>
+
+		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed">
+			<!-- Story -->
+			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl space-y-4">
+				<div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-300">
+					<span>💡</span>
+					<span>{t.about.storyTag}</span>
+				</div>
+				<h2 class="text-xl font-bold text-white font-['Space_Grotesk',sans-serif]">{t.about.storyTitle}</h2>
+				<p class="text-neutral-300">{t.about.storyP1}</p>
+				<p class="text-neutral-300">{t.about.storyP2}</p>
+			</section>
+
+			<!-- Direct Connection -->
+			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl space-y-4">
+				<div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-pink-300">
+					<span>🤝</span>
+					<span>{t.about.directTag}</span>
+				</div>
+				<h2 class="text-xl font-bold text-white font-['Space_Grotesk',sans-serif]">{t.about.directTitle}</h2>
+				<p class="text-neutral-300">{t.about.directIntro}</p>
+				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+					{t.about.directCards.map((card) => (
+						<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+							<h3 class="font-bold text-white text-sm mb-1">{card.title}</h3>
+							<p class="text-xs text-neutral-400 leading-relaxed">{card.desc}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<!-- Zero Fees Promise -->
+			<section class="bg-[#12141c] border border-emerald-500/30 p-6 sm:p-8 rounded-3xl space-y-4">
+				<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-xs font-bold text-emerald-300">
+					<span>{t.about.zeroTag}</span>
+				</div>
+				<h2 class="text-xl font-bold text-white font-['Space_Grotesk',sans-serif]">{t.about.zeroTitle}</h2>
+				<p class="text-neutral-300">{t.about.zeroIntro}</p>
+				<ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-neutral-300">
+					{t.about.zeroBullets.map((bullet) => (
+						<li class="flex items-start gap-2">
+							<span class="text-emerald-400 font-bold shrink-0">✓</span>
+							<span>{bullet}</span>
+						</li>
+					))}
+				</ul>
+			</section>
+
+			<!-- User Perspective -->
+			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl space-y-4">
+				<div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-300">
+					<span>🧭</span>
+					<span>{t.about.userTag}</span>
+				</div>
+				<h2 class="text-xl font-bold text-white font-['Space_Grotesk',sans-serif]">{t.about.userTitle}</h2>
+				<p class="text-neutral-300"><em>{t.about.userQuote}</em></p>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+					{t.about.userCards.map((card) => (
+						<div class="p-4 rounded-2xl bg-[#161925] border border-white/[0.06]">
+							<div class="text-lg mb-1.5">{card.emoji}</div>
+							<h3 class="text-sm font-bold text-white mb-1">{card.title}</h3>
+							<p class="text-xs text-neutral-400 leading-relaxed">{card.desc}</p>
+						</div>
+					))}
+				</div>
+			</section>
+
+			<!-- Bottom CTA -->
+			<section class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+				<div>
+					<h2 class="text-base font-bold text-white">{t.about.ctaTitle}</h2>
+					<p class="text-xs sm:text-sm text-neutral-400 mt-1">
+						{t.about.ctaSubBefore}<a href={localizedPath(locale, '/faq')} class="text-cyan-300 hover:underline">{t.about.ctaFaq}</a>{t.about.ctaBetween}<a href={localizedPath(locale, '/safety')} class="text-cyan-300 hover:underline">{t.about.ctaSafety}</a>{t.about.ctaAfter}<a href={localizedPath(locale, '/contact')} class="text-cyan-300 hover:underline">{t.about.ctaContact}</a>.
+					</p>
+				</div>
+				<a
+					href={localizedPath(locale, '/')}
+					class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs sm:text-sm shrink-0 transition-all"
+				>
+					{t.about.ctaButton}
+				</a>
+			</section>
+		</div>
+	</div>
+</Layout>

@@ -1,0 +1,90 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getTranslations } from '../i18n';
+import { DEFAULT_LOCALE, localizedAbsoluteUrl, localizedPath, type Locale } from '../i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const t = getTranslations(locale);
+
+const contactSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'ContactPage',
+	name: t.contact.title,
+	url: localizedAbsoluteUrl(locale, '/contact'),
+	description: t.contact.description
+};
+---
+
+<Layout
+	locale={locale}
+	localizedRoutePath="/contact"
+	title={t.contact.title}
+	description={t.contact.description}
+	breadcrumbs={[
+		{ name: t.breadcrumbs.home, path: localizedPath(locale, '/') },
+		{ name: t.breadcrumbs.contact, path: localizedPath(locale, '/contact') }
+	]}
+	schema={contactSchema}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="text-center mb-10">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-xs font-semibold text-indigo-300 mb-3">
+				{t.contact.badge}
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">{t.contact.h1}</h1>
+			<p class="text-sm text-neutral-400 mt-2 max-w-xl mx-auto">
+				{t.contact.intro}
+			</p>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
+			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+				<div class="text-xs font-bold uppercase tracking-wider text-cyan-300 mb-1.5">{t.contact.card1Tag}</div>
+				<h2 class="text-base font-bold text-white mb-2">{t.contact.card1Title}</h2>
+				<p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4">
+					{t.contact.card1Desc}
+				</p>
+				<a
+					href={localizedPath(locale, '/faq')}
+					class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 text-xs font-bold transition-all"
+				>
+					<span>{t.contact.card1Btn}</span>
+				</a>
+			</div>
+
+			<div class="bg-[#12141c] border border-neutral-800 p-6 rounded-2xl">
+				<div class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-1.5">{t.contact.card2Tag}</div>
+				<h2 class="text-base font-bold text-white mb-2">{t.contact.card2Title}</h2>
+				<p class="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-4">
+					{t.contact.card2Desc}
+				</p>
+				<a
+					href={localizedPath(locale, '/safety')}
+					class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs font-bold transition-all"
+				>
+					<span>{t.contact.card2Btn}</span>
+				</a>
+			</div>
+		</div>
+
+		<div class="bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl space-y-5">
+			<div>
+				<h2 class="text-base font-bold text-white">{t.contact.modTitle}</h2>
+				<p class="text-xs sm:text-sm text-neutral-400 mt-1 leading-relaxed">
+					{t.contact.modBefore}<a href={localizedPath(locale, '/guidelines')} class="text-cyan-300 hover:underline">{t.contact.modLink}</a>{t.contact.modAfter}
+				</p>
+			</div>
+
+			<div class="border-t border-white/[0.07] pt-5">
+				<h2 class="text-base font-bold text-white">{t.contact.beforeTitle}</h2>
+				<p class="text-xs sm:text-sm text-neutral-400 mt-1 leading-relaxed">
+					{t.contact.before1}<a href={localizedPath(locale, '/faq')} class="text-cyan-300 hover:underline">{t.contact.beforeFaq}</a>{t.contact.before2}
+				</p>
+			</div>
+		</div>
+	</div>
+</Layout>

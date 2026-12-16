@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
+import { getTranslations } from '../i18n';
+import { DEFAULT_LOCALE, localizedPath, type Locale } from '../i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const t = getTranslations(locale);
+---
+
+<Layout
+	locale={locale}
+	localizedRoutePath="/cookies"
+	title={t.cookies.title}
+	description={t.cookies.description}
+	breadcrumbs={[
+		{ name: t.breadcrumbs.home, path: localizedPath(locale, '/') },
+		{ name: t.breadcrumbs.cookies, path: localizedPath(locale, '/cookies') }
+	]}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="mb-10">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-xs font-semibold text-indigo-300 mb-3">
+				{t.cookies.badge}
+			</div>
+			<h1 class="text-3xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">{t.cookies.h1}</h1>
+			<p class="text-xs text-neutral-400 mt-2">{t.cookies.updatedPrefix} {SITE_CONFIG.legalUpdatedLabel}</p>
+		</div>
+
+		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+			{t.cookies.sections.map((sec) => (
+				<section>
+					<h2 class="text-base font-bold text-white mb-2">{sec.title}</h2>
+					<p class="text-neutral-400">{sec.desc}</p>
+				</section>
+			))}
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">{t.cookies.s4Title}</h2>
+				<p class="text-neutral-400">
+					{t.cookies.s4Before}<a href={localizedPath(locale, '/privacy')} class="text-cyan-300 hover:underline">{t.cookies.s4Privacy}</a>, <a href={localizedPath(locale, '/safety')} class="text-cyan-300 hover:underline">{t.cookies.s4Safety}</a>, {t.cookies.s4OrVisit}<a href={localizedPath(locale, '/contact')} class="text-cyan-300 hover:underline">{t.cookies.s4Contact}</a>{t.cookies.s4After}
+				</p>
+			</section>
+		</div>
+	</div>
+</Layout>

@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getTranslations } from '../i18n';
+import { DEFAULT_LOCALE, localizedAbsoluteUrl, localizedPath, type Locale } from '../i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const t = getTranslations(locale);
+
+const tagColors = ['text-pink-300', 'text-amber-300', 'text-indigo-300', 'text-cyan-300'];
+
+const gamesSchema = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'WebPage',
+		name: t.games.title,
+		url: localizedAbsoluteUrl(locale, '/games'),
+		description: t.games.description
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'FAQPage',
+		mainEntity: t.games.faqs.map((item) => ({
+			'@type': 'Question',
+			name: item.q,
+			acceptedAnswer: { '@type': 'Answer', text: item.a }
+		}))
+	}
+];
+---
+
+<Layout
+	locale={locale}
+	localizedRoutePath="/games"
+	title={t.games.title}
+	description={t.games.description}
+	breadcrumbs={[
+		{ name: t.breadcrumbs.home, path: localizedPath(locale, '/') },
+		{ name: t.breadcrumbs.games, path: localizedPath(locale, '/games') }
+	]}
+	schema={gamesSchema}
+>
+	<div class="max-w-5xl mx-auto px-4 py-12 space-y-10">
+		<div class="text-center space-y-3">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-xs font-semibold text-indigo-300">
+				{t.games.badge}
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif] tracking-tight">
+				{t.games.h1}
+			</h1>
+			<p class="text-sm text-neutral-300 max-w-2xl mx-auto leading-relaxed">
+				{t.games.intro}
+			</p>
+			<div class="pt-2">
+				<a
+					href={localizedPath(locale, '/')}
+					class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 text-white font-bold text-sm shadow-lg shadow-indigo-600/25 transition-all"
+				>
+					{t.games.cta}
+				</a>
+			</div>
+		</div>
+
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+			{t.games.cards.map((card, idx) => (
+				<article class="glass-card rounded-3xl p-6 space-y-2.5">
+					<div class={`text-xs font-bold uppercase tracking-wider ${tagColors[idx] ?? 'text-indigo-300'}`}>{card.tag}</div>
+					<h2 class="text-lg font-extrabold text-white font-['Space_Grotesk',sans-serif]">{card.title}</h2>
+					<p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">{card.desc}</p>
+				</article>
+			))}
+		</div>
+
+		<section class="glass-panel rounded-3xl p-6 sm:p-8 space-y-4">
+			<h2 class="text-xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">{t.games.faqHeading}</h2>
+			<div class="space-y-3">
+				{t.games.faqs.map((item, idx) => (
+					<details open={idx === 0} class="bg-[#0c0f1a]/90 border border-white/[0.08] rounded-2xl p-4">
+						<summary class="cursor-pointer font-bold text-white text-sm">{item.q}</summary>
+						<p class="mt-2 text-xs sm:text-sm text-neutral-300 leading-relaxed">{item.a}</p>
+					</details>
+				))}
+			</div>
+			<div class="pt-2 flex flex-wrap gap-4 text-xs text-neutral-400">
+				<a href={localizedPath(locale, '/lounges')} class="text-indigo-300 hover:underline">{t.games.links.lounges}</a>
+				<a href={localizedPath(locale, '/voice-chat')} class="text-cyan-300 hover:underline">{t.games.links.voice}</a>
+				<a href={localizedPath(locale, '/blog')} class="text-pink-300 hover:underline">{t.games.links.blog}</a>
+			</div>
+		</section>
+	</div>
+</Layout>

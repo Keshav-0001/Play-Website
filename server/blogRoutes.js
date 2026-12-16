@@ -169,15 +169,27 @@ export function registerBlogRoutes(app, { distDir }) {
     return res.json({ ok: true, post });
   });
 
-  // SSR /blog (only when dist/blog/index.html shell exists)
-  app.get(['/blog', '/blog/'], (req, res, next) => {
-    const posts = listBlogPostsDb({ includeDrafts: false });
-    const html = renderBlogIndexHtml(distDir, posts, req);
-    if (!html) return next();
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.setHeader('Cache-Control', 'no-cache');
-    return res.status(200).send(html);
-  });
+  // SSR /blog and /:locale/blog (only when dist blog HTML shell exists)
+  app.get(
+    [
+      '/blog', '/blog/',
+      '/de/blog', '/de/blog/',
+      '/es/blog', '/es/blog/',
+      '/pt/blog', '/pt/blog/',
+      '/hi/blog', '/hi/blog/',
+      '/ar/blog', '/ar/blog/'
+    ],
+    (req, res, next) => {
+      const firstSeg = req.path.split('/')[1];
+      const locale = ['de', 'es', 'pt', 'hi', 'ar'].includes(firstSeg) ? firstSeg : 'en';
+      const posts = listBlogPostsDb({ includeDrafts: false });
+      const html = renderBlogIndexHtml(distDir, posts, req, locale);
+      if (!html) return next();
+      res.setHeader('Content-Type', 'text/html; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache');
+      return res.status(200).send(html);
+    }
+  );
 
   // SSR /blog/:slug
   app.get('/blog/:slug', (req, res, next) => {

@@ -9,6 +9,13 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://chatnplay.chat',
   trailingSlash: 'never',
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en', 'de', 'es', 'pt', 'hi', 'ar'],
+    routing: {
+      prefixDefaultLocale: false
+    }
+  },
   integrations: [react()],
 
   vite: {

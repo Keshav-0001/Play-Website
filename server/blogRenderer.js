@@ -35,29 +35,59 @@ export function getPublicSiteUrl(req) {
   return 'https://chatnplay.chat';
 }
 
-let cachedShell = null;
-let cachedMtime = 0;
+const SUPPORTED_LOCALES = ['en', 'de', 'es', 'pt', 'hi', 'ar'];
 
-function loadAstroBlogShell(distDir) {
-  const filePath = path.join(distDir, 'blog', 'index.html');
+const READ_MORE_LABELS = {
+  en: 'Read Full Article',
+  de: 'Vollständigen Artikel lesen',
+  es: 'Leer artículo completo',
+  pt: 'Ler artigo completo',
+  hi: 'पूरा लेख पढ़ें',
+  ar: 'اقرأ المقال كاملاً'
+};
+
+function localizedRoutePath(locale, routePath) {
+  const clean = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
+  if (locale === 'en') return clean;
+  return clean === '/' ? `/${locale}` : `/${locale}${clean}`;
+}
+
+function localizedAbsoluteUrl(siteUrl, locale, routePath) {
+  return `${siteUrl}${localizedRoutePath(locale, routePath)}`;
+}
+
+const shellCache = new Map();
+
+function loadAstroBlogShell(distDir, locale = 'en') {
+  const safeLocale = SUPPORTED_LOCALES.includes(locale) ? locale : 'en';
+  const filePath =
+    safeLocale === 'en'
+      ? path.join(distDir, 'blog', 'index.html')
+      : path.join(distDir, safeLocale, 'blog', 'index.html');
   if (!fs.existsSync(filePath)) return null;
   try {
     const stat = fs.statSync(filePath);
-    if (!cachedShell || stat.mtimeMs !== cachedMtime) {
-      cachedShell = fs.readFileSync(filePath, 'utf8');
-      cachedMtime = stat.mtimeMs;
+    const cached = shellCache.get(safeLocale);
+    if (!cached || stat.mtimeMs !== cached.mtimeMs) {
+      shellCache.set(safeLocale, {
+        html: fs.readFileSync(filePath, 'utf8'),
+        mtimeMs: stat.mtimeMs
+      });
     }
-    return cachedShell;
+    return shellCache.get(safeLocale).html;
   } catch {
     return null;
   }
 }
 
 function renderWithAstroShell(distDir, { title, description, canonicalUrl, ogType, ogImageUrl, ogImageAlt, schemas, mainHtml }) {
-  const shell = loadAstroBlogShell(distDir);
+  const shell = loadAstroBlogShell(distDir, 'en');
   if (!shell) return null;
 
   let html = shell;
+  // Individual blog posts stay English-only and must not inherit /blog's hreflang alternates
+  html = html.replace(/<link\b[^>]*\bhreflang="[^"]*"[^>]*>/gi, '');
+  html = html.replace(/<meta\b[^>]*\bproperty="og:locale:alternate"[^>]*>/gi, '');
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   html = html.replace(
     /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
@@ -135,12 +165,14 @@ function renderWithAstroShell(distDir, { title, description, canonicalUrl, ogTyp
   return html;
 }
 
-export function renderBlogIndexHtml(distDir, posts, req) {
+export function renderBlogIndexHtml(distDir, posts, req, locale = 'en') {
+  const safeLocale = SUPPORTED_LOCALES.includes(locale) ? locale : 'en';
+  let html = loadAstroBlogShell(distDir, safeLocale);
+  if (!html) return null;
+
   const siteUrl = getPublicSiteUrl(req);
-  const canonicalUrl = `${siteUrl}/blog`;
-  const title = 'ChatNPlay Blog — Psychology, Presence & Communication';
-  const description =
-    "Explore ChatNPlay's guides on conversation skills, safe anonymous chatting, human psychology, presence, confidence, and emotional connection.";
+  const canonicalUrl = localizedAbsoluteUrl(siteUrl, safeLocale, '/blog');
+  const readMoreLabel = READ_MORE_LABELS[safeLocale] || READ_MORE_LABELS.en;
 
   const categories = ['All', ...BLOG_CATEGORIES];
   // Include any custom categories created by admin dynamically
@@ -162,134 +194,52 @@ export function renderBlogIndexHtml(distDir, posts, req) {
 
   const cardsHtml = posts
     .map(
-      (post) => `
-      <a href="/blog/${escapeHtml(post.slug)}" data-category="${escapeHtml(post.category)}" class="blog-card group glass-card rounded-3xl p-6 flex flex-col justify-between transition-all cursor-pointer">
-        <div>
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-500/12 border border-pink-400/30 text-[11px] font-bold text-pink-300">
-              <span>${escapeHtml(post.emoji)}</span>
-              <span>${escapeHtml(post.topic)}</span>
-            </div>
-            <span class="text-[11px] font-semibold text-cyan-300 shrink-0">${escapeHtml(post.readTime)}</span>
-          </div>
-          <h2 class="text-base sm:text-lg font-extrabold text-white font-['Space_Grotesk',sans-serif] leading-snug group-hover:text-indigo-300 transition-colors mb-2.5">
-            ${escapeHtml(post.title)}
-          </h2>
-          <p class="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">
-            ${escapeHtml(post.excerpt)}
-          </p>
-        </div>
-        <div class="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs font-bold">
-          <span class="text-neutral-500 font-medium">${escapeHtml(post.dateLabel)}</span>
-          <span class="text-indigo-300 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1">
-            <span>Read Full Article</span>
-            <span>→</span>
-          </span>
-        </div>
-      </a>`
+      (post) => `<a href="/blog/${escapeHtml(post.slug)}" hreflang="en" data-category="${escapeHtml(post.category)}" class="blog-card group glass-card rounded-3xl p-6 flex flex-col justify-between transition-all cursor-pointer"><div><div class="flex items-center justify-between gap-2 mb-4"><div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-pink-500/12 border border-pink-400/30 text-[11px] font-bold text-pink-300"><span>${escapeHtml(post.emoji)}</span><span>${escapeHtml(post.topic)}</span></div><span class="text-[11px] font-semibold text-cyan-300 shrink-0">${escapeHtml(post.readTime)}</span></div><h2 class="text-base sm:text-lg font-extrabold text-white font-['Space_Grotesk',sans-serif] leading-snug group-hover:text-indigo-300 transition-colors mb-2.5">${escapeHtml(post.title)}</h2><p class="text-xs sm:text-[13px] text-neutral-400 leading-relaxed">${escapeHtml(post.excerpt)}</p></div><div class="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between text-xs font-bold"><span class="text-neutral-500 font-medium">${escapeHtml(post.dateLabel)}</span><span class="text-indigo-300 group-hover:translate-x-0.5 transition-transform inline-flex items-center gap-1"><span>${escapeHtml(readMoreLabel)}</span><span>→</span></span></div></a>`
     )
     .join('');
 
-  const mainHtml = `
-    <div class="max-w-6xl mx-auto px-4 py-10 sm:py-14 w-full">
-      <div class="text-center mb-10">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-400/25 text-xs font-semibold text-indigo-300 mb-3">
-          ChatNPlay Journal • ${posts.length} Articles
-        </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif] tracking-tight">
-          Psychology, Presence &amp; Art of Connection
-        </h1>
-        <p class="text-xs sm:text-sm text-neutral-400 mt-2.5 max-w-2xl mx-auto leading-relaxed">
-          Pick any card below to open the full article—covering art of attraction lessons, human psychology, presence, confidence, posture, communication skills, attachments, and emotions.
-        </p>
-        <div class="mt-6 flex flex-wrap items-center justify-center gap-2" id="blogFilterBar">
-          ${filterChipsHtml}
-        </div>
-      </div>
+  html = html.replace(
+    /<span id="blogArticleCount">\d+<\/span>/i,
+    `<span id="blogArticleCount">${posts.length}</span>`
+  );
+  html = html.replace(
+    /(<div[^>]*\bid="blogFilterBar"[^>]*>)[\s\S]*?(<\/div>)/i,
+    `$1${filterChipsHtml}$2`
+  );
+  html = html.replace(
+    /(<div[^>]*\bid="blogCardsGrid"[^>]*>)[\s\S]*?(<\/div>\s*<div\s+id="blogBottomCta")/i,
+    `$1${cardsHtml}$2`
+  );
+  html = html.replace(
+    /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}">`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/i,
+    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}">`
+  );
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="blogCardsGrid">
-        ${cardsHtml}
-      </div>
-
-      <div class="mt-12 glass-panel rounded-3xl p-6 sm:p-8 text-center">
-        <h2 class="text-lg sm:text-xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">
-          Put These Communication Skills Into Practice Live
-        </h2>
-        <p class="text-xs sm:text-sm text-neutral-400 mt-1.5 max-w-lg mx-auto">
-          Start a free anonymous chat on ChatNPlay—zero sign-up, zero stored logs, and 5 split-screen games.
-        </p>
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-          <a href="/" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 text-white text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/25 transition-all">
-            Start Chatting Free →
-          </a>
-          <a href="/faq" class="px-5 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-neutral-200 text-xs sm:text-sm font-bold transition-all">
-            Read FAQ
-          </a>
-        </div>
-      </div>
-    </div>
-    <script>
-      (function () {
-        const buttons = document.querySelectorAll('[data-blog-filter]');
-        const cards = document.querySelectorAll('.blog-card');
-        buttons.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const selected = btn.getAttribute('data-blog-filter') || 'All';
-            buttons.forEach((b) => {
-              const isSelected = b === btn;
-              b.className = isSelected
-                ? 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white border-transparent shadow-md shadow-indigo-600/25'
-                : 'px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer border bg-white/[0.05] text-neutral-300 border-white/[0.1] hover:bg-indigo-500/10';
-            });
-            cards.forEach((card) => {
-              const cat = card.getAttribute('data-category');
-              if (selected === 'All' || cat === selected) {
-                card.classList.remove('hidden');
-              } else {
-                card.classList.add('hidden');
-              }
-            });
-          });
-        });
-      })();
-    </script>
-  `;
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
-      { '@type': 'ListItem', position: 2, name: 'Blog', item: canonicalUrl }
-    ]
-  };
-
-  const blogSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Blog',
-    name: 'ChatNPlay Blog',
-    url: canonicalUrl,
-    description,
-    blogPost: posts.map((post) => ({
-      '@type': 'BlogPosting',
-      headline: post.title,
-      description: post.excerpt,
-      datePublished: post.publishedIso,
-      dateModified: post.updatedIso || post.publishedIso,
-      url: `${siteUrl}/blog/${post.slug}`
-    }))
-  };
-
-  return renderWithAstroShell(distDir, {
-    title,
-    description,
-    canonicalUrl,
-    ogType: 'website',
-    ogImageUrl: `${siteUrl}/og-image.png`,
-    ogImageAlt: 'ChatNPlay Blog — Psychology, Presence & Communication',
-    schemas: [breadcrumbSchema, blogSchema],
-    mainHtml
+  // Update BlogPosting items inside the existing Blog JSON-LD script if present
+  html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (full, rawJson) => {
+    try {
+      const parsed = JSON.parse(rawJson);
+      if (parsed && parsed['@type'] === 'Blog') {
+        parsed.url = canonicalUrl;
+        parsed.blogPost = posts.map((post) => ({
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description: post.excerpt,
+          datePublished: post.publishedIso,
+          dateModified: post.updatedIso || post.publishedIso,
+          url: `${siteUrl}/blog/${post.slug}`
+        }));
+        return `<script type="application/ld+json">${safeJsonLd(parsed)}</script>`;
+      }
+    } catch {}
+    return full;
   });
+
+  return html;
 }
 
 export function renderBlogPostHtml(distDir, post, allPosts, req) {
@@ -470,7 +420,7 @@ export function renderDynamicSitemapXml(posts, req) {
   const siteUrl = getPublicSiteUrl(req);
   const staticDate = '2026-12-09';
 
-  const staticRoutes = [
+  const coreRoutes = [
     { path: '/', changefreq: 'daily', priority: '1.0', lastmod: staticDate },
     { path: '/games', changefreq: 'weekly', priority: '0.9', lastmod: staticDate },
     { path: '/lounges', changefreq: 'weekly', priority: '0.9', lastmod: staticDate },
@@ -487,28 +437,48 @@ export function renderDynamicSitemapXml(posts, req) {
     { path: '/contact', changefreq: 'monthly', priority: '0.6', lastmod: staticDate }
   ];
 
-  const postRoutes = posts.map((post) => ({
-    path: `/blog/${post.slug}`,
-    changefreq: 'monthly',
-    priority: '0.75',
-    lastmod: (post.updatedIso || post.publishedIso || staticDate).slice(0, 10)
-  }));
+  const coreXml = coreRoutes.flatMap((r) => {
+    const alternates = [
+      ...SUPPORTED_LOCALES.map((loc) => ({
+        hreflang: loc,
+        href: localizedAbsoluteUrl(siteUrl, loc, r.path)
+      })),
+      {
+        hreflang: 'x-default',
+        href: localizedAbsoluteUrl(siteUrl, 'en', r.path)
+      }
+    ];
+    const linksXml = alternates
+      .map(
+        (alt) =>
+          `    <xhtml:link rel="alternate" hreflang="${escapeXml(alt.hreflang)}" href="${escapeXml(alt.href)}" />`
+      )
+      .join('\n');
 
-  const urlsXml = [...staticRoutes, ...postRoutes]
-    .map((r) => {
-      const loc = r.path === '/' ? `${siteUrl}/` : `${siteUrl}${r.path}`;
-      return `  <url>
-    <loc>${escapeXml(loc)}</loc>
+    return SUPPORTED_LOCALES.map((loc) => `  <url>
+    <loc>${escapeXml(localizedAbsoluteUrl(siteUrl, loc, r.path))}</loc>
     <lastmod>${escapeXml(r.lastmod)}</lastmod>
     <changefreq>${escapeXml(r.changefreq)}</changefreq>
     <priority>${escapeXml(r.priority)}</priority>
+${linksXml}
+  </url>`);
+  });
+
+  // Individual blog posts stay English-only without hreflang alternates in Phase 1
+  const postXml = posts.map((post) => {
+    const loc = `${siteUrl}/blog/${post.slug}`;
+    const lastmod = (post.updatedIso || post.publishedIso || staticDate).slice(0, 10);
+    return `  <url>
+    <loc>${escapeXml(loc)}</loc>
+    <lastmod>${escapeXml(lastmod)}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
   </url>`;
-    })
-    .join('\n');
+  });
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urlsXml}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${[...coreXml, ...postXml].join('\n')}
 </urlset>
 `;
 }

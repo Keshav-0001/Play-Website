@@ -2,6 +2,18 @@
 import '../styles/global.css';
 import { SITE_CONFIG, absoluteUrl } from '../config/site';
 import HelpChatbot from '../components/HelpChatbot.jsx';
+import {
+	DEFAULT_LOCALE,
+	LOCALE_META,
+	SUPPORTED_LOCALES,
+	getHreflangAlternates,
+	isSupportedLocale,
+	localizedAbsoluteUrl,
+	localizedPath,
+	normalizeRoutePath,
+	type Locale
+} from '../i18n/config';
+import { getTranslations } from '../i18n';
 
 interface BreadcrumbItem {
 	name: string;
@@ -21,12 +33,24 @@ interface Props {
 	schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 	hideFooter?: boolean;
 	hideHeader?: boolean;
+	locale?: Locale;
+	localizedRoutePath?: string;
 }
+
+const resolvedLocale: Locale = isSupportedLocale(Astro.props.locale)
+	? Astro.props.locale
+	: isSupportedLocale(Astro.currentLocale)
+	? Astro.currentLocale
+	: DEFAULT_LOCALE;
+
+const localeMeta = LOCALE_META[resolvedLocale];
+const t = getTranslations(resolvedLocale);
 
 const { 
 	title = SITE_CONFIG.defaultTitle,
 	description = SITE_CONFIG.defaultDescription,
-	canonicalPath = Astro.url.pathname,
+	localizedRoutePath,
+	canonicalPath = localizedRoutePath ? localizedPath(resolvedLocale, localizedRoutePath) : Astro.url.pathname,
 	noindex = false,
 	ogType = 'website',
 	ogImage = SITE_CONFIG.ogImage,
@@ -37,10 +61,16 @@ const {
 	hideHeader = false
 } = Astro.props;
 
-const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const currentPath = normalizeRoutePath(Astro.url.pathname);
 const canonicalUrl = absoluteUrl(canonicalPath);
 const ogImageUrl = absoluteUrl(ogImage);
-const isHome = currentPath === '/';
+const switchBaseRoute = localizedRoutePath ? normalizeRoutePath(localizedRoutePath) : '/';
+const hasHreflang = !noindex && Boolean(localizedRoutePath);
+const hreflangAlternates = hasHreflang ? getHreflangAlternates(switchBaseRoute) : [];
+const alternateOgLocales = hasHreflang
+	? SUPPORTED_LOCALES.filter((loc) => loc !== resolvedLocale).map((loc) => LOCALE_META[loc].ogLocale)
+	: [];
+const isHome = localizedRoutePath ? normalizeRoutePath(localizedRoutePath) === '/' : currentPath === '/';
 
 const baseSchemas: Array<Record<string, unknown>> = noindex
 	? []
@@ -54,7 +84,7 @@ const baseSchemas: Array<Record<string, unknown>> = noindex
 				logo: absoluteUrl('/apple-touch-icon.png'),
 				contactPoint: {
 					'@type': 'ContactPoint',
-					url: absoluteUrl('/contact'),
+					url: localizedAbsoluteUrl(resolvedLocale, '/contact'),
 					contactType: 'customer support'
 				}
 			},
@@ -62,14 +92,16 @@ const baseSchemas: Array<Record<string, unknown>> = noindex
 				'@context': 'https://schema.org',
 				'@type': 'WebSite',
 				name: SITE_CONFIG.name,
-				url: SITE_CONFIG.url,
-				description: SITE_CONFIG.defaultDescription
+				url: canonicalUrl,
+				inLanguage: resolvedLocale,
+				description
 			},
 			{
 				'@context': 'https://schema.org',
 				'@type': 'WebApplication',
 				name: SITE_CONFIG.name,
-				url: SITE_CONFIG.url,
+				url: canonicalUrl,
+				inLanguage: resolvedLocale,
 				applicationCategory: 'SocialNetworkingApplication',
 				operatingSystem: 'Any (Web Browser)',
 				browserRequirements: 'Requires JavaScript and a modern web browser',
@@ -85,7 +117,7 @@ const baseSchemas: Array<Record<string, unknown>> = noindex
 					price: '0',
 					priceCurrency: 'USD'
 				},
-				description: SITE_CONFIG.defaultDescription
+				description
 			}
 	  ]
 	: [];
@@ -106,7 +138,12 @@ const breadcrumbSchema: Array<Record<string, unknown>> =
 		  ]
 		: [];
 
-const extraSchemas = noindex ? [] : Array.isArray(schema) ? schema : schema ? [schema] : [];
+const rawExtraSchemas = noindex ? [] : Array.isArray(schema) ? schema : schema ? [schema] : [];
+const extraSchemas = rawExtraSchemas.map((item) =>
+	item['@type'] !== 'Organization' && !item.inLanguage
+		? { ...item, inLanguage: resolvedLocale }
+		: item
+);
 const allSchemas = [...baseSchemas, ...breadcrumbSchema, ...extraSchemas];
 const isChatRoute = currentPath === '/chat';
 const isAdminRoute = currentPath === '/admin' || currentPath.startsWith('/admin/');
@@ -114,12 +151,28 @@ const gtmId = !isAdminRoute ? SITE_CONFIG.gtmId : '';
 const gaId = !isAdminRoute ? SITE_CONFIG.gaId : '';
 const defaultTheme = isChatRoute ? 'dark' : 'light';
 const themeStorageKey = isChatRoute ? 'chatnplay_chat_theme' : 'chatnplay_site_theme';
-const isNavActive = (href: string) =>
-	href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(`${href}/`);
+const isNavActive = (baseRoute: string) => {
+	const localizedHref = localizedPath(resolvedLocale, baseRoute);
+	if (baseRoute === '/') {
+		return currentPath === localizedHref;
+	}
+	return currentPath === localizedHref || currentPath.startsWith(`${localizedHref}/`);
+};
+
+const localeBannerMap = Object.fromEntries(
+	SUPPORTED_LOCALES.map((loc) => [
+		loc,
+		{
+			href: localizedPath(loc, switchBaseRoute),
+			text: LOCALE_META[loc].suggestionText,
+			action: LOCALE_META[loc].suggestionAction
+		}
+	])
+);
 ---
 
 <!doctype html>
-<html lang="en" class={`${isChatRoute ? 'dark' : 'light-theme'} ${hideFooter ? 'h-full overflow-hidden' : ''}`}>
+<html lang={resolvedLocale} dir={localeMeta.dir} class={`${isChatRoute ? 'dark' : 'light-theme'} ${hideFooter ? 'h-full overflow-hidden' : ''}`}>
 	<head>
 		{gtmId && (
 			<>
@@ -147,9 +200,15 @@ const isNavActive = (href: string) =>
 		{!noindex && (
 			<>
 				<link rel="canonical" href={canonicalUrl} />
+				{hreflangAlternates.map((alt) => (
+					<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+				))}
 				<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 				<meta property="og:type" content={ogType} />
-				<meta property="og:locale" content="en_US" />
+				<meta property="og:locale" content={localeMeta.ogLocale} />
+				{alternateOgLocales.map((altLocale) => (
+					<meta property="og:locale:alternate" content={altLocale} />
+				))}
 				<meta property="og:site_name" content={SITE_CONFIG.name} />
 				<meta property="og:title" content={title} />
 				<meta property="og:description" content={description} />
@@ -182,6 +241,12 @@ const isNavActive = (href: string) =>
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+		{resolvedLocale === 'hi' && (
+			<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+		)}
+		{resolvedLocale === 'ar' && (
+			<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+		)}
 		<script is:inline define:vars={{ defaultTheme, themeStorageKey }}>
 			(function () {
 				try {
@@ -197,7 +262,7 @@ const isNavActive = (href: string) =>
 			})();
 		</script>
 	</head>
-	<body class={`bg-[#06070a] text-[#e2e4ed] font-['Plus_Jakarta_Sans',sans-serif] ${hideFooter ? 'h-dvh overflow-hidden' : 'min-h-dvh'} flex flex-col selection:bg-indigo-500 selection:text-white antialiased relative overflow-x-hidden`}>
+	<body class={`bg-[#06070a] text-[#e2e4ed] font-['Plus_Jakarta_Sans','Noto_Sans_Arabic','Noto_Sans_Devanagari',sans-serif] ${hideFooter ? 'h-dvh overflow-hidden' : 'min-h-dvh'} flex flex-col selection:bg-indigo-500 selection:text-white antialiased relative overflow-x-hidden`}>
 		
 		<!-- Ambient Aurora Glow Orbs (Desktop GPU only; mobile uses lightweight gradient) -->
 		<div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
@@ -209,10 +274,11 @@ const isNavActive = (href: string) =>
 
 		<!-- Header (Hidden on Chat Page for Clean Full-Screen UI) -->
 		{!hideHeader && (
+			<>
 			<header class="shrink-0 z-50 backdrop-blur-xl bg-gradient-to-r from-indigo-950/85 via-[#090b16]/90 to-fuchsia-950/80 border-b border-indigo-400/20 sticky top-0 shadow-lg shadow-indigo-950/20">
 				<div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
 					<!-- Logo -->
-					<a href="/" class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
+					<a href={localizedPath(resolvedLocale, '/')} class="flex items-center gap-2 sm:gap-2.5 group shrink-0">
 						<div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-indigo-600 via-violet-500 to-pink-500 p-0.5 shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-all duration-300">
 							<div data-brand-mark="true" class="w-full h-full bg-[#090b12] rounded-[10px] sm:rounded-[14px] flex items-center justify-center">
 								<span class="text-sm sm:text-base select-none">⚡</span>
@@ -224,29 +290,59 @@ const isNavActive = (href: string) =>
 						</div>
 					</a>
 
-					<!-- Online Pill, Desktop Nav & Theme Toggle (Last in Navbar) -->
-					<div class="flex items-center gap-2 sm:gap-4 min-w-0">
+					<!-- Online Pill, Desktop Nav, Language Switcher & Theme Toggle -->
+					<div class="flex items-center gap-1.5 sm:gap-3 min-w-0">
 						<div class="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] sm:text-xs font-semibold text-emerald-400 backdrop-blur-md shadow-sm shrink-0">
 							<span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-							<span id="liveHeaderOnline" class="hidden sm:inline">Live & Active</span>
-							<span id="liveHeaderOnlineShort" class="sm:hidden">Live</span>
+							<span id="liveHeaderOnline" class="hidden sm:inline">{t.nav.liveOnline}</span>
+							<span id="liveHeaderOnlineShort" class="sm:hidden">{t.nav.liveShort}</span>
 						</div>
 
 						<nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 lg:gap-1.5 text-xs sm:text-sm font-semibold text-neutral-300">
-							<a href="/" class={`px-3 py-1.5 rounded-xl transition-all ${isNavActive('/') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>Home</a>
-							<a href="/blog" class={`px-3 py-1.5 rounded-xl transition-all ${isNavActive('/blog') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>Blog</a>
-							<a href="/about" class={`px-3 py-1.5 rounded-xl transition-all ${isNavActive('/about') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>About</a>
-							<a href="/faq" class={`px-3 py-1.5 rounded-xl transition-all ${isNavActive('/faq') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>FAQ</a>
-							<a href="/safety" class={`px-3 py-1.5 rounded-xl transition-all ${isNavActive('/safety') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>Safety</a>
-							<a href="/contact" class={`px-3 py-1.5 rounded-xl transition-all ${isNavActive('/contact') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>Contact</a>
+							<a href={localizedPath(resolvedLocale, '/')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.home}</a>
+							<a href={localizedPath(resolvedLocale, '/blog')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/blog') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.blog}</a>
+							<a href={localizedPath(resolvedLocale, '/about')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/about') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.about}</a>
+							<a href={localizedPath(resolvedLocale, '/faq')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/faq') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.faq}</a>
+							<a href={localizedPath(resolvedLocale, '/safety')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/safety') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.safety}</a>
+							<a href={localizedPath(resolvedLocale, '/contact')} class={`px-2.5 lg:px-3 py-1.5 rounded-xl transition-all ${isNavActive('/contact') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'hover:text-indigo-300 hover:bg-indigo-500/10'}`}>{t.nav.contact}</a>
 						</nav>
+
+						{localizedRoutePath && (
+							<details class="relative group" id="langSwitcherDetails">
+								<summary
+									aria-label={t.nav.languageLabel}
+									class="list-none cursor-pointer px-2 sm:px-2.5 py-1.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-neutral-200 text-xs font-semibold flex items-center gap-1 select-none shrink-0"
+								>
+									<span aria-hidden="true">🌐</span>
+									<span class="hidden sm:inline">{localeMeta.nativeName}</span>
+									<span class="sm:hidden uppercase">{resolvedLocale}</span>
+								</summary>
+								<div class="absolute end-0 mt-2 w-40 rounded-2xl bg-[#0e101c] border border-white/10 shadow-2xl p-1.5 z-50 flex flex-col gap-0.5 text-start">
+									{SUPPORTED_LOCALES.map((loc) => {
+										const meta = LOCALE_META[loc];
+										const active = loc === resolvedLocale;
+										return (
+											<a
+												href={localizedPath(loc, switchBaseRoute)}
+												hreflang={loc}
+												lang={loc}
+												class={`px-2.5 py-1.5 rounded-xl text-xs font-medium flex items-center justify-between transition-colors ${active ? 'bg-indigo-600 text-white' : 'text-neutral-300 hover:bg-white/[0.08] hover:text-white'}`}
+											>
+												<span>{meta.nativeName}</span>
+												<span class="text-[10px] uppercase opacity-70">{loc}</span>
+											</a>
+										);
+									})}
+								</div>
+							</details>
+						)}
 
 						<!-- Dark / Light Theme Toggle (Last Item in Navbar) -->
 						<button
 							type="button"
 							id="themeToggleBtn"
-							title="Switch between Dark Mode and Light Mode"
-							aria-label="Toggle Dark or Light Theme"
+							title={t.nav.toggleThemeTitle}
+							aria-label={t.nav.toggleThemeAria}
 							class="p-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-neutral-300 hover:text-white transition-all cursor-pointer shrink-0 flex items-center justify-center"
 						>
 							<svg id="themeIconSun" class="w-4 h-4 text-amber-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -260,7 +356,28 @@ const isNavActive = (href: string) =>
 					</div>
 				</div>
 			</header>
-			<script is:inline>
+			{localizedRoutePath && (
+				<div
+					id="localeSuggestBanner"
+					class="hidden relative z-40 border-b border-indigo-500/20 bg-indigo-950/80 text-indigo-100 text-xs px-4 py-2"
+				>
+					<div class="max-w-6xl mx-auto flex items-center justify-between gap-3">
+						<div class="flex items-center gap-2 flex-wrap">
+							<span id="localeSuggestText"></span>
+							<a id="localeSuggestLink" href="/" class="font-bold underline text-indigo-300 hover:text-white"></a>
+						</div>
+						<button
+							type="button"
+							id="localeSuggestClose"
+							aria-label="Dismiss language suggestion"
+							class="px-2 py-0.5 rounded-lg hover:bg-white/10 text-neutral-300 cursor-pointer shrink-0"
+						>
+							✕
+						</button>
+					</div>
+				</div>
+			)}
+			<script is:inline define:vars={{ resolvedLocale, localeBannerMap, hasBanner: Boolean(localizedRoutePath) }}>
 				(function () {
 					function syncThemeUI(theme) {
 						const sun = document.getElementById('themeIconSun');
@@ -292,6 +409,37 @@ const isNavActive = (href: string) =>
 						syncThemeUI(next);
 					});
 
+					document.addEventListener('click', function (ev) {
+						const details = document.getElementById('langSwitcherDetails');
+						if (details && details.open && !details.contains(ev.target)) {
+							details.open = false;
+						}
+					});
+
+					if (hasBanner) {
+						try {
+							if (!localStorage.getItem('chatnplay_lang_banner_dismissed')) {
+								const rawLang = (navigator.language || '').toLowerCase().split('-')[0];
+								if (rawLang && rawLang !== resolvedLocale && localeBannerMap[rawLang]) {
+									const banner = document.getElementById('localeSuggestBanner');
+									const textEl = document.getElementById('localeSuggestText');
+									const linkEl = document.getElementById('localeSuggestLink');
+									const closeBtn = document.getElementById('localeSuggestClose');
+									if (banner && textEl && linkEl) {
+										textEl.textContent = localeBannerMap[rawLang].text;
+										linkEl.textContent = localeBannerMap[rawLang].action;
+										linkEl.setAttribute('href', localeBannerMap[rawLang].href);
+										banner.classList.remove('hidden');
+										closeBtn?.addEventListener('click', function () {
+											banner.classList.add('hidden');
+											try { localStorage.setItem('chatnplay_lang_banner_dismissed', '1'); } catch (e) {}
+										});
+									}
+								}
+							}
+						} catch (e) {}
+					}
+
 					const isLocalAstroDev = window.location.port === '4321';
 					const host = isLocalAstroDev
 						? window.location.protocol + '//' + window.location.hostname + ':4000'
@@ -311,6 +459,7 @@ const isNavActive = (href: string) =>
 						.catch(() => {});
 				})();
 			</script>
+			</>
 		)}
 
 		<!-- Main Page Content -->
@@ -323,46 +472,66 @@ const isNavActive = (href: string) =>
 			<footer class="border-t border-white/[0.06] bg-[#050508]/95 text-neutral-400 text-xs pt-10 pb-24 md:py-10 mt-auto shrink-0 z-10 backdrop-blur-md">
 				<div class="max-w-6xl mx-auto px-4 space-y-6">
 					<div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
-						<div class="md:col-span-5 text-center md:text-left">
-							<a href="/" class="inline-flex items-center gap-2 font-bold text-neutral-200 hover:text-white font-['Space_Grotesk',sans-serif] text-sm">
+						<div class="md:col-span-5 text-center md:text-start">
+							<a href={localizedPath(resolvedLocale, '/')} class="inline-flex items-center gap-2 font-bold text-neutral-200 hover:text-white font-['Space_Grotesk',sans-serif] text-sm">
 								<span>⚡ {SITE_CONFIG.name}</span>
 							</a>
 							<p class="mt-2 text-neutral-500 leading-relaxed max-w-md mx-auto md:mx-0">
-								18+ Adults only. Zero chat logs saved. Ephemeral anonymous conversations, topic lounges, voice calls, and live split-screen games.
+								{t.footer.tagline}
 							</p>
 						</div>
 
-						<nav aria-label="Platform links" class="md:col-span-3 grid grid-cols-2 gap-x-6 gap-y-2 text-center md:text-left">
-							<span class="col-span-2 text-[11px] font-bold uppercase tracking-wider text-neutral-300">Platform</span>
-							<a href="/" class="hover:text-white transition-colors">Home</a>
-							<a href="/games" class="hover:text-white transition-colors">Chat Games</a>
-							<a href="/lounges" class="hover:text-white transition-colors">Topic Lounges</a>
-							<a href="/voice-chat" class="hover:text-white transition-colors">Voice Chat</a>
-							<a href="/blog" class="hover:text-white transition-colors">Blog</a>
-							<a href="/about" class="hover:text-white transition-colors">About Us</a>
-							<a href="/faq" class="hover:text-white transition-colors">FAQ</a>
-							<a href="/contact" class="hover:text-white transition-colors">Contact Us</a>
+						<nav aria-label="Platform links" class="md:col-span-3 grid grid-cols-2 gap-x-6 gap-y-2 text-center md:text-start">
+							<span class="col-span-2 text-[11px] font-bold uppercase tracking-wider text-neutral-300">{t.footer.platformHeading}</span>
+							<a href={localizedPath(resolvedLocale, '/')} class="hover:text-white transition-colors">{t.nav.home}</a>
+							<a href={localizedPath(resolvedLocale, '/games')} class="hover:text-white transition-colors">{t.footer.chatGames}</a>
+							<a href={localizedPath(resolvedLocale, '/lounges')} class="hover:text-white transition-colors">{t.footer.topicLounges}</a>
+							<a href={localizedPath(resolvedLocale, '/voice-chat')} class="hover:text-white transition-colors">{t.footer.voiceChat}</a>
+							<a href={localizedPath(resolvedLocale, '/blog')} class="hover:text-white transition-colors">{t.nav.blog}</a>
+							<a href={localizedPath(resolvedLocale, '/about')} class="hover:text-white transition-colors">{t.footer.aboutUs}</a>
+							<a href={localizedPath(resolvedLocale, '/faq')} class="hover:text-white transition-colors">{t.nav.faq}</a>
+							<a href={localizedPath(resolvedLocale, '/contact')} class="hover:text-white transition-colors">{t.footer.contactUs}</a>
 						</nav>
 
-						<nav aria-label="Safety and legal links" class="md:col-span-4 grid grid-cols-2 gap-x-6 gap-y-2 text-center md:text-left">
-							<span class="col-span-2 text-[11px] font-bold uppercase tracking-wider text-neutral-300">Trust &amp; Legal</span>
-							<a href="/safety" class="hover:text-white transition-colors">Safety Code</a>
-							<a href="/guidelines" class="hover:text-white transition-colors">Community Guidelines</a>
-							<a href="/privacy" class="hover:text-white transition-colors">Privacy Policy</a>
-							<a href="/terms" class="hover:text-white transition-colors">Terms of Service</a>
-							<a href="/disclaimer" class="hover:text-white transition-colors">Disclaimer</a>
-							<a href="/cookies" class="hover:text-white transition-colors">Cookie Policy</a>
+						<nav aria-label="Safety and legal links" class="md:col-span-4 grid grid-cols-2 gap-x-6 gap-y-2 text-center md:text-start">
+							<span class="col-span-2 text-[11px] font-bold uppercase tracking-wider text-neutral-300">{t.footer.trustHeading}</span>
+							<a href={localizedPath(resolvedLocale, '/safety')} class="hover:text-white transition-colors">{t.footer.safetyCode}</a>
+							<a href={localizedPath(resolvedLocale, '/guidelines')} class="hover:text-white transition-colors">{t.footer.guidelines}</a>
+							<a href={localizedPath(resolvedLocale, '/privacy')} class="hover:text-white transition-colors">{t.footer.privacyPolicy}</a>
+							<a href={localizedPath(resolvedLocale, '/terms')} class="hover:text-white transition-colors">{t.footer.termsOfService}</a>
+							<a href={localizedPath(resolvedLocale, '/disclaimer')} class="hover:text-white transition-colors">{t.footer.disclaimer}</a>
+							<a href={localizedPath(resolvedLocale, '/cookies')} class="hover:text-white transition-colors">{t.footer.cookiePolicy}</a>
 						</nav>
 					</div>
 
-					<div class="pt-5 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-neutral-500">
-						<span>© {new Date().getFullYear()} {SITE_CONFIG.name}. All rights reserved.</span>
+					{localizedRoutePath && (
+						<div class="pt-4 border-t border-white/[0.05] flex flex-wrap items-center justify-center md:justify-start gap-2.5 text-[11px]">
+							<span class="font-semibold text-neutral-400">{t.footer.languagesHeading}:</span>
+							{SUPPORTED_LOCALES.map((loc) => {
+								const meta = LOCALE_META[loc];
+								const active = loc === resolvedLocale;
+								return (
+									<a
+										href={localizedPath(loc, switchBaseRoute)}
+										hreflang={loc}
+										lang={loc}
+										class={`px-2 py-0.5 rounded-md transition-colors ${active ? 'bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30' : 'text-neutral-400 hover:text-white hover:bg-white/[0.06]'}`}
+									>
+										{meta.nativeName}
+									</a>
+								);
+							})}
+						</div>
+					)}
+
+					<div class="pt-4 border-t border-white/[0.05] flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-neutral-500">
+						<span>© {new Date().getFullYear()} {SITE_CONFIG.name}. {t.footer.rights}</span>
 						<div class="flex items-center gap-4">
-							<a href="/privacy" class="hover:text-neutral-300 transition-colors">Privacy</a>
-							<a href="/terms" class="hover:text-neutral-300 transition-colors">Terms</a>
-							<a href="/disclaimer" class="hover:text-neutral-300 transition-colors">Disclaimer</a>
-							<a href="/cookies" class="hover:text-neutral-300 transition-colors">Cookies</a>
-							<a href="/contact" class="hover:text-neutral-300 transition-colors">Support</a>
+							<a href={localizedPath(resolvedLocale, '/privacy')} class="hover:text-neutral-300 transition-colors">{t.footer.privacy}</a>
+							<a href={localizedPath(resolvedLocale, '/terms')} class="hover:text-neutral-300 transition-colors">{t.footer.terms}</a>
+							<a href={localizedPath(resolvedLocale, '/disclaimer')} class="hover:text-neutral-300 transition-colors">{t.footer.disclaimer}</a>
+							<a href={localizedPath(resolvedLocale, '/cookies')} class="hover:text-neutral-300 transition-colors">{t.footer.cookies}</a>
+							<a href={localizedPath(resolvedLocale, '/contact')} class="hover:text-neutral-300 transition-colors">{t.footer.support}</a>
 						</div>
 					</div>
 				</div>
@@ -379,18 +548,18 @@ const isNavActive = (href: string) =>
 			>
 				<div class="grid grid-cols-6 h-16 max-w-lg mx-auto px-1.5 py-1 gap-1">
 					<a
-						href="/"
+						href={localizedPath(resolvedLocale, '/')}
 						class={`flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-all ${isNavActive('/') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'text-neutral-300 hover:text-indigo-300'}`}
 					>
 						<svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
 							<path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
 						</svg>
-						<span>Home</span>
+						<span>{t.nav.home}</span>
 					</a>
 
 					<a
-						href="/blog"
+						href={localizedPath(resolvedLocale, '/blog')}
 						class={`flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-all ${isNavActive('/blog') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'text-neutral-300 hover:text-indigo-300'}`}
 					>
 						<svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -399,11 +568,11 @@ const isNavActive = (href: string) =>
 							<path d="M15 18h-5" />
 							<path d="M10 6h8v4h-8V6Z" />
 						</svg>
-						<span>Blog</span>
+						<span>{t.nav.blog}</span>
 					</a>
 
 					<a
-						href="/about"
+						href={localizedPath(resolvedLocale, '/about')}
 						class={`flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-all ${isNavActive('/about') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'text-neutral-300 hover:text-indigo-300'}`}
 					>
 						<svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -411,11 +580,11 @@ const isNavActive = (href: string) =>
 							<path d="M12 16v-4" />
 							<path d="M12 8h.01" />
 						</svg>
-						<span>About</span>
+						<span>{t.nav.about}</span>
 					</a>
 
 					<a
-						href="/faq"
+						href={localizedPath(resolvedLocale, '/faq')}
 						class={`flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-all ${isNavActive('/faq') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'text-neutral-300 hover:text-indigo-300'}`}
 					>
 						<svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -423,29 +592,29 @@ const isNavActive = (href: string) =>
 							<path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
 							<path d="M12 17h.01" />
 						</svg>
-						<span>FAQ</span>
+						<span>{t.nav.faq}</span>
 					</a>
 
 					<a
-						href="/safety"
+						href={localizedPath(resolvedLocale, '/safety')}
 						class={`flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-all ${isNavActive('/safety') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'text-neutral-300 hover:text-indigo-300'}`}
 					>
 						<svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
 							<path d="m9 12 2 2 4-4" />
 						</svg>
-						<span>Safety</span>
+						<span>{t.nav.safety}</span>
 					</a>
 
 					<a
-						href="/contact"
+						href={localizedPath(resolvedLocale, '/contact')}
 						class={`flex flex-col items-center justify-center gap-0.5 rounded-xl text-[10px] font-semibold transition-all ${isNavActive('/contact') ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/25' : 'text-neutral-300 hover:text-indigo-300'}`}
 					>
 						<svg class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 							<rect width="20" height="16" x="2" y="4" rx="2" />
 							<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
 						</svg>
-						<span>Contact</span>
+						<span>{t.nav.contact}</span>
 					</a>
 				</div>
 			</nav>

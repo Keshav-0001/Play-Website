@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
+import { getTranslations } from '../i18n';
+import { DEFAULT_LOCALE, localizedPath, type Locale } from '../i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const t = getTranslations(locale);
+---
+
+<Layout
+	locale={locale}
+	localizedRoutePath="/terms"
+	title={t.terms.title}
+	description={t.terms.description}
+	breadcrumbs={[
+		{ name: t.breadcrumbs.home, path: localizedPath(locale, '/') },
+		{ name: t.breadcrumbs.terms, path: localizedPath(locale, '/terms') }
+	]}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="mb-10">
+			<h1 class="text-3xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">{t.terms.h1}</h1>
+			<p class="text-xs text-neutral-400 mt-2">{t.terms.effectivePrefix} {SITE_CONFIG.legalUpdatedLabel}</p>
+		</div>
+
+		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">{t.terms.s1Title}</h2>
+				<p>{t.terms.s1Desc}</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">{t.terms.s2Title}</h2>
+				<p>{t.terms.s2Intro}</p>
+				<ul class="list-disc list-inside mt-2 space-y-1 text-neutral-400">
+					{t.terms.s2Bullets.map((item) => (
+						<li>{item}</li>
+					))}
+				</ul>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">{t.terms.s3Title}</h2>
+				<p>
+					{t.terms.s3Before}<a href={localizedPath(locale, '/guidelines')} class="text-cyan-300 hover:underline">{t.terms.s3Guidelines}</a>{t.terms.s3After}
+				</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">{t.terms.s4Title}</h2>
+				<p>{t.terms.s4Desc}</p>
+			</section>
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">{t.terms.s5Title}</h2>
+				<p>
+					{t.terms.s5Before}<a href={localizedPath(locale, '/privacy')} class="text-cyan-300 hover:underline">{t.terms.s5Privacy}</a>, <a href={localizedPath(locale, '/disclaimer')} class="text-cyan-300 hover:underline">{t.terms.s5Disclaimer}</a>, {t.terms.s5And} <a href={localizedPath(locale, '/contact')} class="text-cyan-300 hover:underline">{t.terms.s5Contact}</a>{t.terms.s5After}
+				</p>
+			</section>
+		</div>
+	</div>
+</Layout>

@@ -1,0 +1,597 @@
+{
+  "nav": {
+    "home": "Home",
+    "blog": "Blog",
+    "about": "About",
+    "faq": "FAQ",
+    "safety": "Safety",
+    "contact": "Contact",
+    "liveOnline": "Live & Active",
+    "liveShort": "Live",
+    "languageLabel": "Language",
+    "toggleThemeTitle": "Switch between Dark Mode and Light Mode",
+    "toggleThemeAria": "Toggle Dark or Light Theme"
+  },
+  "footer": {
+    "tagline": "18+ Adults only. Zero chat logs saved. Ephemeral anonymous conversations, topic lounges, voice calls, and live split-screen games.",
+    "platformHeading": "Platform",
+    "trustHeading": "Trust & Legal",
+    "languagesHeading": "Languages",
+    "chatGames": "Chat Games",
+    "topicLounges": "Topic Lounges",
+    "voiceChat": "Voice Chat",
+    "aboutUs": "About Us",
+    "contactUs": "Contact Us",
+    "safetyCode": "Safety Code",
+    "guidelines": "Community Guidelines",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service",
+    "disclaimer": "Disclaimer",
+    "cookiePolicy": "Cookie Policy",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "cookies": "Cookies",
+    "support": "Support",
+    "rights": "All rights reserved."
+  },
+  "breadcrumbs": {
+    "home": "Home",
+    "games": "Chat Games",
+    "lounges": "Topic Lounges",
+    "voiceChat": "Voice Chat",
+    "blog": "Blog",
+    "about": "About",
+    "faq": "FAQ",
+    "safety": "Safety Code",
+    "guidelines": "Community Guidelines",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "disclaimer": "Disclaimer",
+    "cookies": "Cookie Policy",
+    "contact": "Contact"
+  },
+  "home": {
+    "title": "Talk to Strangers Online - Free Random Chat — ChatNPlay",
+    "description": "Talk to strangers online with free anonymous random chat on ChatNPlay. Join topic lounges, send voice notes, make private audio calls, and play 5 live games—100% free with no signup.",
+    "ogImageAlt": "ChatNPlay — Free anonymous random chat, voice calls, topic lounges, and split-screen games",
+    "form": {
+      "yourProfile": "Your Profile",
+      "defaultNick": "Stranger",
+      "flagAlt": "Country flag",
+      "ready": "Ready",
+      "nickname": "Nickname",
+      "random": "Random",
+      "nickPlaceholder": "e.g. Alex",
+      "age": "Age (18+)",
+      "country": "Country",
+      "worldwide": "Worldwide",
+      "gender": "Gender",
+      "male": "Male",
+      "female": "Female",
+      "startChatting": "Start Chatting",
+      "ephemeralMemory": "Ephemeral memory",
+      "strictly18": "Strictly 18+",
+      "safetyGuidelines": "Safety Guidelines"
+    },
+    "hero": {
+      "badgeAnon": "Anonymous Online Chat • Free & Safe",
+      "badgeLounges": "5 Topic Lounges Open",
+      "headlineTop": "Talk to Strangers. 100% Free.",
+      "headlineGradient": "No Signup, No Data Stored, Be Anonymous.",
+      "subheadline": "Send direct messages and voice notes in a clean, private environment — no camera needed.",
+      "stripTitle": "Your Room. Your Game.",
+      "stripAccent": "Your Rules.",
+      "readGuides": "Read Guides →",
+      "stripDesc": "Match 1-on-1 or join Topic Lounges in 10 seconds—and play 5 live split-screen games right inside your chat.",
+      "pillGames": "5 Live Games",
+      "pillAudio": "Audio & Voice",
+      "pillLounges": "Topic Lounges",
+      "pillModerated": "18+ Moderated",
+      "disclaimerBadge": "18+ ONLY",
+      "disclaimerLabel": "Disclaimer:",
+      "disclaimerText": "This website is strictly for adults aged 18 and above. Minors are strictly prohibited from accessing or using ChatNPlay.",
+      "fullDisclaimer": "Full Disclaimer →"
+    },
+    "features": {
+      "heading": "Talk to Strangers Online - Free Random Chat",
+      "subheading": "Enjoy random chat online with zero video pressure or spam bots—just instant chat, clean text, voice notes, and fun games.",
+      "cards": [
+        {
+          "emoji": "🫧",
+          "title": "Privacy First",
+          "desc": "No camera required. Your face and real identity stay completely private while you chat."
+        },
+        {
+          "emoji": "🎧",
+          "title": "Voice Notes & Calls",
+          "desc": "Send quick voice messages with waveform previews, or start private audio calls anytime."
+        },
+        {
+          "emoji": "🎲",
+          "title": "Conversation Starters",
+          "desc": "Not sure what to say? Use 1-click icebreaker questions and topics to start talking easily."
+        },
+        {
+          "emoji": "🛡️",
+          "title": "Safe & Protected",
+          "desc": "Automated safety filters actively block spam links, inappropriate content, and bots."
+        }
+      ],
+      "compareTitle": "Why Choose ChatNPlay",
+      "oldTitle": "Traditional Chat Sites",
+      "oldPoints": [
+        "• Invasive webcam requests & non-consensual video",
+        "• Spam bots and fake accounts",
+        "• Unwanted screenshots and recording risks",
+        "• Cluttered, confusing interfaces"
+      ],
+      "newTitle": "ChatNPlay",
+      "newPoints": [
+        "• No cameras • Voice notes & clean text messaging",
+        "• Fast, real-time 1-on-1 connections",
+        "• Zero chat logs saved on servers",
+        "• Free, safe, and moderated 24/7"
+      ]
+    },
+    "guide": {
+      "s1Badge": "Platform Overview",
+      "s1Title": "1. What is ChatNPlay?",
+      "s1Paragraphs": [
+        "ChatNPlay (chatnplay.chat) is a free, browser-based anonymous chat and live mini-game platform built for people who want genuine conversations without accounts, webcams, or permanent data trails. Whether you want a quick free chat late at night, spontaneous random chat during a break, or a relaxed space to chat and make friends across borders, ChatNPlay pairs real-time messaging with interactive play so conversations never stall.",
+        "Unlike traditional video-roulette sites that pressure users to turn on cameras, ChatNPlay is strictly camera-free by design. You communicate through clean text messages, expressive waveform voice notes, and consent-based live audio calls—plus open Topic Lounges, 1-click icebreakers, and emoji reactions.",
+        "Conversations travel through active server memory strictly for live delivery—once a chat ends, messages vanish and are never saved into a permanent database. Automated moderation filters profanity, off-platform social handle spam, and disguised phone numbers before delivery, giving adults (18+) a calm, respectful space to talk to strangers online."
+      ],
+      "s2Badge": "Zero-Friction Onboarding",
+      "s2Title": "2. How Easy Is It to Start Chatting?",
+      "s2Paragraphs": [
+        "Starting an instant chat on ChatNPlay takes roughly ten seconds from the homepage. There are no registration forms, email confirmations, phone OTP codes, or passwords to remember.",
+        "Enter any nickname you like—or tap Random to generate a fun alias. Choose your age bracket (18+), pick your country flag (or Worldwide), select Male or Female, and click Start Chatting to connect straight to the live matching engine.",
+        "Inside the workspace, join the random queue for 1-on-1 matching, browse online users in the directory, or step into a Topic Lounge. Direct messages start with a 2-message intro limit until your partner replies, keeping cold-spam out."
+      ],
+      "s3Badge": "100% Free Access",
+      "s3Title": "3. Is There Any Charge?",
+      "s3Paragraphs": [
+        "No—there is zero charge to use ChatNPlay. Every core feature is 100% free for adult visitors, with no subscription plans, credit card prompts, or VIP paywalls.",
+        "1-on-1 matching, direct chats, Topic Lounges, waveform voice notes, WebRTC voice calls, and all five split-screen multiplayer games are completely free from day one.",
+        "Social progression features like Vibe Pass, daily streaks, profile aura styles, and Saved Vibes work through Sparks earned by staying active—never by paying."
+      ],
+      "s4Badge": "70/30 Split Studio Guide",
+      "s4Title": "4. How to Play and Chat at the Same Time?",
+      "s4Intro": "ChatNPlay solves awkward silences with a built-in 70/30 Split Studio that lets you chat and play live mini-games right inside your conversation—without switching tabs or installing apps.",
+      "s4StepsTitle": "Quick Steps to Play While Chatting:",
+      "s4Steps": [
+        { "label": "Step 1 — Match with a Partner", "desc": "Join random chat or open an active 1-on-1 direct chat so the message bar is unlocked." },
+        { "label": "Step 2 — Tap the Games Button", "desc": "Click the Games button next to your text box (or pick a 1-tap starter game)." },
+        { "label": "Step 3 — Choose Game & Rounds", "desc": "Pick any of the 5 games and match length. An instant invite drops into your partner's chat." },
+        { "label": "Step 4 — Play in Split Screen", "desc": "Once accepted, the interactive game board opens beside your live chat feed in real time." }
+      ],
+      "s4GamesNote": "Every game inside the drawer is built for two strangers to break the ice effortlessly while keeping full chat open alongside the board:",
+      "s4Games": [
+        { "title": "🎨 Draw & Guess (3, 5, or 10 Rounds)", "desc": "Take turns picking a secret word and sketching on a live neon canvas with 12 colors, brush sizes, paint bucket fill, and undo—while your partner races the timer to guess." },
+        { "title": "🃏 Flip the Card (4×4 · 3 or 5 Rounds)", "desc": "A 4×4 memory matrix where you take turns flipping tiles to uncover matching emoji pairs and spark banter in the side chat panel." },
+        { "title": "🔮 Vibe Sync (Blind Reveal · 5 Categories)", "desc": "Pick from Surprise Mix, Chill Vibes, Would You Rather, Deep 3AM, or Flirt & Spicy. Both players lock answers secretly before a synchronized reveal." },
+        { "title": "❌⭕ Tic-Tac-Toe & 🪨📄✂️ RPS Best of 3", "desc": "Launch a fast 3×3 Tic-Tac-Toe board or a Best-of-3 Stone Paper Scissors showdown, or tap Dice anytime for an instant Icebreaker question." }
+      ],
+      "s5Badge": "Platform Comparison",
+      "s5Title": "5. ChatNPlay vs. Big Platforms That Demand Login or Signup",
+      "s5Intro": "Most social networks and chat apps demand phone numbers, email verification, or permanent profiles before letting you talk. Here is how ChatNPlay compares:",
+      "s5Headers": ["Feature", "✅ ChatNPlay (chatnplay.chat)", "❌ Big Login-First Platforms"],
+      "s5Rows": [
+        ["Account / Signup", "No signup, no email, no phone number required", "Mandatory email, phone OTP, or Google/Meta login"],
+        ["Time to First Chat", "Under 10 seconds straight from homepage", "3–10 minutes of profile setup & verification"],
+        ["Chat History Storage", "Ephemeral memory only — zero chat logs stored", "Permanent cloud transcripts & behavioral profiling"],
+        ["Cost & Paywalls", "100% free matching, calls, lounges & games", "Subscriptions, coin packs, or locked filters"],
+        ["Camera Exposure", "Zero cameras — text, voice notes & audio calls", "Forced camera prompts or unwanted video feeds"],
+        ["Built-in Activities", "5 live split-screen games while chatting", "Plain text box only — easy to run out of topics"]
+      ],
+      "s6Badge": "Frequently Asked Questions",
+      "s6Title": "6. Quick Answers About Chatting & Playing on ChatNPlay",
+      "s6ViewFull": "View Full FAQ Page →",
+      "faqs": [
+        {
+          "q": "What is ChatNPlay and how does it work?",
+          "a": "ChatNPlay is a free, camera-free anonymous chat platform where you can talk to strangers online through instant 1-on-1 matching, direct messages, Topic Lounges, voice notes, audio calls, and live split-screen games—without creating an account."
+        },
+        {
+          "q": "Do I need to sign up, register, or share my email or phone number?",
+          "a": "No sign-up or login is required. You simply choose a nickname (or roll a random one), pick your age (18+), country, and gender on the home page, and click Start Chatting to enter right away."
+        },
+        {
+          "q": "Is ChatNPlay 100% free, or are there hidden charges?",
+          "a": "ChatNPlay is 100% free. Random matching, direct messaging, Topic Lounges, voice notes, unlocked WebRTC voice calls, and all five built-in games cost nothing—there are no subscriptions, coin packs, or paywalls."
+        },
+        {
+          "q": "How can I play games and chat at the same time?",
+          "a": "Once matched with a partner, tap the Games button next to the message bar, choose any of the 5 games (Draw & Guess, Flip the Card, Vibe Sync, Tic-Tac-Toe, or Stone Paper Scissors), and accept the invite. The room opens a 70/30 Split Studio so the game board and live chat sit side-by-side."
+        },
+        {
+          "q": "Which games are available on ChatNPlay?",
+          "a": "You can play Draw & Guess (3, 5, or 10 rounds on a shared canvas), Flip the Card (4×4 memory match in 3 or 5 rounds), Vibe Sync (blind-reveal prompts across 5 categories), Tic-Tac-Toe (3×3 quick match), and Stone Paper Scissors (Best of 3 showdown), plus 1-click Icebreakers."
+        },
+        {
+          "q": "Are my messages, voice notes, or chat histories saved on servers?",
+          "a": "No chat logs are stored. Messages and voice notes are delivered ephemerally through active server memory and cleared when a chat session ends. Only your chosen preferences and optional Vibe Pass token stay locally in your browser."
+        },
+        {
+          "q": "Can I make voice calls, and when do they unlock?",
+          "a": "Yes. ChatNPlay supports private audio-only WebRTC voice calls with zero webcam or video exposure. In direct chats, the Call button unlocks once your partner replies to your intro message, and the call only connects if they accept."
+        },
+        {
+          "q": "Why is there a 2-message intro limit when messaging someone new?",
+          "a": "In direct chats, you can send up to 2 opening messages before your partner replies. Once they respond, unlimited messaging and voice calling unlock automatically. This keeps cold-spam and message flooding out."
+        },
+        {
+          "q": "What happens if someone uses abusive words or sends spam?",
+          "a": "Automated moderation screens messages in flight and blocks profanity, social media handle spam, and disguised phone numbers before delivery. You can also tap Block to stop contact immediately or Report to disconnect—3 or more reports automatically mute an offender."
+        },
+        {
+          "q": "Can I chat and make friends online without sharing Instagram or WhatsApp?",
+          "a": "Yes! If both you and your partner tap Save Vibe during a conversation, a mutual Vibe Bond is created using an anonymous Vibe Pass token stored in your browser so you can spot each other online again without sharing personal socials."
+        },
+        {
+          "q": "What makes ChatNPlay different from big chat platforms that require login?",
+          "a": "Large social apps force email or phone verification, build tracking profiles, and push paid boosts. ChatNPlay gives you instant anonymous access in seconds, never asks for personal identifiers, keeps cameras off, and includes built-in multiplayer games for free."
+        },
+        {
+          "q": "Can I use ChatNPlay on my phone without downloading an app?",
+          "a": "Yes. ChatNPlay runs directly inside any modern mobile or desktop web browser, with a clean mobile layout and no app installation required."
+        }
+      ],
+      "bottomHeading": "Anonymous Random Chat, Topic Lounges & Live Games",
+      "bottomBeforeLounges": "ChatNPlay makes it simple to talk to strangers online in a calm, camera-free space with zero registration and zero saved chat logs. Choose a nickname to match 1-on-1 in instant random chat, explore open ",
+      "bottomLoungesLink": "Topic Lounges",
+      "bottomBetweenVoice": ", send voice notes or join consent-only ",
+      "bottomVoiceLink": "audio calls",
+      "bottomBetweenGames": ", and break the ice with five built-in ",
+      "bottomGamesLink": "multiplayer chat games",
+      "bottomBetweenSafety": " right inside your split-screen room. Learn more in our ",
+      "bottomSafetyLink": "Safety Code",
+      "bottomBetweenFaq": " or ",
+      "bottomFaqLink": "FAQ",
+      "bottomAfter": "."
+    }
+  },
+  "games": {
+    "title": "Play Free Chat Games Online — Draw & Guess & More | ChatNPlay",
+    "description": "Play 5 free multiplayer browser games while chatting with strangers: Draw & Guess, 4×4 Flip the Card, Vibe Sync, Tic-Tac-Toe, and Stone Paper Scissors in split-screen—no signup required.",
+    "badge": "🎮 70/30 Split Studio • 100% Free",
+    "h1": "Chat and Play Live Multiplayer Games Online",
+    "intro": "Skip awkward small talk. Launch any of five built-in 2-player games right inside your anonymous chat room and watch the game board open beside your live messages.",
+    "cta": "Start Chatting & Playing Free →",
+    "cards": [
+      {
+        "tag": "🎨 Creative Guessing",
+        "title": "Draw & Guess (3, 5, or 10 Rounds)",
+        "desc": "Pick a secret word and sketch on a live neon canvas with 12 colors, brush sizes, paint bucket fill, and undo—while your chat partner types live guesses against the countdown timer."
+      },
+      {
+        "tag": "🃏 Memory Duel",
+        "title": "Flip the Card (4×4 · 3 or 5 Rounds)",
+        "desc": "Take turns flipping tiles across a 4×4 grid to uncover matching pairs. Each matched pair scores points and triggers playful banter right in the adjacent chat window."
+      },
+      {
+        "tag": "🔮 Icebreaker & Compatibility",
+        "title": "Vibe Sync (Blind Reveal · 5 Decks)",
+        "desc": "Choose from Surprise Mix, Chill Vibes, Would You Rather, Deep 3AM, or Flirt & Spicy. Both players lock answers secretly before a synchronized reveal shows your compatibility score."
+      },
+      {
+        "tag": "⚡ Quick Classics",
+        "title": "Tic-Tac-Toe & Stone Paper Scissors",
+        "desc": "Want a 30-second warm-up? Challenge your partner to a fast 3×3 Tic-Tac-Toe board or a Best-of-3 Stone Paper Scissors showdown, or roll 1-click Icebreakers anytime."
+      }
+    ],
+    "faqHeading": "Frequently Asked Questions About Chat Games",
+    "faqs": [
+      {
+        "q": "Can I play games and chat with strangers at the same time?",
+        "a": "Yes. ChatNPlay uses a 70/30 Split Studio so the game board and your live 1-on-1 chat feed stay open side-by-side without switching tabs or losing messages."
+      },
+      {
+        "q": "Are all five multiplayer games completely free?",
+        "a": "Yes. Draw & Guess, Flip the Card, Vibe Sync, Tic-Tac-Toe, and Stone Paper Scissors are 100% free with no coin packs, timers, or account sign-up."
+      },
+      {
+        "q": "Do I need to download an app to play?",
+        "a": "No downloads needed. Every mini-game runs smoothly in any modern mobile or desktop web browser."
+      }
+    ],
+    "links": {
+      "lounges": "Explore Topic Lounges →",
+      "voice": "Camera-Free Voice Chat →",
+      "blog": "Read Conversation Guides →"
+    }
+  },
+  "lounges": {
+    "title": "Free Topic Chat Rooms & Lounges — No Signup | ChatNPlay",
+    "description": "Join free anonymous topic chat rooms on ChatNPlay with zero registration. Jump into themed lounges, roll icebreakers, react live, and start 1-on-1 chats anytime.",
+    "badge": "💬 Live Group Rooms • Zero Registration",
+    "h1": "Anonymous Topic Chat Lounges — Meet People by Vibe",
+    "intro": "Prefer meeting people around shared interests before jumping into 1-on-1 chat? ChatNPlay Topic Lounges gather real adults (18+) into calm, moderated themed rooms.",
+    "cta": "Enter Topic Lounges Free →",
+    "rooms": [
+      { "title": "🌙 Late Night Lounge", "desc": "Unwind after hours with night owls sharing thoughts, midnight stories, and calm conversation prompts." },
+      { "title": "🎧 Music & Chill", "desc": "Trade favorite tracks, discover indie artists, and talk with listeners who match your playlist mood." },
+      { "title": "🎮 Games & Banter", "desc": "Find playful partners ready to jump straight into Draw & Guess, Vibe Sync, or Flip the Card." }
+    ],
+    "whyHeading": "Why ChatNPlay Lounges Feel Different",
+    "whyPoints": [
+      { "title": "1. Instant 1-on-1 Transition", "desc": "Click any participant inside a lounge to send a friendly direct message with our 2-message anti-spam intro gate." },
+      { "title": "2. Interactive Topic Prompts & Reactions", "desc": "Vote on rotating conversation topics, roll icebreakers, and react to messages in real time." },
+      { "title": "3. Zero Chat Logs Saved", "desc": "Messages travel purely through active server memory and vanish when sessions clear." },
+      { "title": "4. Automated Anti-Spam Moderation", "desc": "Profanity, disguised phone numbers, and off-platform handle spam are filtered before delivery." }
+    ],
+    "links": {
+      "games": "Explore 5 Chat Games →",
+      "voice": "Camera-Free Voice Chat →",
+      "safety": "Read Safety Code →"
+    }
+  },
+  "voiceChat": {
+    "title": "Anonymous Voice Chat & Audio Calls (No Camera) | ChatNPlay",
+    "description": "Enjoy anonymous voice chat and quick voice notes with strangers—100% camera-free, free WebRTC audio calls, mutual consent unlock, and zero signup required.",
+    "badge": "🎧 Camera-Free Audio • Consent-First",
+    "h1": "Anonymous Voice Chat Without Cameras or Signup",
+    "intro": "Hear real warmth and tone without putting your face on camera. ChatNPlay gives you expressive waveform voice notes and private, consent-only WebRTC audio calls for free.",
+    "cta": "Start Camera-Free Chat →",
+    "cards": [
+      { "title": "🎙️ Waveform Voice Notes", "desc": "Record and send quick audio clips right inside your text chat whenever typing feels slow—stored ephemerally in session memory only." },
+      { "title": "📞 Mutual-Consent Audio Calls", "desc": "In direct chats, calling unlocks only after your partner replies, and live WebRTC audio connects strictly if they accept your call invite." },
+      { "title": "📷 Zero Webcam Exposure", "desc": "No camera feeds exist anywhere on ChatNPlay—protecting you from unwanted video, flashing, or screen-recording anxiety." }
+    ],
+    "safetyHeading": "Privacy & Safety Built Into Every Call",
+    "safetyBefore": "Audio calls run peer-to-peer over encrypted WebRTC streams with instant mute, disconnect, Block, and Report controls always one tap away. Combined with our ",
+    "safetyLink": "Safety Code",
+    "safetyBetween": " and ",
+    "privacyLink": "Zero-Log Privacy Policy",
+    "safetyAfter": ", you control every second of your conversation.",
+    "links": {
+      "games": "Play Split-Screen Games →",
+      "lounges": "Browse Topic Lounges →",
+      "faq": "Read Full FAQ →"
+    }
+  },
+  "blog": {
+    "title": "ChatNPlay Blog — Psychology, Presence & Communication",
+    "description": "Explore ChatNPlay's guides on conversation skills, safe anonymous chatting, human psychology, presence, confidence, and emotional connection.",
+    "badgePrefix": "Journal",
+    "articlesWord": "Articles",
+    "h1": "Psychology, Presence & Art of Connection",
+    "intro": "Pick any card below to open the full article—covering conversation skills, safe anonymous chatting, human psychology, presence, confidence, posture, and emotions.",
+    "englishNote": "Note: Full articles are currently published in English.",
+    "readMore": "Read Full Article",
+    "englishBadge": "English",
+    "ctaHeading": "Put These Communication Skills Into Practice Live",
+    "ctaDesc": "Start a free anonymous chat on ChatNPlay—zero sign-up, zero stored logs, and 5 split-screen games.",
+    "ctaBtn": "Start Chatting Free →",
+    "faqBtn": "Read FAQ"
+  },
+  "about": {
+    "title": "About ChatNPlay — Free Anonymous Chat & Split-Screen Games",
+    "description": "Why we built ChatNPlay from a user perspective: 100% free random and direct stranger chat with zero room charges, zero subscriptions, no signup, and live split-screen games.",
+    "badge": "About ChatNPlay • User-First Philosophy",
+    "h1": "Built for Real Human Connection — Not Paywalls or Clutter",
+    "intro": "ChatNPlay is an ephemeral, anonymous online chat platform designed around one simple belief: talking to someone new should feel natural, respectful, instant, and 100% free — without subscriptions, room charges, or personal data collection.",
+    "storyTag": "Our Story",
+    "storyTitle": "Why We Decided to Build ChatNPlay",
+    "storyP1": "Most chat websites today have forgotten why people visit them in the first place. When you open an ordinary chat platform just wanting a genuine conversation after a long day, you usually run into endless registration forms, coin packages, VIP passes, spam bots, or uncomfortable webcam screens.",
+    "storyP2": "We decided to build ChatNPlay because we wanted a calm, honest space where anyone could drop in with a nickname, meet real people at their own pace, and actually enjoy the conversation—designed around comfort, simplicity, and authentic human chemistry.",
+    "directTag": "Direct Connection",
+    "directTitle": "How ChatNPlay Connects You Directly With People",
+    "directIntro": "Great conversations happen one-on-one, not by shouting into a crowded room of 500 strangers. ChatNPlay gives you multiple direct ways to connect with real people online right now:",
+    "directCards": [
+      { "title": "1. Instant 1-on-1 Directory & Direct Chat", "desc": "Browse active online users, filter by All, Men, or Women, and tap anyone to start a private, direct 1-on-1 message immediately." },
+      { "title": "2. Instant Match & Random Queue", "desc": "Don't feel like browsing? Jump into instant random matching anytime to get paired 1-on-1 with someone online right now." },
+      { "title": "3. Topic Lounges to Private DMs", "desc": "Join shared interest rooms like Late Night Lounge, Music & Chill, or Games & Banter, and click anyone inside to take the chat 1-on-1." },
+      { "title": "4. Mutual-Reply Comfort Gate", "desc": "No one gets spammed in their inbox. A new sender can send up to 2 introductory messages — full unlimited chatting, games, and voice calls unlock only once you reply back." }
+    ],
+    "zeroTag": "💸 Zero Fees Promise",
+    "zeroTitle": "No Money Charge. No Room Charge. Ever.",
+    "zeroIntro": "Unlike platforms that tease free access and then lock basic chats, gender filters, or voice calls behind coin packs, every single corner of ChatNPlay is completely free:",
+    "zeroBullets": [
+      "No room charges: Every Topic Lounge and private 1-on-1 chat room costs $0.",
+      "No message limits or coins: Send unlimited messages after mutual connection without buying credits.",
+      "No paid filters: Browse All, Men, or Women freely — never locked behind a VIP paywall.",
+      "Free games & voice calls: All 5 split-screen games, voice notes, and live peer-to-peer calls are included free."
+    ],
+    "userTag": "Designed Around You",
+    "userTitle": "Built Strictly From the User's Perspective",
+    "userQuote": "We asked ourselves a straightforward question before writing a single line of code: \"If we were logging in as a stranger tonight, what would actually make us stay and feel comfortable?\"",
+    "userCards": [
+      { "emoji": "⚡", "title": "Zero Friction to Start", "desc": "No email verification, no password reset loops, no phone numbers. Enter a temporary nickname and age (18+) — you're in within seconds." },
+      { "emoji": "🔒", "title": "True Ephemeral Privacy", "desc": "Conversations aren't mined to build ad profiles. Your chat messages live only in active session memory and disappear cleanly when your session ends." },
+      { "emoji": "🎮", "title": "No More Awkward \"Hi / Hey\" Silences", "desc": "We built Draw & Guess, 4×4 Flip the Card, Tic-Tac-Toe, RPS, and Blind Vibe Sync right beside your chat window in 70/30 split-screen." },
+      { "emoji": "🛡️", "title": "Camera-Free Peace of Mind", "desc": "No uninvited video feeds ever. Pair that with automated slur/spam filtering, one-click Block & Report, and consent-only voice calls." }
+    ],
+    "ctaTitle": "Questions or Safety Feedback?",
+    "ctaSubBefore": "Read our ",
+    "ctaFaq": "FAQ",
+    "ctaBetween": ", review our ",
+    "ctaSafety": "Safety Code",
+    "ctaAfter": ", or reach out on our ",
+    "ctaContact": "Contact page",
+    "ctaButton": "Start Chatting Free →"
+  },
+  "faq": {
+    "title": "Talk to Strangers Online FAQ — ChatNPlay",
+    "description": "Answers to common questions about free random chat online on ChatNPlay: anonymous stranger chat, zero-log privacy, live split-screen games, voice calls, moderation rules, and Vibe Pass.",
+    "badge": "Help & Answers",
+    "h1": "Frequently Asked Questions",
+    "intro": "Everything you need to know about chatting safely, playing live games together, and protecting your privacy on ChatNPlay.",
+    "items": [
+      { "q": "Do I need to pay anything? Is ChatNPlay 100% free?", "a": "No payment is required. Instant matching, random chat, direct messages, Topic Lounges, voice notes, live split-screen games, and unlocked voice calls are 100% free with no paid tiers or hidden paywalls." },
+      { "q": "Do I need to sign up or verify an email or phone number?", "a": "No sign-up or registration is needed. Just pick a nickname, gender, country, and age (18+) on the home page and start chatting immediately—no email, phone number, or password required." },
+      { "q": "What if someone uses abusive words or behaves badly?", "a": "ChatNPlay automatically blocks abusive profanity, social-handle spam, and disguised phone numbers before messages are delivered. If someone makes you uncomfortable, tap Block or Report to disconnect immediately—multiple reports automatically mute repeat offenders." },
+      { "q": "Can I make calls, and when do voice calls unlock?", "a": "Yes, you can make private audio-only voice calls (there is no camera or video mode). In direct chats, the Call button unlocks automatically as soon as your partner replies to your intro message, and connects only if accepted." },
+      { "q": "Can I send voice notes without starting a live call?", "a": "Yes! You can record and send quick voice messages with waveform previews right inside your chat without starting a live call." },
+      { "q": "Are my messages or conversations stored anywhere?", "a": "No chat logs are stored. Conversations exist ephemerally in active server memory for live delivery only—once a chat ends or participants disconnect, message history is cleared." },
+      { "q": "Can I skip a stranger or start a new chat anytime?", "a": "Yes. If a conversation is not clicking, you can end or skip the chat at any moment and connect with someone new." },
+      { "q": "How can I play games while chatting with my partner?", "a": "Open any active chat and click the Games button. Draw & Guess, 4×4 Flip the Card, Tic-Tac-Toe, Stone Paper Scissors, and Vibe Sync open in a 70/30 split studio alongside your live chat." },
+      { "q": "What are Topic Lounges and how do they work?", "a": "Topic Lounges are live group chat rooms organized around conversation themes where you can chat with multiple people, roll icebreakers, react to messages, and vote on topics." },
+      { "q": "Why is there a 2-message intro limit in direct chats?", "a": "When messaging someone new directly, you can send up to 2 intro messages first. Once your partner replies, full unlimited chat and voice calling unlock automatically. This prevents cold-spam flooding." },
+      { "q": "What is Vibe Pass & Saved Vibes?", "a": "If both people mutually tap Save Vibe during a great chat, that connection is saved using an anonymous Vibe Pass token stored locally in your browser so you can spot each other online again without sharing socials." },
+      { "q": "Why was my message blocked by moderation?", "a": "ChatNPlay automatically blocks abusive profanity, off-platform social media handle spam, and disguised phone numbers before delivery to keep conversations respectful and scam-free." },
+      { "q": "What happens when I Block or Report someone?", "a": "Blocking ends interaction immediately so that session cannot message you again unless you explicitly unblock them. Reporting logs a strike against the abusive session and disconnects you right away." },
+      { "q": "Do I need to download an app, or does it work on mobile?", "a": "No app download is required. ChatNPlay runs directly in any modern mobile or desktop web browser." },
+      { "q": "Who can use ChatNPlay? Is there an age limit?", "a": "ChatNPlay is strictly for adults aged 18 and over. Anyone under 18 is prohibited from using the platform." }
+    ],
+    "stillTitle": "Still have a question?",
+    "stillBefore": "Check our ",
+    "stillGuidelines": "Community Guidelines",
+    "stillBetween": " or reach out via our ",
+    "stillContact": "Contact page",
+    "stillAfter": "."
+  },
+  "safety": {
+    "title": "Safety & Trust Code — ChatNPlay",
+    "description": "Learn how ChatNPlay protects users: strict 18+ requirement, zero-camera architecture, automated anti-scam and profanity filtering, and instant disconnect or reporting.",
+    "badge": "Trust & Safety",
+    "h1": "Safety Guidelines & Community Standards",
+    "intro": "ChatNPlay was built specifically to eliminate the abuse, harassment, and predatory behavior that ruined older stranger-chat platforms.",
+    "rules": [
+      { "icon": "18+", "title": "Strictly Adults 18 and Over", "desc": "ChatNPlay is exclusively for adults. Anyone who indicates they are a minor, or any user engaging with minors, is strictly prohibited and blocked immediately. Zero exceptions." },
+      { "icon": "📷", "title": "Zero Cameras Policy", "desc": "Traditional video chat platforms exposed users to non-consensual flashing, recorded footage, and sextortion. By design, ChatNPlay has no camera support—focusing on real conversation, thoughts, and shared hobbies." },
+      { "icon": "🛡️", "title": "Automated Anti-Scam Shield", "desc": "Bots and scammers try to funnel people to third-party apps (Snapchat, Instagram, Telegram, WhatsApp). Our real-time engine automatically detects and blocks phone numbers and off-platform social handles." },
+      { "icon": "⛔", "title": "Silent Disconnect & Reporting", "desc": "If someone makes you uncomfortable, tap Next or Report. The connection is severed instantly without notifying the other party, and you will never be matched with that session again." }
+    ],
+    "cta": "Start Chatting Free",
+    "linksBefore": "Also review our ",
+    "guidelines": "Community Guidelines",
+    "privacy": "Privacy Policy",
+    "disclaimer": "Disclaimer",
+    "and": "and"
+  },
+  "guidelines": {
+    "title": "Community Guidelines & Moderation Policy — ChatNPlay",
+    "description": "Read ChatNPlay community rules, 18+ age requirement, automated profanity and contact-spam blocking, and respectful chat expectations.",
+    "badge": "Community Standards",
+    "h1": "Community Guidelines",
+    "intro": "Simple rules that keep ChatNPlay welcoming, scam-free, and genuinely fun for everyone.",
+    "sections": [
+      { "title": "1. Adults Only (18+)", "desc": "Every participant must be at least 18 years old. Any profile, message, or activity involving minors is strictly prohibited and blocked immediately." },
+      { "title": "2. Respectful Conversation — Zero Harassment or Abuse", "desc": "Abusive slurs, hate speech, threats, blackmail, and non-consensual sexual harassment are not tolerated. Our automated moderation system screens messages in real time and rejects abusive wording automatically." },
+      { "title": "3. No Phone Numbers, Off-Platform Funneling, or Spam", "desc": "To protect users from phishing, catfishing, and off-platform scams, sharing phone numbers (including disguised digit sequences) and soliciting social handles in violation of safety heuristics is automatically blocked." },
+      { "title": "4. Keep Topic Lounges & Games Fun", "desc": "Stay on topic in Public Lounges, play fairly in Draw & Guess, Flip the Card, Tic-Tac-Toe, and RPS, and never flood chats with automated scripts or repetitive spam." }
+    ],
+    "s5Title": "5. Use Your Safety Controls Anytime",
+    "s5Before": "Use Next, Block, or Report whenever a conversation feels uncomfortable. For full technical safeguards, see our ",
+    "s5Safety": "Safety Code",
+    "s5Between": " or ",
+    "s5Contact": "Contact Support",
+    "s5After": "."
+  },
+  "privacy": {
+    "title": "Privacy Policy — ChatNPlay",
+    "description": "Read ChatNPlay's Privacy Policy: zero personal identifiers collected, ephemeral in-memory chat with zero saved logs, local browser storage, and automated safety screening.",
+    "h1": "Privacy Policy",
+    "updatedPrefix": "Last updated:",
+    "updatedSuffix": "100% Ephemeral & Anonymous",
+    "sections": [
+      { "title": "1. We Collect No Personal Identifiers", "desc": "ChatNPlay does not request, collect, or store your email address, phone number, real name, physical address, or payment details. You join using an arbitrary nickname and age bracket (18+) of your choice." },
+      { "title": "2. Ephemeral Chat Messages & Voice Audio (Zero Logs)", "desc": "Messages and voice notes exchanged during a chat are transmitted in memory via encrypted WebSockets directly between participants. Once a conversation ends or participants disconnect, the session and its message payloads are cleared from active memory—we never archive chat transcripts on disk or in a database. Optional live audio calls run peer-to-peer over WebRTC and are never recorded." },
+      { "title": "3. Browser Local Storage & Anonymous Vibe Pass", "desc": "We store your selected nickname, age bracket, country selection, sound/theme preferences, and optional anonymous Vibe Pass token locally on your device using browser localStorage. Optional Vibe Pass metadata (such as Sparks balance, profile aura style, badges, and mutual Saved Vibe bonds) is tied strictly to that random anonymous token—never to a real name, email, or account. You can clear local storage anytime in your browser settings." },
+      { "title": "4. No Sale of User Data", "desc": "We do not sell, rent, or trade user information or conversation transcripts to data brokers, ad networks, or third parties under any circumstances." },
+      { "title": "5. Automated Moderation & Security", "desc": "Automated heuristics operate in-flight to detect profanity, disguised phone number spam, and unauthorized social handles before message delivery. Community report strikes are evaluated in active memory to temporarily mute repeat offenders and keep sessions safe." }
+    ],
+    "s6Title": "6. Policy & Safety Resources",
+    "s6Before": "For full safety standards, see our ",
+    "s6Safety": "Safety Code",
+    "s6Cookies": "Cookie Policy",
+    "s6Faq": "FAQ",
+    "s6OrVisit": "or visit our ",
+    "s6Contact": "Contact page",
+    "s6After": "."
+  },
+  "terms": {
+    "title": "Terms of Service — ChatNPlay",
+    "description": "Read ChatNPlay's Terms of Service covering 18+ eligibility, prohibited conduct, automated moderation, and acceptable platform usage.",
+    "h1": "Terms of Service",
+    "effectivePrefix": "Effective:",
+    "s1Title": "1. Eligibility (18+ Only)",
+    "s1Desc": "You must be at least 18 years of age to access or use ChatNPlay. By entering the platform, you represent that you meet the legal age requirement in your jurisdiction. If you are under 18, you are strictly prohibited from using this service.",
+    "s2Title": "2. Prohibited Conduct",
+    "s2Intro": "Users must not engage in:",
+    "s2Bullets": [
+      "Any exploitation, discussion, or promotion involving minors.",
+      "Harassment, threats, stalking, hate speech, or non-consensual sexual content.",
+      "Distribution of malware, phishing links, or automated bot messaging.",
+      "Commercial advertising, spam, or soliciting personal contact details/handles."
+    ],
+    "s3Title": "3. Termination & Moderation",
+    "s3Before": "We reserve the right to reject prohibited messages, disconnect violating sessions, or mute connections that violate these Terms or our ",
+    "s3Guidelines": "Community Guidelines",
+    "s3After": ".",
+    "s4Title": "4. Service Availability & Limitation of Liability",
+    "s4Desc": "ChatNPlay is provided free of charge on an \"as-is\" and \"as-available\" basis without warranties of uninterrupted uptime or specific partner availability. To the fullest extent permitted by law, ChatNPlay is not liable for independent user-generated messages, voice interactions, or temporary service interruptions.",
+    "s5Title": "5. Updates & Related Notices",
+    "s5Before": "We may update these Terms periodically; continued use of the platform constitutes acceptance of the current Terms. Please also review our ",
+    "s5Privacy": "Privacy Policy",
+    "s5Disclaimer": "Disclaimer",
+    "s5And": "and",
+    "s5Contact": "Contact page",
+    "s5After": "."
+  },
+  "disclaimer": {
+    "title": "Disclaimer — ChatNPlay",
+    "description": "Read the ChatNPlay Disclaimer regarding user-generated conversations, ephemeral sessions, 18+ age compliance, and no warranty of user conduct.",
+    "badge": "Legal Notice",
+    "h1": "Disclaimer",
+    "updatedPrefix": "Last updated:",
+    "sections": [
+      { "title": "1. User-Generated Content", "desc": "ChatNPlay is a real-time ephemeral communication platform. Messages, drawings, game interactions, and voice calls are generated by independent adult users. Views, opinions, or statements shared by participants belong solely to those individuals and do not represent ChatNPlay." },
+      { "title": "2. Automated Safety & Moderation Limits", "desc": "While we deploy automated filtering to block abusive language, disguised phone numbers, and off-platform spam, no automated system can guarantee 100% prevention. Users should exercise judgment, never share sensitive personal or financial information, and immediately use Next, Block, or Report whenever needed." },
+      { "title": "3. Strictly 18+ Adults Only", "desc": "ChatNPlay is strictly intended for individuals aged 18 and older. By entering any chat room or lounge, you confirm that you meet the legal age requirement in your jurisdiction." },
+      { "title": "4. No Professional Advice & \"As-Is\" Service", "desc": "Information discussed inside lounges or private chats is for casual entertainment and social conversation only—never medical, legal, psychological, or financial advice. The service is provided on an \"as-is\" and \"as-available\" basis without warranties of uninterrupted uptime." }
+    ],
+    "s5Title": "5. Related Policies",
+    "s5Before": "Please review our ",
+    "s5Terms": "Terms of Service",
+    "s5Privacy": "Privacy Policy",
+    "s5Guidelines": "Community Guidelines",
+    "s5Cookies": "Cookie Policy",
+    "s5Mid": ". Questions can be directed via our ",
+    "s5Contact": "Contact page",
+    "s5After": "."
+  },
+  "cookies": {
+    "title": "Cookie & Local Storage Policy — ChatNPlay",
+    "description": "Understand how ChatNPlay uses browser localStorage and essential storage for your nickname preferences, Vibe Pass, and site settings.",
+    "badge": "Browser Storage & Transparency",
+    "h1": "Cookie & Local Storage Policy",
+    "updatedPrefix": "Last updated:",
+    "sections": [
+      { "title": "1. Essential Browser Storage (localStorage)", "desc": "Because ChatNPlay requires no user registration, your selected session preferences—such as your chosen nickname, age bracket, country selection, saved Vibe Pass token, sound settings, and light/dark theme preference—are stored locally in your own browser via localStorage (and active tab sessionStorage) so you do not have to re-enter them on reload." },
+      { "title": "2. Third-Party Cookies & Analytics", "desc": "ChatNPlay does not use browser storage to archive your chat messages. If third-party analytics or advertising partners (such as Google Analytics or AdSense) are enabled on the public site, those services may place cookies in accordance with their respective privacy policies and applicable consent rules." },
+      { "title": "3. How to Manage or Clear Stored Data", "desc": "You remain in complete control of your browser storage. You can clear cookies and site data anytime through your browser privacy settings, or use incognito/private browsing mode to automatically wipe local preferences when you close the window." }
+    ],
+    "s4Title": "4. More Privacy Information",
+    "s4Before": "For full details on how ephemeral privacy works across ChatNPlay, read our ",
+    "s4Privacy": "Privacy Policy",
+    "s4Safety": "Safety Code",
+    "s4OrVisit": "or visit our ",
+    "s4Contact": "Contact page",
+    "s4After": "."
+  },
+  "contact": {
+    "title": "Contact & Support — ChatNPlay",
+    "description": "Get in touch with the ChatNPlay team for support, safety reports, privacy requests, bug reports, or DMCA inquiries.",
+    "badge": "Support & Trust Desk",
+    "h1": "Contact ChatNPlay",
+    "intro": "Need help, spotted a bug, or want to report a safety or legal concern? Use the appropriate channel below.",
+    "card1Tag": "General Support & Feedback",
+    "card1Title": "Help, Guides & Feature Answers",
+    "card1Desc": "Have questions about Topic Lounges, Vibe Pass, split-screen games, or voice calls? Browse our answers or use the live Help Assistant in the bottom corner.",
+    "card1Btn": "Browse FAQ & Help →",
+    "card2Tag": "Trust, Safety & Policies",
+    "card2Title": "Abuse Controls, Privacy & Rules",
+    "card2Desc": "Review how automated anti-scam moderation, 18+ safety protections, and instant in-chat Block & Report controls keep every session protected.",
+    "card2Btn": "View Safety Code →",
+    "modTitle": "In-Chat Moderation Is Instant",
+    "modBefore": "If someone violates our ",
+    "modLink": "Community Guidelines",
+    "modAfter": " during a live conversation, use the in-chat Block or Report buttons immediately—you never have to wait for email review to disconnect safely.",
+    "beforeTitle": "Before Reaching Out",
+    "before1": "Remember that ChatNPlay does not store chat transcripts or require user accounts. If you are reporting a bug, please include your browser name, device type (desktop or mobile), and a brief description of what happened. You can also check our ",
+    "beforeFaq": "FAQ page",
+    "before2": " for quick answers."
+  }
+}

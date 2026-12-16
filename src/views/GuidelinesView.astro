@@ -1,0 +1,51 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getTranslations } from '../i18n';
+import { DEFAULT_LOCALE, localizedPath, type Locale } from '../i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const t = getTranslations(locale);
+---
+
+<Layout
+	locale={locale}
+	localizedRoutePath="/guidelines"
+	title={t.guidelines.title}
+	description={t.guidelines.description}
+	breadcrumbs={[
+		{ name: t.breadcrumbs.home, path: localizedPath(locale, '/') },
+		{ name: t.breadcrumbs.guidelines, path: localizedPath(locale, '/guidelines') }
+	]}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="text-center mb-10">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-semibold text-emerald-300 mb-3">
+				{t.guidelines.badge}
+			</div>
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">{t.guidelines.h1}</h1>
+			<p class="text-sm text-neutral-400 mt-2 max-w-xl mx-auto">
+				{t.guidelines.intro}
+			</p>
+		</div>
+
+		<div class="space-y-5 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+			{t.guidelines.sections.map((sec) => (
+				<section>
+					<h2 class="text-base font-bold text-white mb-1.5">{sec.title}</h2>
+					<p class="text-neutral-400">{sec.desc}</p>
+				</section>
+			))}
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-1.5">{t.guidelines.s5Title}</h2>
+				<p class="text-neutral-400">
+					{t.guidelines.s5Before}<a href={localizedPath(locale, '/safety')} class="text-cyan-300 hover:underline">{t.guidelines.s5Safety}</a>{t.guidelines.s5Between}<a href={localizedPath(locale, '/contact')} class="text-cyan-300 hover:underline">{t.guidelines.s5Contact}</a>{t.guidelines.s5After}
+				</p>
+			</section>
+		</div>
+	</div>
+</Layout>

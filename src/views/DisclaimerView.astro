@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE_CONFIG } from '../config/site';
+import { getTranslations } from '../i18n';
+import { DEFAULT_LOCALE, localizedPath, type Locale } from '../i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const locale: Locale = Astro.props.locale ?? DEFAULT_LOCALE;
+const t = getTranslations(locale);
+---
+
+<Layout
+	locale={locale}
+	localizedRoutePath="/disclaimer"
+	title={t.disclaimer.title}
+	description={t.disclaimer.description}
+	breadcrumbs={[
+		{ name: t.breadcrumbs.home, path: localizedPath(locale, '/') },
+		{ name: t.breadcrumbs.disclaimer, path: localizedPath(locale, '/disclaimer') }
+	]}
+>
+	<div class="max-w-4xl mx-auto px-4 py-12">
+		<div class="mb-10">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/25 text-xs font-semibold text-amber-300 mb-3">
+				{t.disclaimer.badge}
+			</div>
+			<h1 class="text-3xl font-extrabold text-white font-['Space_Grotesk',sans-serif]">{t.disclaimer.h1}</h1>
+			<p class="text-xs text-neutral-400 mt-2">{t.disclaimer.updatedPrefix} {SITE_CONFIG.legalUpdatedLabel}</p>
+		</div>
+
+		<div class="space-y-6 text-sm text-neutral-300 leading-relaxed bg-[#12141c] border border-neutral-800 p-6 sm:p-8 rounded-3xl">
+			{t.disclaimer.sections.map((sec) => (
+				<section>
+					<h2 class="text-base font-bold text-white mb-2">{sec.title}</h2>
+					<p class="text-neutral-400">{sec.desc}</p>
+				</section>
+			))}
+
+			<section>
+				<h2 class="text-base font-bold text-white mb-2">{t.disclaimer.s5Title}</h2>
+				<p class="text-neutral-400">
+					{t.disclaimer.s5Before}<a href={localizedPath(locale, '/terms')} class="text-cyan-300 hover:underline">{t.disclaimer.s5Terms}</a>, <a href={localizedPath(locale, '/privacy')} class="text-cyan-300 hover:underline">{t.disclaimer.s5Privacy}</a>, <a href={localizedPath(locale, '/guidelines')} class="text-cyan-300 hover:underline">{t.disclaimer.s5Guidelines}</a>, <a href={localizedPath(locale, '/cookies')} class="text-cyan-300 hover:underline">{t.disclaimer.s5Cookies}</a>{t.disclaimer.s5Mid}<a href={localizedPath(locale, '/contact')} class="text-cyan-300 hover:underline">{t.disclaimer.s5Contact}</a>{t.disclaimer.s5After}
+				</p>
+			</section>
+		</div>
+	</div>
+</Layout>
