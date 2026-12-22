@@ -502,6 +502,7 @@ export default function ChatRoom() {
   const [showSoloShareModal, setShowSoloShareModal] = useState(false);
   const [soloLinkCopied, setSoloLinkCopied] = useState(false);
   const [humanJoinedNotice, setHumanJoinedNotice] = useState(null); // { userId, nickname }
+  const myUserIdRef = useRef('');
   const soloPromptCheckedRef = useRef(false);
   const prevHumanOnlineCountRef = useRef(null);
   const [alertsEnabled, setAlertsEnabled] = useState(() => {
@@ -613,6 +614,7 @@ export default function ChatRoom() {
       }
 
       sessionStorage.setItem('vibechat_profile', JSON.stringify(p));
+      myUserIdRef.current = p.userId || '';
       setProfile(p);
       setEditNickname(p.nickname || 'Stranger');
       setEditCountryCode(p.countryCode || 'IN');
@@ -702,6 +704,7 @@ export default function ChatRoom() {
       } catch (e) {}
 
       sessionStorage.setItem('vibechat_profile', JSON.stringify(p));
+      myUserIdRef.current = p.userId || '';
       setProfile(p);
       setEditNickname(p.nickname || 'Stranger');
       setEditCountryCode(p.countryCode || 'IN');
@@ -723,24 +726,27 @@ export default function ChatRoom() {
 
     s.on('user_list', (users) => {
       if (Array.isArray(users)) {
+        const myId = myUserIdRef.current;
         users.forEach((u) => {
-          if (u.isOnline) {
+          if (u.isOnline && u.userId !== myId) {
             seenOnlineUserIdsRef.current.add(u.userId);
           }
         });
 
-        const myId = profile?.userId;
-        const onlineHumans = users.filter((u) => u.isOnline && !u.isAi && u.userId !== myId);
-        if (!soloPromptCheckedRef.current) {
-          soloPromptCheckedRef.current = true;
-          if (onlineHumans.length === 0) {
-            setShowSoloShareModal(true);
+        const selfRegistered = Boolean(myId && users.some((u) => u.userId === myId && u.isOnline));
+        if (selfRegistered) {
+          const onlineHumans = users.filter((u) => u.isOnline && !u.isAi && u.userId !== myId);
+          if (!soloPromptCheckedRef.current) {
+            soloPromptCheckedRef.current = true;
+            if (onlineHumans.length === 0) {
+              setShowSoloShareModal(true);
+            }
+          } else if (prevHumanOnlineCountRef.current === 0 && onlineHumans.length > 0) {
+            setShowSoloShareModal(false);
+            setHumanJoinedNotice({ userId: onlineHumans[0].userId, nickname: onlineHumans[0].nickname });
           }
-        } else if (prevHumanOnlineCountRef.current === 0 && onlineHumans.length > 0) {
-          setShowSoloShareModal(false);
-          setHumanJoinedNotice({ userId: onlineHumans[0].userId, nickname: onlineHumans[0].nickname });
+          prevHumanOnlineCountRef.current = onlineHumans.length;
         }
-        prevHumanOnlineCountRef.current = onlineHumans.length;
       }
       setUserList(users || []);
       const knownPasses = savedVibesRef.current.map((v) => v.vibePass).filter(Boolean);
@@ -2820,7 +2826,8 @@ export default function ChatRoom() {
 
   // Click on a user from directory list or message module
   const handleStartDirectChat = (targetUserId) => {
-    if (!socket) return;
+    const myId = myUserIdRef.current || profile?.userId;
+    if (!socket || !targetUserId || targetUserId === myId) return;
     if (callStatusRef.current !== 'IDLE' && callPartnerRef.current?.userId !== targetUserId) {
       handleEndCall();
     }

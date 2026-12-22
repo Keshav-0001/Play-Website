@@ -751,6 +751,10 @@ io.on('connection', (socket) => {
     if (!resolvedUserId && targetVibePass) {
       resolvedUserId = vibePassesRegistry.get(targetVibePass)?.userId;
     }
+    if (!resolvedUserId || resolvedUserId === socket.userId) {
+      socket.emit('direct_chat_error', { message: 'You cannot start a chat with yourself.' });
+      return;
+    }
 
     const aiTarget = getAiCompanion(resolvedUserId);
     if (aiTarget) {
@@ -901,7 +905,7 @@ io.on('connection', (socket) => {
 
   // Send Direct Message (Persistent with Block check, Rate limit & 2-Message limit check)
   socket.on('send_direct_message', ({ targetUserId, text }) => {
-    if (!socket.userId || !targetUserId) return;
+    if (!socket.userId || !targetUserId || targetUserId === socket.userId) return;
 
     const rl = checkRateLimit(socket.vibePass || socket.userId, 'dm', 8, 10000);
     if (!rl.allowed) {
@@ -1412,7 +1416,7 @@ io.on('connection', (socket) => {
       };
     }
 
-    if (!socket.userId || !targetUserId) return null;
+    if (!socket.userId || !targetUserId || targetUserId === socket.userId) return null;
     if (isBlockedBetween(socket.userId, targetUserId)) {
       socket.emit('direct_chat_blocked_notice', { message: 'This conversation is blocked.' });
       return null;
