@@ -47,7 +47,8 @@ import {
   Music,
   ArrowLeft,
   Sun,
-  Moon
+  Moon,
+  Share2
 } from 'lucide-react';
 import { sounds } from '../utils/soundEffects.js';
 import { ambientAudio, AMBIENT_MODES } from '../utils/ambientAudio.js';
@@ -498,6 +499,11 @@ export default function ChatRoom() {
     dailyPrompt: ''
   });
   const [vibeRadar, setVibeRadar] = useState([]);
+  const [showSoloShareModal, setShowSoloShareModal] = useState(false);
+  const [soloLinkCopied, setSoloLinkCopied] = useState(false);
+  const [humanJoinedNotice, setHumanJoinedNotice] = useState(null); // { userId, nickname }
+  const soloPromptCheckedRef = useRef(false);
+  const prevHumanOnlineCountRef = useRef(null);
   const [alertsEnabled, setAlertsEnabled] = useState(() => {
     try {
       return typeof Notification !== 'undefined' && Notification.permission === 'granted' && localStorage.getItem('vibechat_alerts') !== '0';
@@ -722,6 +728,19 @@ export default function ChatRoom() {
             seenOnlineUserIdsRef.current.add(u.userId);
           }
         });
+
+        const myId = profile?.userId;
+        const onlineHumans = users.filter((u) => u.isOnline && !u.isAi && u.userId !== myId);
+        if (!soloPromptCheckedRef.current) {
+          soloPromptCheckedRef.current = true;
+          if (onlineHumans.length === 0) {
+            setShowSoloShareModal(true);
+          }
+        } else if (prevHumanOnlineCountRef.current === 0 && onlineHumans.length > 0) {
+          setShowSoloShareModal(false);
+          setHumanJoinedNotice({ userId: onlineHumans[0].userId, nickname: onlineHumans[0].nickname });
+        }
+        prevHumanOnlineCountRef.current = onlineHumans.length;
       }
       setUserList(users || []);
       const knownPasses = savedVibesRef.current.map((v) => v.vibePass).filter(Boolean);
@@ -2867,7 +2886,30 @@ export default function ChatRoom() {
   const maleCount = directoryList.filter((u) => u.gender === 'male').length;
   const femaleCount = directoryList.filter((u) => u.gender === 'female').length;
   const onlineCount = directoryList.filter((u) => u.isOnline).length;
+  const onlineHumanCount = directoryList.filter((u) => u.isOnline && !u.isAi).length;
+  const aiCompanionsList = directoryList.filter((u) => u.isAi);
   const totalAvailable = directoryList.length;
+
+  const handleShareWebsite = async () => {
+    const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://chatnplay.chat';
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        await navigator.share({
+          title: 'ChatNPlay — Live Anonymous Chat & Games',
+          text: 'Join me on ChatNPlay right now to chat & play Draw & Guess live!',
+          url: shareUrl
+        });
+        return;
+      }
+    } catch {}
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(shareUrl);
+        setSoloLinkCopied(true);
+        setTimeout(() => setSoloLinkCopied(false), 2500);
+      }
+    } catch {}
+  };
   const totalUnreads = Object.values(unreadCounts).reduce((a, b) => a + (b || 0), 0);
   const gameReadyCount = Object.keys(gameReadyUsers).length;
 
@@ -3900,7 +3942,7 @@ export default function ChatRoom() {
                   </div>
                   <p className="text-sm font-bold text-neutral-300">No active {activeTab === 'all' ? 'users' : activeTab === 'male' ? 'men' : 'women'} online</p>
                   <p className="mt-1 text-xs text-neutral-500 max-w-xs mx-auto">
-                    Try switching filters or open a second browser window to chat across multiple profiles!
+                    Try switching filters to All or Women, or share your invite link with friends to chat live!
                   </p>
                 </div>
               ) : (
@@ -3928,6 +3970,12 @@ export default function ChatRoom() {
                             <span className="font-extrabold text-sm text-white group-hover:text-indigo-200 transition-colors truncate">
                               {u.nickname}
                             </span>
+
+                            {u.isAi && (
+                              <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 shrink-0">
+                                ✨ AI
+                              </span>
+                            )}
 
                             {u.isBoosted && (
                               <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 shrink-0">
@@ -4039,6 +4087,35 @@ export default function ChatRoom() {
           mobileView === 'chat' ? 'flex' : 'hidden lg:flex'
         }`}
       >
+        {humanJoinedNotice && (
+          <div className="px-3.5 py-2 bg-emerald-500/15 border-b border-emerald-500/35 flex items-center justify-between gap-2 text-xs shrink-0">
+            <div className="flex items-center gap-2 text-emerald-200 font-semibold truncate">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+              <span className="truncate">{humanJoinedNotice.nickname} just came online!</span>
+            </div>
+            <div className="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  const targetId = humanJoinedNotice.userId;
+                  setHumanJoinedNotice(null);
+                  handleStartDirectChat(targetId);
+                }}
+                className="px-2.5 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-[11px] cursor-pointer transition-colors"
+              >
+                Say Hi →
+              </button>
+              <button
+                type="button"
+                onClick={() => setHumanJoinedNotice(null)}
+                aria-label="Dismiss notification"
+                className="p-1 text-neutral-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
         {chatViewMode === 'lounge' ? (
           <PublicLoungeView
             lounge={activeLounge}
@@ -4094,8 +4171,71 @@ export default function ChatRoom() {
                 Welcome, <span className="bg-gradient-to-r from-indigo-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">{profile.nickname}</span>!
               </h2>
               <p className="text-sm text-neutral-400 mt-2 max-w-sm leading-relaxed">
-                Select someone from the list or explore Topic Lounges to start chatting.
+                {onlineHumanCount > 0
+                  ? 'Pick anyone online from the directory, jump into Random Chat, or explore Topic Lounges.'
+                  : 'Chat & play any of our 5 live games with Maya or Aria (AI Companions) right now, or share your invite link with friends!'}
               </p>
+
+              {/* Quick Start Actions (Instant Match, Topic Lounges & Share) */}
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 w-full">
+                <button
+                  type="button"
+                  onClick={() => handleStartRandomChat(false)}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 text-white font-bold text-xs shadow-lg shadow-indigo-600/25 flex items-center gap-1.5 cursor-pointer transition-all"
+                >
+                  <Zap className="w-3.5 h-3.5" />
+                  <span>Random Match</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSidebarTab('lounges');
+                    handleJoinLounge('late-night');
+                  }}
+                  className="px-3.5 py-2 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-400/35 text-orange-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                >
+                  <Flame className="w-3.5 h-3.5" />
+                  <span>Topic Lounges</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleShareWebsite}
+                  className="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-neutral-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer transition-all"
+                >
+                  <Share2 className="w-3.5 h-3.5 text-cyan-300" />
+                  <span>{soloLinkCopied ? 'Link Copied!' : 'Share Website'}</span>
+                </button>
+              </div>
+
+              {/* Quick-Chat with AI Companions (Always Online 24/7) */}
+              {aiCompanionsList.length > 0 && (
+                <div className="mt-4 w-full max-w-md space-y-2 text-left">
+                  <div className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-300 px-1">
+                    ✨ AI Companions Online 24/7 • Chat &amp; Play Games
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {aiCompanionsList.map((ai) => (
+                      <button
+                        key={ai.userId}
+                        type="button"
+                        onClick={() => handleStartDirectChat(ai.userId)}
+                        className="p-3 rounded-2xl bg-[#141728] hover:bg-[#1b2038] border border-indigo-500/30 hover:border-pink-400/50 flex items-center justify-between gap-2 text-left cursor-pointer transition-all group"
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <UserAvatar gender={ai.gender} size="md" isOnline={true} auraStyle={ai.auraStyle} />
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-sm font-extrabold text-white group-hover:text-pink-200 truncate">{ai.nickname}</span>
+                              <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 shrink-0">✨ AI</span>
+                            </div>
+                            <span className="text-[11px] text-rose-300 font-semibold block">♀ {ai.age} • Play 5 Games</span>
+                          </div>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {/* Crystal Showcase: Play Games While Chatting */}
               <div className="mt-4 w-full max-w-md px-3.5 py-2.5 rounded-2xl bg-gradient-to-br from-cyan-400/12 via-indigo-500/12 to-violet-400/12 border border-cyan-300/35 shadow-[inset_0_1px_1px_rgba(255,255,255,0.26),0_6px_20px_rgba(56,189,248,0.1)]">
@@ -4224,6 +4364,11 @@ export default function ChatRoom() {
                       <span className="font-extrabold text-white text-sm sm:text-base truncate group-hover:text-indigo-300 transition-colors">
                         {partner.nickname}
                       </span>
+                      {partner.isAi && (
+                        <span className="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-200 border border-indigo-400/40 shrink-0">
+                          ✨ AI Companion
+                        </span>
+                      )}
                       <CountryFlag country={partner.country} countryCode={partner.countryCode} size="sm" />
                       {chatMode === 'direct' && isPartnerBlocked && (
                         <span className="flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/40 shrink-0">
@@ -4317,8 +4462,8 @@ export default function ChatRoom() {
                       </span>
                     )}
 
-                    {/* Save Vibe / Mutual Reconnect Pass Button */}
-                    {partner?.userId && !isPartnerBlocked && (
+                    {/* Save Vibe / Mutual Reconnect Pass Button (Human chats only) */}
+                    {partner?.userId && !partner.isAi && !isPartnerBlocked && (
                       isMutualVibeWithPartner ? (
                         <span
                           className="flex items-center gap-1 px-2 sm:px-2.5 py-1.5 rounded-xl text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/40"
@@ -4355,8 +4500,8 @@ export default function ChatRoom() {
                       )
                     )}
 
-                    {/* Block / Unblock Button (Direct Chat) */}
-                    {chatMode === 'direct' && partner && (
+                    {/* Block / Unblock Button (Direct Human Chat) */}
+                    {chatMode === 'direct' && partner && !partner.isAi && (
                       iBlockedThem ? (
                         <button
                           onClick={() => requestUnblockUser(partner.userId, partner.nickname)}
@@ -4378,8 +4523,8 @@ export default function ChatRoom() {
                       )
                     )}
 
-                    {/* Live Voice Call Controls (unlocked once chat is unlocked) */}
-                    {callStatus === 'IDLE' && !isPartnerBlocked && partnerHasReplied && (
+                    {/* Live Voice Call Controls (unlocked once chat is unlocked for human partners) */}
+                    {callStatus === 'IDLE' && !partner?.isAi && !isPartnerBlocked && partnerHasReplied && (
                       <button
                         onClick={handleRequestCall}
                         className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-400 transition-all cursor-pointer"
@@ -6011,6 +6156,43 @@ export default function ChatRoom() {
                 }`}
               >
                 {blockConfirmModal.type === 'block' ? 'Yes, Block' : 'Yes, Unblock'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Solo Welcome + Share Dialog (Shown only when 0 live human users are online on entry) */}
+      {showSoloShareModal && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in zoom-in-95">
+          <div className="bg-[#141622] border border-indigo-500/35 rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl relative text-center space-y-4">
+            <div className="w-12 h-12 rounded-2xl mx-auto bg-gradient-to-tr from-indigo-500/20 via-pink-500/20 to-amber-400/20 border border-indigo-400/40 flex items-center justify-center text-2xl">
+              ✨
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-lg font-extrabold text-white font-['Space_Grotesk',sans-serif]">
+                Hey {profile?.nickname || 'user'}, it seems you are alone here
+              </h3>
+              <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                Do share this website in your group to explore the live experience together — or continue into the chat room to talk and play all 5 games with <strong className="text-pink-300">Maya</strong> &amp; <strong className="text-cyan-300">Aria</strong> (✨ AI Companions) while real users join!
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={handleShareWebsite}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-white/[0.08] hover:bg-white/[0.14] border border-white/15 text-cyan-200 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all"
+              >
+                <Share2 className="w-4 h-4" />
+                <span>{soloLinkCopied ? 'Link Copied!' : 'Share Website'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowSoloShareModal(false)}
+                className="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 hover:from-indigo-500 hover:to-pink-400 text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-600/25 cursor-pointer transition-all"
+              >
+                Continue to Chat Room →
               </button>
             </div>
           </div>

@@ -64,6 +64,15 @@ import {
   clearSequenceBuffersOlderThan
 } from './moderation.js';
 import { registerBlogRoutes } from './blogRoutes.js';
+import {
+  AI_COMPANIONS,
+  isAiCompanion,
+  getAiCompanion,
+  createAiWelcomeMessage,
+  generateAndSendAiChatReply,
+  driveAiForGame,
+  clearAiTimersForHuman
+} from './aiCompanions.js';
 
 const allowedOriginsRaw = process.env.ALLOWED_ORIGIN ? process.env.ALLOWED_ORIGIN.trim() : '';
 const corsOrigin = allowedOriginsRaw
@@ -240,7 +249,7 @@ function flushUserListBroadcast() {
     userListBroadcastTimer = null;
   }
   const now = Date.now();
-  const users = Array.from(usersRegistry.values())
+  const realUsers = Array.from(usersRegistry.values())
     .filter(u => u.isOnline || (now - (u.lastSeen || 0) <= OFFLINE_PURGE_TIMEOUT_MS))
     .map(u => {
       const pass = userIdToVibePass.get(u.userId);
@@ -259,6 +268,7 @@ function flushUserListBroadcast() {
         isBoosted: !!(passRec?.boostUntil && passRec.boostUntil > now),
         boostUntil: passRec?.boostUntil || 0,
         isOnline: !!u.isOnline,
+        isAi: false,
         lastSeen: u.lastSeen
       };
     })
@@ -269,6 +279,27 @@ function flushUserListBroadcast() {
     })
     .slice(0, MAX_DIRECTORY_BROADCAST);
 
+  const aiUsers = AI_COMPANIONS.map((ai) => ({
+    userId: ai.userId,
+    nickname: ai.nickname,
+    age: ai.age,
+    gender: ai.gender,
+    country: ai.country,
+    countryCode: ai.countryCode,
+    countryFlag: ai.countryFlag,
+    topics: ai.topics,
+    badges: [],
+    auraStyle: ai.auraStyle,
+    isBoosted: false,
+    boostUntil: 0,
+    isOnline: true,
+    isAi: true,
+    aiLabel: ai.aiLabel,
+    bio: ai.personaStyle,
+    lastSeen: now
+  }));
+
+  const users = [...realUsers, ...aiUsers];
   io.emit('user_list', users);
 }
 
@@ -489,6 +520,20 @@ setInterval(() => {
             message: serializeMessageForClient(entry.msg, entry.userB)
           });
         }
+        if (isAiCompanion(entry.userB)) {
+          const aiComp = getAiCompanion(entry.userB);
+          driveAiForGame({
+            msg: entry.msg,
+            ai: aiComp,
+            humanUserId: entry.userA,
+            getHumanSocket: () => {
+              const u = usersRegistry.get(entry.userA);
+              return u?.socketId ? io.sockets.sockets.get(u.socketId) : null;
+            },
+            registerDrawMonitor,
+            clearMemoryTimer
+          });
+        }
       } else if (entry.roomId) {
         const room = activeRooms.get(entry.roomId);
         if (room) {
@@ -699,13 +744,50 @@ io.on('connection', (socket) => {
   // DIRECT 1-ON-1 MESSAGING (Persistent, Non-Intrusive, History Preserved)
   // ==============================================================
 
-  // Open Direct Chat (supports targetUserId or targetVibePass for Reconnect Pass)
+  // Open Direct Chat (supports targetUserId or targetVibePass for Reconnect Pass, plus AI Companions)
   socket.on('start_direct_chat', ({ targetUserId, targetVibePass }) => {
     if (!socket.userId) return;
     let resolvedUserId = targetUserId;
     if (!resolvedUserId && targetVibePass) {
       resolvedUserId = vibePassesRegistry.get(targetVibePass)?.userId;
     }
+
+    const aiTarget = getAiCompanion(resolvedUserId);
+    if (aiTarget) {
+      let history = getConversationMessages(socket.userId, resolvedUserId);
+      if (history.length === 0) {
+        addConversationMessage(socket.userId, resolvedUserId, createAiWelcomeMessage(aiTarget));
+        history = getConversationMessages(socket.userId, resolvedUserId);
+      }
+      const blockStatus = getBlockStatus(socket.userId, resolvedUserId);
+      socket.emit('direct_chat_ready', {
+        partner: {
+          userId: aiTarget.userId,
+          nickname: aiTarget.nickname,
+          age: aiTarget.age,
+          gender: aiTarget.gender,
+          country: aiTarget.country,
+          countryCode: aiTarget.countryCode,
+          countryFlag: aiTarget.countryFlag,
+          topics: aiTarget.topics,
+          badges: [],
+          auraStyle: aiTarget.auraStyle,
+          voiceIntro: null,
+          isOnline: true,
+          isAi: true,
+          aiLabel: aiTarget.aiLabel,
+          isMutualVibe: false,
+          vibePass: null,
+          vibeRequestByMe: false,
+          vibeRequestByPartner: false
+        },
+        messages: history.map((m) => serializeMessageForClient(m, socket.userId)),
+        blockStatus,
+        permission: { allowed: true, isUnlocked: true }
+      });
+      return;
+    }
+
     const targetUser = resolvedUserId ? usersRegistry.get(resolvedUserId) : null;
     if (!targetUser) {
       socket.emit('direct_chat_error', { message: 'This user is not currently online.' });
@@ -872,6 +954,25 @@ io.on('connection', (socket) => {
     addConversationMessage(socket.userId, targetUserId, messageData);
     socket.emit('direct_message_sent', messageData);
 
+    const aiTarget = getAiCompanion(targetUserId);
+    if (aiTarget) {
+      const senderIdSnapshot = socket.userId;
+      generateAndSendAiChatReply({
+        ai: aiTarget,
+        humanUserId: senderIdSnapshot,
+        humanNickname: senderUser?.nickname || 'User',
+        userText: safeText,
+        history: getConversationMessages(senderIdSnapshot, aiTarget.userId),
+        io,
+        getHumanSocket: () => {
+          const u = usersRegistry.get(senderIdSnapshot);
+          return u?.socketId ? io.sockets.sockets.get(u.socketId) : null;
+        },
+        addConversationMessage
+      });
+      return;
+    }
+
     const targetUser = usersRegistry.get(targetUserId);
     if (targetUser && targetUser.socketId) {
       io.to(targetUser.socketId).emit('new_direct_message', messageData);
@@ -961,6 +1062,25 @@ io.on('connection', (socket) => {
     addConversationMessage(socket.userId, targetUserId, messageData);
     socket.emit('direct_message_sent', messageData);
 
+    const aiTarget = getAiCompanion(targetUserId);
+    if (aiTarget) {
+      const senderIdSnapshot = socket.userId;
+      generateAndSendAiChatReply({
+        ai: aiTarget,
+        humanUserId: senderIdSnapshot,
+        humanNickname: senderUser?.nickname || 'User',
+        userText: randomQuestion,
+        history: getConversationMessages(senderIdSnapshot, aiTarget.userId),
+        io,
+        getHumanSocket: () => {
+          const u = usersRegistry.get(senderIdSnapshot);
+          return u?.socketId ? io.sockets.sockets.get(u.socketId) : null;
+        },
+        addConversationMessage
+      });
+      return;
+    }
+
     const targetUser = usersRegistry.get(targetUserId);
     if (targetUser && targetUser.socketId) {
       io.to(targetUser.socketId).emit('new_direct_message', messageData);
@@ -983,6 +1103,13 @@ io.on('connection', (socket) => {
   // Direct WebRTC Live Calling
   socket.on('direct_call_invite', ({ targetUserId }) => {
     if (!socket.userId || !targetUserId) return;
+    const aiTarget = getAiCompanion(targetUserId);
+    if (aiTarget) {
+      socket.emit('direct_call_unavailable', {
+        reason: `${aiTarget.nickname} is an AI Companion — text chat and all 5 live games work right here!`
+      });
+      return;
+    }
     if (isBlockedBetween(socket.userId, targetUserId)) {
       socket.emit('direct_call_unavailable', { reason: 'Cannot place call. User is blocked.' });
       return;
@@ -1291,6 +1418,19 @@ io.on('connection', (socket) => {
       return null;
     }
     const senderUser = usersRegistry.get(socket.userId);
+    const aiPartner = getAiCompanion(targetUserId);
+    if (aiPartner) {
+      return {
+        mode: 'direct',
+        myUserId: socket.userId,
+        myNickname: senderUser?.nickname || 'Stranger',
+        partnerUserId: aiPartner.userId,
+        partnerNickname: aiPartner.nickname,
+        partnerSocket: null,
+        aiPartner,
+        messages: getConversationMessages(socket.userId, aiPartner.userId)
+      };
+    }
     const partnerUser = usersRegistry.get(targetUserId);
     const partnerSocket = partnerUser?.socketId ? io.sockets.sockets.get(partnerUser.socketId) : null;
     return {
@@ -1300,8 +1440,25 @@ io.on('connection', (socket) => {
       partnerUserId: targetUserId,
       partnerNickname: partnerUser?.nickname || 'Stranger',
       partnerSocket,
+      aiPartner: null,
       messages: getConversationMessages(socket.userId, targetUserId)
     };
+  }
+
+  function triggerAiTurn(ctx, msg) {
+    if (!ctx?.aiPartner || !msg) return;
+    const myIdSnapshot = ctx.myUserId;
+    driveAiForGame({
+      msg,
+      ai: ctx.aiPartner,
+      humanUserId: myIdSnapshot,
+      getHumanSocket: () => {
+        const u = usersRegistry.get(myIdSnapshot);
+        return u?.socketId ? io.sockets.sockets.get(u.socketId) : null;
+      },
+      registerDrawMonitor,
+      clearMemoryTimer
+    });
   }
 
   function broadcastGameUpdate(ctx, msg) {
@@ -1318,6 +1475,9 @@ io.on('connection', (socket) => {
         partnerUserId: ctx.myUserId,
         message: forPartner
       });
+    }
+    if (ctx.aiPartner) {
+      triggerAiTurn(ctx, msg);
     }
   }
 
@@ -1354,6 +1514,9 @@ io.on('connection', (socket) => {
       socket.emit('direct_message_sent', serializeMessageForClient(msg, ctx.myUserId));
       if (ctx.partnerSocket) {
         ctx.partnerSocket.emit('new_direct_message', serializeMessageForClient(msg, ctx.partnerUserId));
+      }
+      if (ctx.aiPartner) {
+        triggerAiTurn(ctx, msg);
       }
     } else {
       ctx.room.messages.push(msg);
@@ -1508,6 +1671,9 @@ io.on('connection', (socket) => {
         messageId,
         stroke: res.cleanStroke
       });
+    }
+    if (res.updated && ctx.aiPartner) {
+      triggerAiTurn(ctx, msg);
     }
   });
 
@@ -1986,6 +2152,7 @@ io.on('connection', (socket) => {
   // 8. Disconnect - Mark offline
   socket.on('disconnect', () => {
     if (socket.userId) {
+      clearAiTimersForHuman(socket.userId);
       const leftIds = leaveAllLounges(socket.userId);
       leftIds.forEach((id) => {
         const l = getLounge(id);
